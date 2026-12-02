@@ -1,4 +1,3 @@
-// src/db/seed.ts
 import { db } from "./index";
 import { stages, rooms } from "./schema";
 
