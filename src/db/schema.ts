@@ -10,8 +10,8 @@ export const postType = pgEnum("post_type", ["question", "poll", "tip"]);
 export const planType = pgEnum("plan_type", ["sleep", "weaning"]);
 export const localeEnum = pgEnum("locale", ["ar", "en"]);
 
-/* ───────────── 1) Auth (Auth.js + Google فقط) ─────────────
-   الجداول دي بالشكل اللي الـ Drizzle adapter بتاع Auth.js بيتوقعه، ماتغيريش أسماء الأعمدة */
+/* ───────────── 1) Auth (Auth.js + Google فقط) ─────────────*/
+
 export const users = pgTable("users", {
   id: text("id").primaryKey().$defaultFn(() => crypto.randomUUID()),
   name: text("name"),                 // اسمها من جوجل
@@ -45,7 +45,7 @@ export const profiles = pgTable("profiles", {
   userId: text("user_id").primaryKey().references(() => users.id, { onDelete: "cascade" }),
   nickname: text("nickname"),                 // اسم مستعار للمجتمع
   babyName: text("baby_name"),
-  babyBirthDate: date("baby_birth_date"),     // تاريخ ميلاد مش "عمر"
+  babyBirthDate: date("baby_birth_date"),
   preferredLocale: localeEnum("preferred_locale").default("ar").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });
@@ -75,8 +75,6 @@ export const foods = pgTable("foods", {
   prepTipEn: text("prep_tip_en"),
 });
 
-/* الأكلة الواحدة حالتها بتختلف حسب العمر (العسل ممنوع قبل سنة ومسموح بعدها)،
-   عشان كده القاعدة في جدول لوحدها مش في جدول foods */
 export const foodAgeRules = pgTable("food_age_rules", {
   id: serial("id").primaryKey(),
   foodId: integer("food_id").notNull().references(() => foods.id, { onDelete: "cascade" }),
@@ -195,4 +193,4 @@ export const pollVotes = pgTable("poll_votes", {
   userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   optionId: integer("option_id").notNull().references(() => pollOptions.id, { onDelete: "cascade" }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-}, (t) => [primaryKey({ columns: [t.postId, t.userId] })]);
+}, (t) => [primaryKey({ columns: [t.postId, t.userId] })]); 
