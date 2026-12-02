@@ -1,36 +1,91 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🤍 Mom Experience Journey | منصة رحلة الأمومة
+
+A calm, playful, bilingual (Arabic RTL / English LTR) web platform for first-time mothers:
+stage-by-stage guidance, smart daily planners, bite-sized guides, and a supportive community.
+
+> ⚠️ **Medical disclaimer:** Content about sleep schedules, weaning, and food safety is
+> for general information only and does not replace a pediatrician's advice.
+> All health content must be reviewed by a qualified pediatrician before publishing.
+
+## Tech Stack
+
+- Next.js (App Router) + TypeScript
+- Tailwind CSS (explicit bracketed values, e.g. `bg-[#FDF8F5]`, `rounded-[24px]`)
+- Framer Motion
+- Neon PostgreSQL + Drizzle ORM
+- Auth.js (Google sign-in only, database sessions)
+- next-intl (`/ar` and `/en` routes)
+
+## Roadmap
+
+- [x] Phase 0: Project setup
+- [x] Phase 1: Visual identity (palette, fonts, RTL/LTR)
+- [x] Phase 2: Database schema, seed, Google auth
+- [x] i18n routing with next-intl
+- [ ] Phase 3: Header + Hero
+- [ ] Phase 4: Interactive stage navigator
+- [ ] Phase 5: Sleep planner
+- [ ] Phase 6: Weaning planner
+- [ ] Phase 7: Food guide (allowed / avoid)
+- [ ] Phase 8: Screen-free play hub
+- [ ] Phase 9: Articles & videos
+- [ ] Phase 10: Moms community
+- [ ] Phase 11: Deployment
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
+cp .env.example .env.local   # then fill in your own values
+npm run db:push              # create tables (development only)
+npm run db:seed              # stages and rooms
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000 (redirects to `/ar`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+See `.env.example`. Never commit `.env.local`.
 
-## Learn More
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Neon pooled connection string |
+| `AUTH_SECRET` | Generate with `npx auth secret` |
+| `AUTH_GOOGLE_ID` | Google OAuth client ID |
+| `AUTH_GOOGLE_SECRET` | Google OAuth client secret |
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Script | What it does |
+| --- | --- |
+| `npm run dev` | Start dev server |
+| `npm run db:push` | Sync schema to the database (dev only) |
+| `npm run db:seed` | Insert initial stages and rooms |
+| `npm run db:studio` | Open Drizzle Studio |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+messages/            UI strings (ar.json, en.json)
+src/
+├── app/[locale]/    Pages (locale in the URL)
+├── components/      UI components
+├── db/              schema.ts, index.ts, seed.ts, queries.ts
+├── i18n/            routing, request config, navigation helpers
+├── lib/             Pure logic (e.g. sleep schedule) and helpers
+└── proxy.ts         Locale routing (Next.js 16 replacement for middleware)
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Conventions
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Colors:** bracketed hex only. Cream `#FDF8F5`, Sand `#F5ECE6`, Terracotta `#E88D67`,
+  Sage `#7A9E7E`, Coral `#D96B6B`, Ink `#2B303A`, Taupe `#6B645C`.
+- **RTL/LTR:** use logical properties (`ms-`, `ps-`, `start-0`, `text-start`), never `ml-`/`pl-`/`left-0`.
+- **Content language:** DB content uses separate columns (`titleAr` / `titleEn`) and is
+  chosen with `pick(locale, ar, en)`. UI strings live in `messages/*.json`.
+- **Auth:** reading is public; posting, commenting, and voting require Google sign-in.
+
+## License
+
+TBD

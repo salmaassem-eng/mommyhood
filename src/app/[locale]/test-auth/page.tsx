@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import { auth, signIn, signOut } from "./../../auth";
+import { auth, signIn, signOut } from "../../../auth";
 
 async function AuthSection() {
   const session = await auth(); // بتقرا الكوكيز 
