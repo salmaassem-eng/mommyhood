@@ -22,7 +22,7 @@ stage-by-stage guidance, smart daily planners, bite-sized guides, and a supporti
 - [x] Phase 1: Visual identity (palette, fonts, RTL/LTR)
 - [x] Phase 2: Database schema, seed, Google auth
 - [x] i18n routing with next-intl
-- [ ] Phase 3: Header + Hero
+- [~] Phase 3: Header + Hero (first pass, design refinement pending)
 - [ ] Phase 4: Interactive stage navigator
 - [ ] Phase 5: Sleep planner
 - [ ] Phase 6: Weaning planner
@@ -85,6 +85,7 @@ src/
 - **Content language:** DB content uses separate columns (`titleAr` / `titleEn`) and is
   chosen with `pick(locale, ar, en)`. UI strings live in `messages/*.json`.
 - **Auth:** reading is public; posting, commenting, and voting require Google sign-in.
+- **Images:** only use photos you have a license for (Unsplash/Pexels or your own). Never copy images from reference designs.
 
 ## License
 
