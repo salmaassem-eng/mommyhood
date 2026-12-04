@@ -29,7 +29,7 @@ export async function Header() {
   return (
     <header className="sticky top-0 z-50 border-b-[1px] border-[#F5ECE6] bg-[#FDF8F5]/85 backdrop-blur-[12px]">
       <div className="mx-auto flex h-[72px] max-w-[1200px] items-center justify-between gap-[16px] px-[20px]">
-        <Logo name={t("brand")} tagline={t("tagline")} />
+        <Logo name={t("brand")} />
 
         <nav className="hidden items-center gap-[32px] md:flex">
           <Link href="/" className="text-[15px] text-[#2B303A] hover:text-[#E88D67]">{links[0].label}</Link>

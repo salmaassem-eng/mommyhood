@@ -22,8 +22,7 @@ stage-by-stage guidance, smart daily planners, bite-sized guides, and a supporti
 - [x] Phase 1: Visual identity (palette, fonts, RTL/LTR)
 - [x] Phase 2: Database schema, seed, Google auth
 - [x] i18n routing with next-intl
-- [~] Phase 3: Header + Hero (first pass, design refinement pending)
-- [ ] Phase 4: Interactive stage navigator
+- [x] Phase 3: Header, Hero, "Why Khota", Essentials (placeholder), Stages section- [ ] Phase 4: Interactive stage navigator
 - [ ] Phase 5: Sleep planner
 - [ ] Phase 6: Weaning planner
 - [ ] Phase 7: Food guide (allowed / avoid)
