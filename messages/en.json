@@ -1,8 +1,61 @@
 {
-  "Home": {
-    "title": "Mom Experience Journey",
-    "subtitle": "Every stage with your little one, calmly and step by step 🤍",
-    "stagesHeading": "Journey stages"
-  },
-  "Common": { "switchLanguage": "العربية" }
+    "Home": {
+        "title": "Mom Experience Journey",
+        "subtitle": "Every stage with your little one, calmly and step by step 🤍"
+    },
+    "Common": {
+        "switchLanguage": "العربية"
+    },
+    "Nav": {
+        "brand": "Mom Journey",
+        "home": "Home",
+        "stages": "Stages",
+        "planners": "Plan your day",
+        "guides": "Guides",
+        "community": "Community",
+        "signIn": "Sign in with Google",
+        "signOut": "Sign out",
+        "menu": "Menu"
+    },
+    "Hero": {
+        "title": "You're not alone on this journey 🤍",
+        "subtitle": "From day one to the teen years, we explain every stage calmly and simply, with tools that organize your day and ease your mind.",
+        "ctaPrimary": "Plan your day",
+        "ctaSecondary": "Join the moms community",
+        "badge": "Safe, judgment-free, and no question is silly",
+        "imageAlt": "A mother playing with her daughter",
+        "eyebrow": "Everything feels new, and that's okay",
+        "highlight1": "Safe and judgment-free",
+        "highlight2": "Moms who get it",
+        "highlight3": "Simple, easy steps"
+    },
+    "Stage": {
+        "back": "All stages",
+        "soon": "Content for this stage is coming soon 🤍"
+    },
+    "Why": {
+        "eyebrow": "Why Khota?",
+        "title": "Everything you need in one place, and you're not alone",
+        "subtitle": "No need to search a thousand places or feel like you're asking the wrong question. Khota brings together information, tools, and moms like you.",
+        "c1Title": "A community of moms like you",
+        "c1Desc": "Talk to a mom whose baby is the same age as yours, and ask anonymously if you like.",
+        "c2Title": "Everything you need to know",
+        "c2Desc": "From sleep to food to play, every stage has its own page with simple, jargon-free explanations.",
+        "c3Title": "An easy, comfortable experience",
+        "c3Desc": "Enter your baby's age, get a ready schedule, and try it in minutes.",
+        "c4Title": "Step by step with your baby",
+        "c4Desc": "Content changes with your baby's age, so you always see what matters right now.",
+        "cta": "Join the moms community"
+    },
+    "Essentials": {
+        "eyebrow": "Essentials",
+        "title": "Things that make your day easier",
+        "subtitle": "Soon you'll be able to find the right products for each stage in one place.",
+        "soon": "Soon"
+    },
+    "StagesSection": {
+        "eyebrow": "Stages",
+        "title": "Know everything about your baby at any age",
+        "subtitle": "Pick your baby's age and open its page to find exactly what's relevant."
+    }
 }
