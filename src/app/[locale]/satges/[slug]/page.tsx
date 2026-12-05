@@ -5,6 +5,7 @@ import { routing } from "../../../../i18n/routing";
 import { Link } from "../../../../i18n/navigation";
 import { getStages } from "../../../../db/queries";
 import { pick } from "../../../../lib/localize";
+import { QASection } from "../../../../components/stage/qa-section";
 
 export async function generateStaticParams() {
   const stages = await getStages();
@@ -44,9 +45,7 @@ export default async function StagePage({
         {pick(locale, stage.descriptionAr, stage.descriptionEn)}
       </p>
 
-      <div className="mt-[40px] rounded-[24px] bg-[#F5ECE6] p-[28px] text-center text-[#6B645C]">
-        {t("soon")}
-      </div>
+      <QASection slug={slug} locale={locale} />
     </main>
   );
 }

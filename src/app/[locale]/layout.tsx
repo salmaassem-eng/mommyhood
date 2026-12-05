@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { routing } from "../../i18n/routing";
 import { Header } from "../../components/layout/header";
 import "../globals.css";
+import { Footer } from "../../components/layout/footer";
 
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
@@ -40,6 +41,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <Header />
           {children}
+          <Footer />
         </NextIntlClientProvider>
       </body>
     </html>
