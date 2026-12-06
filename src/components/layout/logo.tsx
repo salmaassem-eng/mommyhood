@@ -16,7 +16,7 @@ const MOM = [
 const HEART =
   "M54 12.5C54 12.5 49.5 9.5 49.5 6.8C49.5 5.2 50.7 4.2 52 4.2C53 4.2 53.7 4.8 54 5.5C54.3 4.8 55 4.2 56 4.2C57.3 4.2 58.5 5.2 58.5 6.8C58.5 9.5 54 12.5 54 12.5Z";
 
-export function Logo({ name, tagline }: { name: string; tagline: string }) {
+export function Logo({ name }: { name: string }) {
   const reduce = useReducedMotion();
 
   const line = (d: string, delay: number) => (
@@ -59,9 +59,6 @@ export function Logo({ name, tagline }: { name: string; tagline: string }) {
         <span className="flex items-baseline gap-[6px]">
           <span className="text-[22px] font-extrabold leading-[1.2] text-[#2B303A]">{name}</span>
           <span className="h-[6px] w-[6px] rounded-full bg-[#E88D67]" />
-        </span>
-        <span className="mt-[2px] hidden text-[11px] font-medium text-[#6B645C] sm:block">
-          {tagline}
         </span>
       </span>
     </Link>

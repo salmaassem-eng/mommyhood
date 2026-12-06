@@ -7,7 +7,7 @@
         "switchLanguage": "العربية"
     },
     "Nav": {
-        "brand": "Mom Journey",
+        "brand": "khota",
         "home": "Home",
         "stages": "Stages",
         "planners": "Plan your day",
@@ -18,8 +18,7 @@
         "menu": "Menu"
     },
     "Hero": {
-        "title": "You're not alone on this journey 🤍",
-        "subtitle": "From day one to the teen years, we explain every stage calmly and simply, with tools that organize your day and ease your mind.",
+        "title": "You don't have to figure it all out alone","subtitle": "From day one to the teen years, we explain every stage calmly and simply, with tools that organize your day and ease your mind.",
         "ctaPrimary": "Plan your day",
         "ctaSecondary": "Join the moms community",
         "badge": "Safe, judgment-free, and no question is silly",
@@ -30,12 +29,12 @@
         "highlight3": "Simple, easy steps"
     },
     "Stage": {
-        "back": "All stages",
-        "soon": "Content for this stage is coming soon 🤍"
+        "back": "All stages"  ,
+        "soon": "Content for this stage will be available soon 🤍"
     },
     "Why": {
         "eyebrow": "Why Khota?",
-        "title": "Everything you need in one place, and you're not alone",
+        "title": "Everything you need in one place",
         "subtitle": "No need to search a thousand places or feel like you're asking the wrong question. Khota brings together information, tools, and moms like you.",
         "c1Title": "A community of moms like you",
         "c1Desc": "Talk to a mom whose baby is the same age as yours, and ask anonymously if you like.",
@@ -55,7 +54,72 @@
     },
     "StagesSection": {
         "eyebrow": "Stages",
-        "title": "Know everything about your baby at any age",
+        "title": "Know everything about your baby every step",
         "subtitle": "Pick your baby's age and open its page to find exactly what's relevant."
-    }
+    },
+   "Features": {
+  "sleep": {
+    "eyebrow": "Sleep planner",
+    "title": "A sleep schedule that fits your day",
+    "desc": "Enter your baby's age to get a ready schedule, then turn on gentle reminders for every nap.",
+    "cta": "Try the planner",
+    "cardTitle": "Your baby's schedule today",
+    "r1": "Morning nap", "t1": "9:30 AM",
+    "r2": "Afternoon nap", "t2": "1:00 PM",
+    "r3": "Bedtime", "t3": "7:30 PM",
+    "toast": "15 minutes until nap time. Get ready!",
+    "toastSub": "Khota"
+  },
+  "food": {
+    "eyebrow": "Food guide",
+    "title": "Know what's safe and what's not, without the worry",
+    "desc": "Traffic-light colors: green for allowed, red for avoid at your baby's age, with quick prep tips.",
+    "cta": "Open the guide",
+    "age": "By your baby's age",
+    "i1": "Honey", "tag1": "Not before age 1",
+    "i2": "Mashed banana", "tag2": "Allowed",
+    "i3": "Grapes", "tag3": "Cut first"
+  },
+  "community": {
+    "eyebrow": "Moms community",
+    "title": "Moms whose babies are your baby's age",
+    "desc": "Ask, listen, and share. If a question is sensitive, ask anonymously.",
+    "cta": "Join the community",
+    "anon": "Anonymous",
+    "q": "Who's up feeding right now?",
+    "o1": "I'm up",
+    "o2": "Finally asleep",
+    "badge": "Mom-tested",
+    "reply": "Dim lighting during night feeds keeps things calmer."
+  }
+},
+"Trending": {
+  "eyebrow": "From the community",
+  "title": "Questions every mom asks",
+  "subtitle": "General information only, not a substitute for your pediatrician's advice.",
+  "team": "Khota team",
+  "comments": "{count, plural, one {# comment} other {# comments}}",
+  "cta": "Join the conversation"
+},
+"FinalCta": {
+  "title": "Still looking for moms like you?",
+  "subtitle": "Join the Khota community, ask, share, and take your next step with confidence.",
+  "cta": "Join now"
+},
+"Footer": {
+  "about": "Khota is your companion on the motherhood journey: simple guidance, tools that organize your day, and a mom community that gets you.",
+  "explore": "Explore",
+  "home": "Home",
+  "sleepPlanner": "Sleep planner",
+  "weaningPlanner": "Weaning guide",
+  "foodGuide": "Food guide",
+  "playHub": "Smart play",
+  "articles": "Articles & videos",
+  "community": "Moms community",
+  "stages": "Stages",
+  "contact": "Get in touch",
+  "rights": "All rights reserved.",
+  "disclaimer": "Content is for general information only and does not replace medical advice.",
+  "madeWith": "Made with love for every mom"
+}
 }

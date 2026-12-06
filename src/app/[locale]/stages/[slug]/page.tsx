@@ -47,6 +47,6 @@ export default async function StagePage({
       <div className="mt-[40px] rounded-[24px] bg-[#F5ECE6] p-[28px] text-center text-[#6B645C]">
         {t("soon")}
       </div>
-    </main>
+          </main>
   );
 }
