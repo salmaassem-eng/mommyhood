@@ -29,7 +29,9 @@
         "highlight3": "Simple, easy steps"
     },
     "Stage": {
-        "back": "All stages"    },
+        "back": "All stages"  ,
+        "soon": "Content for this stage will be available soon 🤍"
+    },
     "Why": {
         "eyebrow": "Why Khota?",
         "title": "Everything you need in one place",
@@ -55,18 +57,56 @@
         "title": "Know everything about your baby every step",
         "subtitle": "Pick your baby's age and open its page to find exactly what's relevant."
     },
-    "QA": {
+   "Features": {
+  "sleep": {
+    "eyebrow": "Sleep planner",
+    "title": "A sleep schedule that fits your day",
+    "desc": "Enter your baby's age to get a ready schedule, then turn on gentle reminders for every nap.",
+    "cta": "Try the planner",
+    "cardTitle": "Your baby's schedule today",
+    "r1": "Morning nap", "t1": "9:30 AM",
+    "r2": "Afternoon nap", "t2": "1:00 PM",
+    "r3": "Bedtime", "t3": "7:30 PM",
+    "toast": "15 minutes until nap time. Get ready!",
+    "toastSub": "Khota"
+  },
+  "food": {
+    "eyebrow": "Food guide",
+    "title": "Know what's safe and what's not, without the worry",
+    "desc": "Traffic-light colors: green for allowed, red for avoid at your baby's age, with quick prep tips.",
+    "cta": "Open the guide",
+    "age": "By your baby's age",
+    "i1": "Honey", "tag1": "Not before age 1",
+    "i2": "Mashed banana", "tag2": "Allowed",
+    "i3": "Grapes", "tag3": "Cut first"
+  },
+  "community": {
+    "eyebrow": "Moms community",
+    "title": "Moms whose babies are your baby's age",
+    "desc": "Ask, listen, and share. If a question is sensitive, ask anonymously.",
+    "cta": "Join the community",
+    "anon": "Anonymous",
+    "q": "Who's up feeding right now?",
+    "o1": "I'm up",
+    "o2": "Finally asleep",
+    "badge": "Mom-tested",
+    "reply": "Dim lighting during night feeds keeps things calmer."
+  }
+},
+"Trending": {
+  "eyebrow": "From the community",
   "title": "Questions every mom asks",
-  "disclaimer": "General information only, not a substitute for your pediatrician's advice.",
-  "commonQuestion": "Common question",
+  "subtitle": "General information only, not a substitute for your pediatrician's advice.",
   "team": "Khota team",
   "comments": "{count, plural, one {# comment} other {# comments}}",
-  "joinSoon": "Soon you'll be able to ask and comment alongside moms like you."
+  "cta": "Join the conversation"
+},
+"FinalCta": {
+  "title": "Still looking for moms like you?",
+  "subtitle": "Join the Khota community, ask, share, and take your next step with confidence.",
+  "cta": "Join now"
 },
 "Footer": {
-  "ctaTitle": "Have a question or a suggestion?",
-  "ctaText": "Send us your question or idea. We'd love to hear from you.",
-  "ctaButton": "Email us",
   "about": "Khota is your companion on the motherhood journey: simple guidance, tools that organize your day, and a mom community that gets you.",
   "explore": "Explore",
   "home": "Home",

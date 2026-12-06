@@ -29,23 +29,8 @@ export async function Footer() {
   return (
     <footer className="mt-[40px] rounded-t-[40px] bg-[#F5ECE6]">
       <div className="mx-auto max-w-[1200px] px-[20px] pb-[32px] pt-[56px]">
-        {/* شريط التواصل */}
-        <div className="flex flex-col items-start justify-between gap-[24px] rounded-[32px] bg-[#E88D67] p-[32px] md:flex-row md:items-center md:p-[48px]">
-          <div>
-            <h2 className="text-[26px] font-bold leading-[1.4] text-white md:text-[34px]">{t("ctaTitle")}</h2>
-            <p className="mt-[6px] text-[16px] leading-[1.8] text-white/90">{t("ctaText")}</p>
-          </div>
-          <a
-            href={`mailto:${site.email}`}
-            className="inline-flex shrink-0 items-center gap-[8px] rounded-full bg-white px-[28px] py-[12px] text-[15px] font-semibold text-[#2B303A] transition-transform hover:scale-[1.03]"
-          >
-            <Mail size={18} aria-hidden="true" />
-            {t("ctaButton")}
-          </a>
-        </div>
-
         {/* الأعمدة */}
-        <div className="mt-[48px] grid gap-[40px] md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-[40px] md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo name={nav("brand")} />
             <p className="mt-[16px] max-w-[320px] text-[14px] leading-[1.9] text-[#6B645C]">{t("about")}</p>

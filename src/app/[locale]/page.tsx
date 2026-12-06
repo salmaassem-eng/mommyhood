@@ -3,9 +3,11 @@ import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "../../i18n/routing";
 import { Hero } from "../../components/home/hero";
-import { WhyKhota } from "../../components/home/why";
-import { EssentialsSection } from "../../components/home/essentials-section";
+import { FeaturesSection } from "../../components/home/features-section";
 import { StagesSection } from "../../components/home/stages-section";
+import { TrendingPosts } from "../../components/home/trending-posts";
+import { EssentialsSection } from "../../components/home/essentials-section";
+import { FinalCta } from "../../components/home/final-cta";
 
 export default async function HomePage({
   params,
@@ -19,9 +21,11 @@ export default async function HomePage({
   return (
     <main>
       <Hero />
-      <WhyKhota />
-      <EssentialsSection />
+      <FeaturesSection />
       <StagesSection />
+      <TrendingPosts />
+      <EssentialsSection />
+      <FinalCta />
     </main>
   );
 }
