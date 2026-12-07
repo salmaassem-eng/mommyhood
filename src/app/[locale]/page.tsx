@@ -21,8 +21,8 @@ export default async function HomePage({
   return (
     <main>
       <Hero />
-      <FeaturesSection />
       <StagesSection />
+      <FeaturesSection />
       <TrendingPosts />
       <EssentialsSection />
       <FinalCta />
