@@ -25,7 +25,9 @@ stage-by-stage guidance, smart daily planners, bite-sized guides, and a supporti
 - [x] Phase 3: Header, Hero, "Why Khota", Essentials (placeholder), Stages section- [ ] Phase 4: Interactive stage navigator
 - [ ] Phase 5: Sleep planner
 - [ ] Phase 6: Weaning planner
-- [x] Phase 7: Food guide (`/guides/food`), content pending pediatric revie
+- [x] Phase 7: Guides hub (`/guides`), food guide + food detail pages (content pending pediatric review)
+- **Fonts:** Righteous (Latin) + Baloo Bhaijaan 2 (Arabic fallback) via `next/font/google`.
+- **Images:** placed under `public/images/{guides,readiness,foods}/`; missing files fall back to animated icons.
 - [ ] Phase 8: Screen-free play hub
 - [ ] Phase 9: Articles & videos
 - [~] Phase 10: Moms community UI done (static posts, local-only interactions); DB wiring pending

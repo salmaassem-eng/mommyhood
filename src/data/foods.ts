@@ -45,6 +45,15 @@ export function statusAt(food: Food, months: number): FoodRule | null {
   );
 }
 
+export function getFoodBySlug(slug: string): Food | undefined {
+  return getFoods().find((f) => f.slug === slug);
+}
+
+// كل الـ slugs من غير فلتر المراجعة، عشان generateStaticParams
+export function allFoodSlugs(): string[] {
+  return foods.map((f) => f.slug);
+}
+
 const foods: Food[] = [
   {
     slug: "honey", icon: "droplets", choking: false, reviewed: false,

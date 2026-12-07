@@ -22,7 +22,7 @@ export async function Header() {
   const links = [
     { href: "/", label: t("home") },
     { href: "/planners/sleep", label: t("planners") },
-    { href: "/guides/food", label: t("guides") },
+    { href: "/guides", label: t("guides") },
     { href: "/community", label: t("community") },
   ];
 

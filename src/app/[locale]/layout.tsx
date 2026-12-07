@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { Cairo, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -7,9 +6,10 @@ import { routing } from "../../i18n/routing";
 import { Header } from "../../components/layout/header";
 import "../globals.css";
 import { Footer } from "../../components/layout/footer";
+import { Righteous, Baloo_Bhaijaan_2 } from "next/font/google";
 
-const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
-const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-jakarta" });
+const righteous = Righteous({ subsets: ["latin"], weight: "400", variable: "--font-righteous" });
+const baloo = Baloo_Bhaijaan_2({ subsets: ["arabic", "latin"], variable: "--font-baloo" });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
@@ -31,12 +31,11 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={isAr ? "rtl" : "ltr"}
-      className={`${cairo.variable} ${jakarta.variable}`}
+      className={`${righteous.variable} ${baloo.variable}`}
     >
       <body
-        className={`${
-          isAr ? "font-[family-name:var(--font-cairo)]" : "font-[family-name:var(--font-jakarta)]"
-        } bg-[#FDF8F5] text-[#2B303A] antialiased`}
+        className={`${isAr ? "font-[family-name:var(--font-righteous)]" : "font-[family-name:var(--font-baloo)]"
+          } bg-[#FDF8F5] text-[#2B303A] antialiased`}
       >
         <NextIntlClientProvider>
           <Header />

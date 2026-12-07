@@ -1,61 +1,69 @@
 import { getTranslations } from "next-intl/server";
-import { Check, X } from "lucide-react";
+import { Ban, Baby, CalendarX, Check, Eye, Hourglass, Utensils, X } from "lucide-react";
 import { Reveal } from "../ui/reveal";
-import { SectionHeading } from "../home/section-heading";
+import { SmartImage } from "../ui/smart-image";
+import { IconBubble } from "../ui/icon-bubble";
 
 export async function Readiness() {
   const t = await getTranslations("Food");
-  const panels = [
+
+  const groups = [
     {
-      title: t("readyTitle"), Icon: Check, color: "#7A9E7E",
-      items: [t("ready1"), t("ready2"), t("ready3")],
+      title: t("readyTitle"), color: "#7A9E7E", HeadIcon: Check,
+      tiles: [
+        { key: "ready1", Icon: Baby }, { key: "ready2", Icon: Eye }, { key: "ready3", Icon: Utensils },
+      ],
     },
     {
-      title: t("notReadyTitle"), Icon: X, color: "#D96B6B",
-      items: [t("notReady1"), t("notReady2"), t("notReady3")],
+      title: t("notReadyTitle"), color: "#D96B6B", HeadIcon: X,
+      tiles: [
+        { key: "notReady1", Icon: Ban }, { key: "notReady2", Icon: Hourglass }, { key: "notReady3", Icon: CalendarX },
+      ],
     },
   ];
 
   return (
-    <section className="mt-[72px]">
+    <section className="mt-[40px]">
       <Reveal inView>
-        <SectionHeading
-          eyebrow={t("readinessEyebrow")}
-          title={t("readinessTitle")}
-          subtitle={t("readinessSubtitle")}
-        />
+        <h2 className="text-[28px] text-[#2B303A] md:text-[40px]">{t("readinessTitle")}</h2>
+        <p className="mt-[4px] text-[16px] text-[#6B645C]">{t("readinessSub")}</p>
       </Reveal>
 
-      <div className="mt-[32px] grid gap-[16px] md:grid-cols-2">
-        {panels.map((p, pi) => (
-          <Reveal inView key={p.title} delay={pi * 0.1}>
-            <div className="h-full rounded-[28px] p-[24px]" style={{ backgroundColor: `${p.color}14` }}>
-              <h3 className="flex items-center gap-[10px] text-[18px] font-semibold text-[#2B303A]">
-                <span
-                  className="flex h-[32px] w-[32px] items-center justify-center rounded-full text-white"
-                  style={{ backgroundColor: p.color }}
-                >
-                  <p.Icon size={16} aria-hidden="true" />
-                </span>
-                {p.title}
-              </h3>
-              <ul className="mt-[16px] space-y-[12px]">
-                {p.items.map((text, i) => (
-                  <Reveal inView key={text} delay={0.15 + i * 0.1} y={12}>
-                    <li className="rounded-[16px] bg-white/70 px-[16px] py-[12px] text-[15px] leading-[1.8] text-[#2B303A]">
-                      {text}
-                    </li>
+      <div className="mt-[24px] space-y-[28px]">
+        {groups.map((g, gi) => (
+          <div key={g.title}>
+            <Reveal inView delay={gi * 0.1}>
+              <span
+                className="inline-flex items-center gap-[8px] rounded-full px-[16px] py-[8px] text-[15px] text-white"
+                style={{ backgroundColor: g.color }}
+              >
+                <g.HeadIcon size={16} aria-hidden="true" />
+                {g.title}
+              </span>
+            </Reveal>
+            <ul className="mt-[14px] grid grid-cols-1 gap-[16px] sm:grid-cols-3">
+              {g.tiles.map(({ key, Icon }, i) => (
+                <li key={key}>
+                  <Reveal inView delay={0.1 + i * 0.12}>
+                    <div className="overflow-hidden rounded-[28px] bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]">
+                      <div className="relative aspect-[4/3]" style={{ backgroundColor: `${g.color}1F` }}>
+                        <SmartImage
+                          src={`/images/readiness/${key}.jpg`}
+                          alt={t(key)}
+                          fallback={<IconBubble color={g.color}><Icon size={34} aria-hidden="true" /></IconBubble>}
+                        />
+                      </div>
+                      <p className="px-[14px] py-[12px] text-center text-[15px] text-[#2B303A]">{t(key)}</p>
+                    </div>
                   </Reveal>
-                ))}
-              </ul>
-            </div>
-          </Reveal>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
       </div>
 
-      <p className="mx-auto mt-[24px] max-w-[640px] text-center text-[14px] leading-[1.9] text-[#6B645C]">
-        {t("readinessNote")}
-      </p>
+      <p className="mt-[20px] text-[13px] text-[#6B645C]">{t("readinessNote")}</p>
     </section>
   );
 }
