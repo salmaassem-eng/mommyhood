@@ -13,7 +13,7 @@ import { LanguageSwitcher } from "./language-switcher";
 export async function Header() {
   const t = await getTranslations("Nav");
   const locale = (await getLocale()) as Locale;
-  const stageRows = await getStages(); 
+  const stageRows = await getStages();
   const stages = stageRows.map((s) => ({
     slug: s.slug,
     label: pick(locale, s.titleAr, s.titleEn) ?? s.slug,
@@ -22,7 +22,7 @@ export async function Header() {
   const links = [
     { href: "/", label: t("home") },
     { href: "/planners/sleep", label: t("planners") },
-    { href: "/guides/food", label: t("guides") },
+    { href: "/guides", label: t("guides") },
     { href: "/community", label: t("community") },
   ];
 
