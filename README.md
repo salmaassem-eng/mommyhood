@@ -88,6 +88,7 @@ src/
 - **Auth:** reading is public; posting, commenting, and voting require Google sign-in.
 - **Images:** only use photos you have a license for (Unsplash/Pexels or your own). Never copy images from reference designs.
 - **Medical content:** items in `src/data/community-posts.ts` and `src/data/foods.ts` must be reviewed by a pediatrician before `reviewed: true`. In production, unreviewed items are hidden unless `SHOW_UNREVIEWED_QA=true`.
+- **Brand:** the logo is the 3-footprint mark (`src/components/brand/khota-mark.tsx`) + wordmark; Arabic "خُطى" and English "Khota" are always both visible. Static copies live in `public/brand/` and `src/app/icon.svg`.
 
 ## License
 

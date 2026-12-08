@@ -13,7 +13,7 @@ import { LanguageSwitcher } from "./language-switcher";
 export async function Header() {
   const t = await getTranslations("Nav");
   const locale = (await getLocale()) as Locale;
-  const stageRows = await getStages(); 
+  const stageRows = await getStages();
   const stages = stageRows.map((s) => ({
     slug: s.slug,
     label: pick(locale, s.titleAr, s.titleEn) ?? s.slug,
