@@ -101,6 +101,77 @@
       "reply": "Dim lighting during night feeds keeps things calmer."
     }
   },
+  "Play": {
+    "eyebrow": "Play guide",
+    "title": "What shall we play today?",
+    "subtitle": "Pick your baby's age and start.",
+    "back": "All ages",
+    "ages": {
+      "b0": {
+        "title": "Birth – 3 months",
+        "line": "Eyes, sounds, and touch",
+        "intro": "The best toy at first is you: your face, voice, and arms."
+      },
+      "b3": {
+        "title": "3 – 6 months",
+        "line": "Grabbing, chewing, discovering",
+        "intro": "He starts gripping things and exploring with his hands and mouth."
+      },
+      "b6": {
+        "title": "6 – 12 months",
+        "line": "Crawling, banging, copying",
+        "intro": "He's learning cause and effect, and everything becomes a toy."
+      },
+      "b12": {
+        "title": "1 – 2 years",
+        "line": "Walking, scribbling, naming",
+        "intro": "Movement, first words, and the first scribble."
+      },
+      "b24": {
+        "title": "2 – 3 years",
+        "line": "Drawing, imagining, solving",
+        "intro": "Imagination and focus, and he starts holding a crayon."
+      }
+    },
+    "categories": {
+      "all": "All",
+      "toy": "Toys",
+      "home": "From home",
+      "create": "Draw & write",
+      "learn": "Learning",
+      "move": "Movement"
+    },
+    "minutes": "{count} min",
+    "screenHub": {
+      "title": "Phones and TV?",
+      "p1": "Under 1: no",
+      "p2": "Age 1: avoid",
+      "p3": "Age 2+: up to 1 hour",
+      "source": "Based on WHO guidelines (2019)"
+    },
+    "screenTitle": "Phones and screens",
+    "screen": {
+      "none": {
+        "tag": "No screens",
+        "text": "At this age floor play, your arms, and your voice are best."
+      },
+      "avoid": {
+        "tag": "Best avoided",
+        "text": "WHO doesn't recommend screens at this age. Try books, songs, and movement instead."
+      },
+      "limited": {
+        "tag": "In moderation",
+        "text": "No more than 1 hour a day, and less is better. Choose age-appropriate content, watch with him, and talk about what he sees. Reading and storytelling are the best alternatives."
+      }
+    },
+    "materials": "You'll need",
+    "steps": "Steps",
+    "skills": "He's learning",
+    "safety": "Careful",
+    "related": "More play for this age",
+    "underReview": "This guide is under medical review and will be published soon.",
+    "disclaimer": "General information only, not a substitute for your pediatrician's advice. Always stay beside your baby while he plays."
+  },
   "Trending": {
     "eyebrow": "From the community",
     "title": "Questions every mom asks",
