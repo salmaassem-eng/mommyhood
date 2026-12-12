@@ -9,6 +9,7 @@ export const contentType = pgEnum("content_type", ["article", "video"]);
 export const postType = pgEnum("post_type", ["question", "poll", "tip"]);
 export const planType = pgEnum("plan_type", ["sleep", "weaning"]);
 export const localeEnum = pgEnum("locale", ["ar", "en"]);
+export const lifeStage = pgEnum("life_stage", ["planning", "pregnant", "baby"]);
 
 /* ───────────── 1) Auth (Auth.js + Google فقط) ─────────────*/
 
@@ -46,6 +47,10 @@ export const profiles = pgTable("profiles", {
   nickname: text("nickname"),                 // اسم مستعار للمجتمع
   babyName: text("baby_name"),
   babyBirthDate: date("baby_birth_date"),
+    lifeStage: lifeStage("life_stage"),          // null = لسه ما جاوبتش
+  pregnancyMonth: integer("pregnancy_month"),
+  dueDate: date("due_date"),                   // تقريبي، متحسوب من الشهر
+  onboardedAt: timestamp("onboarded_at"),
   preferredLocale: localeEnum("preferred_locale").default("ar").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 });

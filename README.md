@@ -23,7 +23,10 @@ stage-by-stage guidance, smart daily planners, bite-sized guides, and a supporti
 - [x] Phase 2: Database schema, seed, Google auth
 - [x] i18n routing with next-intl
 - [x] Phase 3: Header, Hero, "Why Khota", Essentials (placeholder), Stages section- [ ] Phase 4: Interactive stage navigator
-- [ ] Phase 5: Sleep planner
+- [x] Phase 5: Sleep planner (`/planners/sleep`) with onboarding modal, editable schedule, in-site reminders
+- **Sleep logic:** `src/lib/sleep-logic.ts` (wake-window templates; total sleep ranges per WHO 2019). Wake windows are consumer guidance, not an official standard: pediatrician review required before launch.
+- **Reminders** only appear while the site is open in a tab. Web push (table `push_subscriptions` already exists) is the planned next step.
+- **Profile data** (`life_stage`, birth date, pregnancy month) is used for the sleep planner only for now.
 - [ ] Phase 6: Weaning planner
 - [x] Phase 7: Guides hub (`/guides`), food guide + food detail pages (content pending pediatric review)
 - **Fonts:** Righteous (Latin) + Baloo Bhaijaan 2 (Arabic fallback) via `next/font/google`.
