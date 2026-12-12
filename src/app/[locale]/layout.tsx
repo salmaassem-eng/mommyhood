@@ -7,6 +7,9 @@ import { Header } from "../../components/layout/header";
 import "../globals.css";
 import { Footer } from "../../components/layout/footer";
 import { Righteous, Baloo_Bhaijaan_2 } from "next/font/google";
+import { Suspense } from "react";
+import { OnboardingGate } from "../../components/onboarding/onboarding-gate";
+import { SleepReminders } from "../../components/reminders/sleep-reminders";
 
 const righteous = Righteous({ subsets: ["latin"], weight: "400", variable: "--font-righteous" });
 const baloo = Baloo_Bhaijaan_2({ subsets: ["arabic", "latin"], variable: "--font-baloo" });
@@ -41,6 +44,10 @@ export default async function LocaleLayout({
           <Header />
           {children}
           <Footer />
+          <Suspense fallback={null}>
+            <OnboardingGate />
+          </Suspense>
+          <SleepReminders />
         </NextIntlClientProvider>
       </body>
     </html>
