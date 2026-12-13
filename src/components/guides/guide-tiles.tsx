@@ -1,11 +1,10 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
-import { Apple, ArrowRight, Bath, HeartPulse, Moon, Puzzle, Smile } from "lucide-react";
+import { Apple, ArrowRight, Milk, HeartPulse, Moon, Puzzle, Smile } from "lucide-react";
 import { Link } from "../../i18n/navigation";
 import { SmartImage } from "../ui/smart-image";
 
-const ICONS = { food: Apple, play: Puzzle, sleep: Moon, bath: Bath, firstAid: HeartPulse, teething: Smile } as const;
-
+const ICONS = { food: Apple, play: Puzzle, sleep: Moon, weaning: Milk, firstAid: HeartPulse, teething: Smile } as const;
 export type Tile = {
   key: keyof typeof ICONS;
   href: string;
@@ -25,7 +24,7 @@ export function GuideTiles({ tiles, soon }: { tiles: Tile[]; soon: string }) {
           <motion.div
             whileHover={tl.live && !reduce ? { y: -8, rotate: -1.5 } : undefined}
             transition={{ type: "spring", stiffness: 300, damping: 18 }}
-            className="overflow-hidden rounded-[32px] bg-white shadow-[0_12px_32px_rgba(43,48,58,0.10)]"
+            className="overflow-hidden rounded-[20px] bg-white shadow-[0_12px_32px_rgba(43,48,58,0.10)]"
           >
             <div className="relative aspect-[4/3]" style={{ backgroundColor: `${tl.color}26` }}>
               <SmartImage

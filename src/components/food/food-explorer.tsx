@@ -128,7 +128,7 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
 
       {/* الكروت */}
       {visible.length === 0 ? (
-        <p className="mt-[20px] rounded-[24px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">
+        <p className="mt-[20px] rounded-[16px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">
           {t("empty")}
         </p>
       ) : (
@@ -150,7 +150,7 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
                     <motion.div
                       whileHover={reduce ? undefined : { y: -6, rotate: -1.5 }}
                       transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                      className="overflow-hidden rounded-[28px] bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]"
+                      className="overflow-hidden rounded-[16px] bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]"
                     >
                       <div className="relative aspect-[4/3]" style={{ backgroundColor: `${color}1F` }}>
                         <SmartImage

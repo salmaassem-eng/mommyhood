@@ -27,12 +27,15 @@ stage-by-stage guidance, smart daily planners, bite-sized guides, and a supporti
 - **Sleep logic:** `src/lib/sleep-logic.ts` (wake-window templates; total sleep ranges per WHO 2019). Wake windows are consumer guidance, not an official standard: pediatrician review required before launch.
 - **Reminders** only appear while the site is open in a tab. Web push (table `push_subscriptions` already exists) is the planned next step.
 - **Profile data** (`life_stage`, birth date, pregnancy month) is used for the sleep planner only for now.
-- [ ] Phase 6: Weaning planner
-- [x] Phase 7: Guides hub (`/guides`), food guide + food detail pages (content pending pediatric review)
+- [x] Phase 6: Guides hub (`/guides`), food guide + food detail pages (content pending pediatric review)
 - **Fonts:** Righteous (Latin) + Baloo Bhaijaan 2 (Arabic fallback) via `next/font/google`.
 - **Images:** placed under `public/images/{guides,readiness,foods}/`; missing files fall back to animated icons.
-- [ ] Phase 8: Screen-free play hub
-- [ ] Phase 9: Articles & videos
+- [ ] Phase 7: Screen-free play hub
+- [x] Phase 8: Stage articles (`content/articles/<stage>/<slug>.<locale>.md`), written as Markdown files. See `content/articles/README.md`.
+- **Articles:** `reviewed: false` articles are hidden in production unless `SHOW_UNREVIEWED_QA=true`. Images by convention: `public/images/articles/<stage>/<slug>.jpg`.
+- **Design:** card radius 16px, inner images 12px, large sections 20–24px; chips and buttons stay pill-shaped.
+- [x] Phase 9: Weaning guide (`/guides/weaning`): Markdown articles in `content/articles/weaning/`.
+- **Community** is fully real now (no static posts); home page questions are an editorial FAQ and link to `/community`.
 - [~] Phase 10: Moms community UI done (static posts, local-only interactions); DB wiring pending
 - [ ] Phase 11: Deployment
 

@@ -31,7 +31,7 @@ export function ActivityExplorer({
   return (
     <div>
       {/* الشاشات */}
-      <div className="flex items-start gap-[14px] rounded-[28px] p-[18px]" style={{ backgroundColor: `${screen.color}1A` }}>
+      <div className="flex items-start gap-[14px] rounded-[16px] p-[18px]" style={{ backgroundColor: `${screen.color}1A` }}>
         <span
           className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-white"
           style={{ backgroundColor: screen.color }}
@@ -93,7 +93,7 @@ export function ActivityExplorer({
                   <motion.div
                     whileHover={reduce ? undefined : { y: -6, rotate: -1.5 }}
                     transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                    className="overflow-hidden rounded-[28px] bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]"
+                    className="overflow-hidden rounded-[16px] bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]"
                   >
                     <div className="relative aspect-[4/3]" style={{ backgroundColor: `${color}26` }}>
                       <SmartImage

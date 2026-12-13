@@ -48,7 +48,7 @@ export default async function PlayAgePage({
       </Link>
 
       <header
-        className="relative mt-[16px] overflow-hidden rounded-[40px] px-[24px] py-[36px] text-center md:py-[48px]"
+        className="relative mt-[16px] overflow-hidden rounded-[24px] px-[24px] py-[36px] text-center md:py-[48px]"
         style={{ backgroundColor: `${ageDef.color}22` }}
       >
         <FloatingShapes />
@@ -64,7 +64,7 @@ export default async function PlayAgePage({
 
       <div className="mt-[28px]">
         {items.length === 0 ? (
-          <p className="rounded-[24px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">{t("underReview")}</p>
+          <p className="rounded-[16px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">{t("underReview")}</p>
         ) : (
           <ActivityExplorer
             ageId={ageDef.id}

@@ -56,7 +56,7 @@ export default async function FoodDetailPage({
 
       <div className="mt-[20px] grid items-center gap-[28px] md:grid-cols-2">
         <Reveal>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[32px] bg-[#F5ECE6]">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-[#F5ECE6]">
             <SmartImage
               src={`/images/foods/${slug}.jpg`}
               alt={name}
@@ -80,7 +80,7 @@ export default async function FoodDetailPage({
               const { color, Icon } = STATUS[a.status];
               return (
                 <Reveal key={a.id} delay={0.2 + i * 0.12} y={14}>
-                  <li className="rounded-[20px] p-[14px]" style={{ backgroundColor: `${color}1A` }}>
+                  <li className="rounded-[12px] p-[14px]" style={{ backgroundColor: `${color}1A` }}>
                     <div className="flex items-center justify-between gap-[8px]">
                       <span className="text-[15px] text-[#2B303A]">{a.label}</span>
                       <span
@@ -112,7 +112,7 @@ export default async function FoodDetailPage({
               playsInline
               preload="metadata"
               src={extra.video}
-              className="mt-[20px] w-full rounded-[28px] bg-[#2B303A]"
+              className="mt-[20px] w-full rounded-[16px] bg-[#2B303A]"
             />
           </Reveal>
         )}
@@ -121,8 +121,8 @@ export default async function FoodDetailPage({
           {steps.map((text, i) => (
             <li key={i}>
               <Reveal inView delay={0.05}>
-                <div className="flex flex-col gap-[16px] overflow-hidden rounded-[28px] bg-white p-[16px] shadow-[0_8px_24px_rgba(43,48,58,0.08)] sm:flex-row sm:items-center">
-                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[20px] bg-[#F5ECE6] sm:w-[260px]">
+                <div className="flex flex-col gap-[16px] overflow-hidden rounded-[16px] bg-white p-[16px] shadow-[0_8px_24px_rgba(43,48,58,0.08)] sm:flex-row sm:items-center">
+                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[12px] bg-[#F5ECE6] sm:w-[260px]">
                     <SmartImage
                       src={`/images/foods/${slug}-${i + 1}.jpg`}
                       alt=""

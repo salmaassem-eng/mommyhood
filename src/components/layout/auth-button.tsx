@@ -1,25 +1,31 @@
 import { getTranslations } from "next-intl/server";
 import { auth, signIn, signOut } from "../../auth";
+import { displayName } from "../../db/community-queries";
+import { getProfile } from "../../db/sleep-queries";
+import { UserMenu } from "./user-menu";
 
-const pill =
-  "rounded-full px-[20px] py-[9px] text-[14px] font-semibold transition-colors";
-
-export async function AuthButton() {
+export async function AuthButton({ variant = "dropdown" }: { variant?: "dropdown" | "inline" }) {
   const t = await getTranslations("Nav");
-  const session = await auth(); 
+  const session = await auth();
 
-  if (session?.user) {
+  if (session?.user?.id) {
+    const profile = await getProfile(session.user.id);
+    const name = displayName(profile?.nickname ?? null, session.user.name ?? null);
     return (
-      <form action={async () => { "use server"; await signOut(); }}>
-        <button className={`${pill} border-[1px] border-[#2B303A] text-[#2B303A] hover:bg-[#F5ECE6]`}>
-          {t("signOut")}
-        </button>
-      </form>
+      <UserMenu
+        name={name}
+        seed={session.user.id}
+        profileLabel={t("profile")}
+        signOutLabel={t("signOut")}
+        signOutAction={async () => { "use server"; await signOut(); }}
+        variant={variant}
+      />
     );
   }
+
   return (
     <form action={async () => { "use server"; await signIn("google"); }}>
-      <button className={`${pill} bg-[#E88D67] text-white hover:bg-[#DE7F58]`}>
+      <button className="rounded-full bg-[#E88D67] px-[20px] py-[9px] text-[14px] text-white transition-colors hover:bg-[#DE7F58]">
         {t("signIn")}
       </button>
     </form>

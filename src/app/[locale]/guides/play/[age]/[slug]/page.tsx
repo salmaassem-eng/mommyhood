@@ -47,7 +47,7 @@ export default async function ActivityPage({
       </Link>
 
       <Reveal>
-        <div className="relative mt-[16px] aspect-[16/9] overflow-hidden rounded-[36px]" style={{ backgroundColor: `${color}26` }}>
+        <div className="relative mt-[16px] aspect-[16/9] overflow-hidden rounded-[24px]" style={{ backgroundColor: `${color}26` }}>
           <SmartImage
             src={`/images/play/${act.slug}.jpg`}
             alt={title}
@@ -75,7 +75,7 @@ export default async function ActivityPage({
 
       {act.safety && (
         <Reveal inView>
-          <div className="mt-[24px] flex items-start gap-[12px] rounded-[20px] bg-[#D96B6B]/10 p-[16px] text-[#2B303A]">
+          <div className="mt-[24px] flex items-start gap-[12px] rounded-[12px] bg-[#D96B6B]/10 p-[16px] text-[#2B303A]">
             <ShieldAlert size={20} className="mt-[2px] shrink-0 text-[#D96B6B]" aria-hidden="true" />
             <p className="text-[14px] leading-[1.8]">
               <span className="font-bold">{t("safety")}: </span>
@@ -120,7 +120,7 @@ export default async function ActivityPage({
               playsInline
               preload="metadata"
               src={act.video}
-              className="mt-[20px] w-full rounded-[28px] bg-[#2B303A]"
+              className="mt-[20px] w-full rounded-[16px] bg-[#2B303A]"
             />
           </Reveal>
         )}
@@ -129,8 +129,8 @@ export default async function ActivityPage({
           {act.steps.map((s, i) => (
             <li key={i}>
               <Reveal inView delay={0.05}>
-                <div className="flex flex-col gap-[16px] overflow-hidden rounded-[28px] bg-white p-[16px] shadow-[0_8px_24px_rgba(43,48,58,0.08)] sm:flex-row sm:items-center">
-                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[20px] sm:w-[260px]" style={{ backgroundColor: `${color}1F` }}>
+                <div className="flex flex-col gap-[16px] overflow-hidden rounded-[16px] bg-white p-[16px] shadow-[0_8px_24px_rgba(43,48,58,0.08)] sm:flex-row sm:items-center">
+                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[12px] sm:w-[260px]" style={{ backgroundColor: `${color}1F` }}>
                     <SmartImage
                       src={`/images/play/${act.slug}-${i + 1}.jpg`}
                       alt=""
@@ -158,7 +158,7 @@ export default async function ActivityPage({
               <li key={r.slug}>
                 <Link
                   href={`/guides/play/${r.age}/${r.slug}`}
-                  className="flex items-center justify-between gap-[8px] rounded-[20px] bg-[#F5ECE6] px-[16px] py-[14px] text-[15px] text-[#2B303A] transition-transform hover:-translate-y-[3px]"
+                  className="flex items-center justify-between gap-[8px] rounded-[12px] bg-[#F5ECE6] px-[16px] py-[14px] text-[15px] text-[#2B303A] transition-transform hover:-translate-y-[3px]"
                 >
                   {pick(locale, r.title.ar, r.title.en)}
                   <ArrowRight size={16} className="shrink-0 rtl:rotate-180" aria-hidden="true" />

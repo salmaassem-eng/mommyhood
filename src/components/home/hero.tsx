@@ -13,7 +13,7 @@ export async function Hero() {
   ] as const;
 
   return (
-    <section className="relative isolate flex min-h-[calc(100svh-72px)] items-center justify-center overflow-hidden">
+    <section className="relative isolate flex min-h-[calc(100svh-56px)] md:min-h-[calc(100svh-72px)] items-center justify-center overflow-hidden">
       <HeroImage alt={t("imageAlt")} />
 
       {/* طبقة غامقة خفيفة عشان النص يتقري فوق أي جزء من الصورة */}

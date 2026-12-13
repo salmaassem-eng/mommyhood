@@ -45,7 +45,7 @@ export async function Readiness() {
               {g.tiles.map(({ key, Icon }, i) => (
                 <li key={key}>
                   <Reveal inView delay={0.1 + i * 0.12}>
-                    <div className="overflow-hidden rounded-[28px] bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]">
+                    <div className="overflow-hidden rounded-[16px] bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]">
                       <div className="relative aspect-[4/3]" style={{ backgroundColor: `${g.color}1F` }}>
                         <SmartImage
                           src={`/images/readiness/${key}.jpg`}

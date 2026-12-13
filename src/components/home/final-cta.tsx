@@ -8,7 +8,7 @@ export async function FinalCta() {
   return (
     <section className="mx-auto max-w-[1200px] px-[20px] py-[40px] md:py-[72px]">
       <Reveal inView>
-        <div className="relative overflow-hidden rounded-[40px] bg-[linear-gradient(135deg,#E88D67_0%,#F2B49A_100%)] px-[24px] py-[56px] text-center md:py-[88px]">
+        <div className="relative overflow-hidden rounded-[24px] bg-[linear-gradient(135deg,#E88D67_0%,#F2B49A_100%)] px-[24px] py-[56px] text-center md:py-[88px]">
           <FloatingHearts />
           <div className="relative">
             <h2 className="mx-auto max-w-[680px] text-[28px] font-bold leading-[1.4] text-white md:text-[44px]">

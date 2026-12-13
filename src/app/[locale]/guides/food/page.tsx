@@ -41,7 +41,7 @@ export default async function FoodGuidePage({
 
   return (
     <main className="mx-auto max-w-[1200px] px-[20px] py-[32px] md:py-[48px]">
-      <header className="relative overflow-hidden rounded-[40px] bg-[#7A9E7E]/15 px-[24px] py-[40px] text-center md:py-[56px]">
+      <header className="relative overflow-hidden rounded-[24px] bg-[#7A9E7E]/15 px-[24px] py-[40px] text-center md:py-[56px]">
         <FloatingShapes />
         <Reveal>
           <div className="relative">
@@ -62,7 +62,7 @@ export default async function FoodGuidePage({
         </Reveal>
         <div className="mt-[20px]">
           {items.length === 0 ? (
-            <p className="rounded-[24px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">
+            <p className="rounded-[16px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">
               {t("underReview")}
             </p>
           ) : (

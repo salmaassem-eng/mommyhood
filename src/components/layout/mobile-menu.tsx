@@ -1,17 +1,18 @@
 "use client";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Link } from "../../i18n/navigation";
 
 type L = { href: string; label: string };
 
 export function MobileMenu({
-  menuLabel, links, stagesLabel, stages,
+  menuLabel, links, stagesLabel, stages, extra,
 }: {
   menuLabel: string;
   links: L[];
   stagesLabel: string;
   stages: { slug: string; label: string }[];
+  extra: ReactNode; // اللغة وتسجيل الدخول
 }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
@@ -38,15 +39,18 @@ export function MobileMenu({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ type: "spring", stiffness: 400, damping: 32 }}
-            className="absolute inset-x-0 top-[100%] border-b-[1px] border-[#F5ECE6] bg-[#FDF8F5] px-[20px] py-[12px] shadow-[0_12px_32px_rgba(43,48,58,0.10)]"
+            className="absolute inset-x-0 top-[100%] max-h-[calc(100svh-56px)] overflow-y-auto border-b-[1px] border-[#F5ECE6] bg-[#FDF8F5] px-[20px] py-[12px] shadow-[0_12px_32px_rgba(43,48,58,0.10)]"
           >
             {links.map((l) => (
               <Link key={l.href} href={l.href} onClick={close} className={item}>{l.label}</Link>
             ))}
-            <p className="mt-[8px] px-[12px] text-[13px] font-semibold text-[#6B645C]">{stagesLabel}</p>
+            <p className="mt-[8px] px-[12px] text-[13px] text-[#6B645C]">{stagesLabel}</p>
             {stages.map((s) => (
               <Link key={s.slug} href={`/stages/${s.slug}`} onClick={close} className={item}>{s.label}</Link>
             ))}
+            <div className="mt-[12px] flex flex-wrap items-center gap-[12px] border-t-[1px] border-[#F5ECE6] pt-[14px]">
+              {extra}
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
