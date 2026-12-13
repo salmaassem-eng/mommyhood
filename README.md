@@ -34,6 +34,8 @@ stage-by-stage guidance, smart daily planners, bite-sized guides, and a supporti
 - [x] Phase 8: Stage articles (`content/articles/<stage>/<slug>.<locale>.md`), written as Markdown files. See `content/articles/README.md`.
 - **Articles:** `reviewed: false` articles are hidden in production unless `SHOW_UNREVIEWED_QA=true`. Images by convention: `public/images/articles/<stage>/<slug>.jpg`.
 - **Design:** card radius 16px, inner images 12px, large sections 20–24px; chips and buttons stay pill-shaped.
+- [x] Phase 9: Weaning guide (`/guides/weaning`): Markdown articles in `content/articles/weaning/`.
+- **Community** is fully real now (no static posts); home page questions are an editorial FAQ and link to `/community`.
 - [~] Phase 10: Moms community UI done (static posts, local-only interactions); DB wiring pending
 - [ ] Phase 11: Deployment
 

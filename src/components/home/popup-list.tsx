@@ -24,7 +24,7 @@ export function PopupList({ items }: { items: { id: string; text: string; count:
             transition={{ duration: 4 + i * 0.7, repeat: Infinity, ease: "easeInOut" }}
           >
             <Link
-              href={`/community#post-${it.id}`}
+              href={"/community"}
               className="block rounded-[16px] bg-white p-[18px] shadow-[0_12px_32px_rgba(43,48,58,0.10)] transition-transform hover:scale-[1.02]"
             >
               <div className="flex items-start gap-[12px]">

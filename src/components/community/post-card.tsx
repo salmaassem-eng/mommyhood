@@ -4,11 +4,78 @@ import { useLocale, useTranslations } from "next-intl";
 import { Bookmark, Check, Heart, MessageCircle, MoreHorizontal, Share2 } from "lucide-react";
 import { Link, useRouter } from "../../i18n/navigation";
 import { authorLabel, type ViewPost } from "../../lib/community-types";
-import { deletePost, reportContent, toggleLike, toggleSave, votePoll } from "../../app/actions/community";
+import { addComment, deletePost, reportContent, toggleLike, toggleSave, votePoll } from "../../app/actions/community";
 import { Avatar } from "./avatar";
 import { TimeAgo } from "./time-ago";
 
 type Patch = Partial<{ liked: boolean; likes: number; saved: boolean; vote: number | null }>;
+function QuickComment({ postId, signedIn }: { postId: string; signedIn: boolean }) {
+  const t = useTranslations("Community");
+  const locale = useLocale();
+  const router = useRouter();
+  const [text, setText] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [pending, startTransition] = useTransition();
+
+  if (!signedIn) {
+    return (
+      <p className="mt-[12px] rounded-[12px] bg-[#F5ECE6] px-[12px] py-[8px] text-[13px] text-[#2B303A]">
+        {t("signInToAct")}{" "}
+        <a
+          href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/${locale}/community`)}`}
+          className="text-[#E88D67] underline underline-offset-4"
+        >
+          {t("signInButton")}
+        </a>
+      </p>
+    );
+  }
+
+  function send() {
+    if (!text.trim()) return;
+    setError(null);
+    startTransition(async () => {
+      try {
+        const res = await addComment({ postId, body: text });
+        if (res.ok) {
+          setText("");
+          router.refresh();
+        } else {
+          setError(
+            { auth: t("errAuth"), invalid: t("errInvalid"), rate: t("errRate"), links: t("errLinks"), setup: t("errSetup") }[res.error],
+          );
+        }
+      } catch {
+        setError(t("errGeneric"));
+      }
+    });
+  }
+
+  return (
+    <div className="mt-[12px]">
+      <div className="flex items-center gap-[8px]">
+        <input
+          dir="auto"
+          value={text}
+          maxLength={800}
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => e.key === "Enter" && send()}
+          placeholder={t("quickComment")}
+          className="min-w-0 flex-1 rounded-full border-[1px] border-[#F5ECE6] bg-[#FDF8F5] px-[14px] py-[9px] text-[14px] outline-none focus:border-[#E88D67]"
+        />
+        <button
+          type="button"
+          disabled={!text.trim() || pending}
+          onClick={send}
+          className="shrink-0 rounded-full bg-[#E88D67] px-[18px] py-[9px] text-[14px] text-white disabled:opacity-50"
+        >
+          {pending ? t("sending") : t("send")}
+        </button>
+      </div>
+      {error && <p className="mt-[6px] text-[13px] text-[#D96B6B]">{error}</p>}
+    </div>
+  );
+}
 
 export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; signedIn: boolean; detail?: boolean }) {
   const t = useTranslations("Community");
@@ -221,6 +288,7 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
           )}
         </ul>
       )}
+      {!detail && <QuickComment postId={post.id} signedIn={signedIn} />}
     </article>
   );
 }

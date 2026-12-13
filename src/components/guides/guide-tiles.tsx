@@ -1,11 +1,10 @@
 "use client";
 import { motion, useReducedMotion } from "framer-motion";
-import { Apple, ArrowRight, Bath, HeartPulse, Moon, Puzzle, Smile } from "lucide-react";
+import { Apple, ArrowRight, Milk, HeartPulse, Moon, Puzzle, Smile } from "lucide-react";
 import { Link } from "../../i18n/navigation";
 import { SmartImage } from "../ui/smart-image";
 
-const ICONS = { food: Apple, play: Puzzle, sleep: Moon, bath: Bath, firstAid: HeartPulse, teething: Smile } as const;
-
+const ICONS = { food: Apple, play: Puzzle, sleep: Moon, weaning: Milk, firstAid: HeartPulse, teething: Smile } as const;
 export type Tile = {
   key: keyof typeof ICONS;
   href: string;
