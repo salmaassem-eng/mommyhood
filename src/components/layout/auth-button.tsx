@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { auth, signIn, signOut } from "../../auth";
+import { auth, signIn } from "../../auth";
 import { Link } from "../../i18n/navigation";
 import { displayName } from "../../db/community-queries";
 import { getProfile } from "../../db/sleep-queries";
@@ -13,20 +13,14 @@ export async function AuthButton() {
     const profile = await getProfile(session.user.id);
     const name = displayName(profile?.nickname ?? null, session.user.name ?? null);
     return (
-      <div className="flex items-center gap-[8px]">
-        <Link
-          href="/profile"
-          className="flex items-center gap-[8px] rounded-full border-[1px] border-[#F5ECE6] bg-white py-[4px] ps-[4px] pe-[14px] text-[14px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6]"
-        >
-          <Avatar name={name} seed={session.user.id} size={30} />
-          {t("profile")}
-        </Link>
-        <form action={async () => { "use server"; await signOut(); }}>
-          <button className="rounded-full px-[12px] py-[8px] text-[13px] text-[#6B645C] hover:text-[#E88D67]">
-            {t("signOut")}
-          </button>
-        </form>
-      </div>
+      <Link
+        href="/profile"
+        aria-label={t("profile")}
+        title={t("profile")}
+        className="block rounded-full ring-[2px] ring-transparent transition-shadow hover:ring-[#E88D67]/60"
+      >
+        <Avatar name={name} seed={session.user.id} size={38} />
+      </Link>
     );
   }
 
