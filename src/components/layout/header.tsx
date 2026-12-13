@@ -57,7 +57,7 @@ export async function Header() {
             <>
               <LanguageSwitcher />
               <Suspense fallback={null}>
-                <AuthButton />
+                <AuthButton variant="inline" />
               </Suspense>
             </>
           }

@@ -1,11 +1,10 @@
 import { getTranslations } from "next-intl/server";
-import { auth, signIn } from "../../auth";
-import { Link } from "../../i18n/navigation";
+import { auth, signIn, signOut } from "../../auth";
 import { displayName } from "../../db/community-queries";
 import { getProfile } from "../../db/sleep-queries";
-import { Avatar } from "../community/avatar";
+import { UserMenu } from "./user-menu";
 
-export async function AuthButton() {
+export async function AuthButton({ variant = "dropdown" }: { variant?: "dropdown" | "inline" }) {
   const t = await getTranslations("Nav");
   const session = await auth();
 
@@ -13,14 +12,14 @@ export async function AuthButton() {
     const profile = await getProfile(session.user.id);
     const name = displayName(profile?.nickname ?? null, session.user.name ?? null);
     return (
-      <Link
-        href="/profile"
-        aria-label={t("profile")}
-        title={t("profile")}
-        className="block rounded-full ring-[2px] ring-transparent transition-shadow hover:ring-[#E88D67]/60"
-      >
-        <Avatar name={name} seed={session.user.id} size={38} />
-      </Link>
+      <UserMenu
+        name={name}
+        seed={session.user.id}
+        profileLabel={t("profile")}
+        signOutLabel={t("signOut")}
+        signOutAction={async () => { "use server"; await signOut(); }}
+        variant={variant}
+      />
     );
   }
 
