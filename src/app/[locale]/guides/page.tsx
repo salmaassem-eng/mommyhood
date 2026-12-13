@@ -33,7 +33,7 @@ export default async function GuidesPage({
 
     return (
         <main className="mx-auto max-w-[1200px] px-[20px] py-[32px] md:py-[48px]">
-            <section className="relative overflow-hidden rounded-[40px] bg-[#F5ECE6] px-[24px] py-[32px] md:px-[56px] md:py-[40px]">
+            <section className="relative overflow-hidden rounded-[24px] bg-[#F5ECE6] px-[24px] py-[32px] md:px-[56px] md:py-[40px]">
                 <FloatingShapes />
                 <div className="relative grid items-center gap-[24px] md:grid-cols-2">
                     <Reveal>

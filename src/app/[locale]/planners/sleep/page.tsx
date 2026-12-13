@@ -20,7 +20,7 @@ export default async function SleepPlannerPage({
 
   return (
     <main className="mx-auto max-w-[1200px] px-[20px] py-[32px] md:py-[48px]">
-      <header className="relative overflow-hidden rounded-[40px] bg-[#8FA6D6]/20 px-[24px] py-[36px] text-center md:py-[48px]">
+      <header className="relative overflow-hidden rounded-[24px] bg-[#8FA6D6]/20 px-[24px] py-[36px] text-center md:py-[48px]">
         <FloatingShapes />
         <Reveal>
           <div className="relative">
@@ -34,7 +34,7 @@ export default async function SleepPlannerPage({
       </header>
 
       <div className="mt-[28px]">
-        <Suspense fallback={<div className="h-[480px] animate-pulse rounded-[32px] bg-[#F5ECE6]" />}>
+        <Suspense fallback={<div className="h-[480px] animate-pulse rounded-[20px] bg-[#F5ECE6]" />}>
           <PlannerLoader locale={locale} />
         </Suspense>
       </div>

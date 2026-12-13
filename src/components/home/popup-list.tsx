@@ -25,7 +25,7 @@ export function PopupList({ items }: { items: { id: string; text: string; count:
           >
             <Link
               href={`/community#post-${it.id}`}
-              className="block rounded-[24px] bg-white p-[18px] shadow-[0_12px_32px_rgba(43,48,58,0.10)] transition-transform hover:scale-[1.02]"
+              className="block rounded-[16px] bg-white p-[18px] shadow-[0_12px_32px_rgba(43,48,58,0.10)] transition-transform hover:scale-[1.02]"
             >
               <div className="flex items-start gap-[12px]">
                 <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-[#E88D67] text-white">

@@ -54,7 +54,7 @@ export function Feed({ posts }: { posts: FeedPost[] }) {
 
       <div className="mt-[16px] space-y-[16px]">
         {visible.length === 0 && (
-          <p className="rounded-[24px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">
+          <p className="rounded-[16px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">
             {tab === "saved" ? t("emptySaved") : t("emptyTab")}
           </p>
         )}

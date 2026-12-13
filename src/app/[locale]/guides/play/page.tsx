@@ -38,7 +38,7 @@ export default async function PlayHubPage({
 
   return (
     <main className="mx-auto max-w-[1200px] px-[20px] py-[32px] md:py-[48px]">
-      <header className="relative overflow-hidden rounded-[40px] bg-[#E88D67]/15 px-[24px] py-[36px] text-center md:py-[48px]">
+      <header className="relative overflow-hidden rounded-[24px] bg-[#E88D67]/15 px-[24px] py-[36px] text-center md:py-[48px]">
         <FloatingShapes />
         <Reveal>
           <div className="relative">

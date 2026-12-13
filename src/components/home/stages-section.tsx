@@ -27,7 +27,7 @@ export async function StagesSection() {
                         <li key={s.id} className="last:col-span-2 md:last:col-span-1">
                             <Reveal inView delay={i * 0.08}>
                                 <Link href={`/stages/${s.slug}`} className="group block">
-                                    <div className="relative aspect-[3/4] overflow-hidden rounded-[24px] bg-[#F5ECE6]">
+                                    <div className="relative aspect-[3/4] overflow-hidden rounded-[16px] bg-[#F5ECE6]">
                                         {img ? (
                                             <Image
                                                 src={img}

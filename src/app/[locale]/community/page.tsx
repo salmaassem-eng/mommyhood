@@ -36,7 +36,7 @@ export default async function CommunityPage({
       <p className="mt-[4px] text-[13px] leading-[1.8] text-[#6B645C]">{t("disclaimer")}</p>
 
       <div className="mt-[24px]">
-        <Suspense fallback={<div className="h-[72px] rounded-[24px] bg-white" />}>
+        <Suspense fallback={<div className="h-[72px] rounded-[16px] bg-white" />}>
           <ComposerGate />
         </Suspense>
       </div>

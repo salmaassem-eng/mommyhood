@@ -38,7 +38,7 @@ export function MockFood({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.2 + i * 0.18 }}
-              className="flex items-center justify-between gap-[12px] rounded-[20px] bg-white p-[14px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]"
+              className="flex items-center justify-between gap-[12px] rounded-[12px] bg-white p-[14px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]"
             >
               <span className="text-[16px] font-semibold text-[#2B303A]">{it.name}</span>
               <span

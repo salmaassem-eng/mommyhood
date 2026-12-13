@@ -31,8 +31,7 @@
     "highlight3": "Simple, easy steps"
   },
   "Stage": {
-    "back": "All stages",
-    "soon": "Content for this stage will be available soon 🤍"
+    "back": "All stages"
   },
   "Why": {
     "eyebrow": "Why Khota?",
@@ -365,5 +364,16 @@
   "soon": "{minutes} minutes until {what}. Get ready!",
   "now": "It's time for {what}. Let's put the little champ to bed!",
   "close": "Close"
+},
+"Articles": {
+  "title": "Articles for this stage",
+  "empty": "Articles are coming soon.",
+  "minutes": "{count} min read",
+  "readMore": "Read article",
+  "more": "More articles",
+  "share": "Copy link",
+  "copied": "Copied",
+  "fallbackNotice": "This article is currently available in another language only.",
+  "disclaimer": "General information only, not a substitute for medical advice."
 }
 }

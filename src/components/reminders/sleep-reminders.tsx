@@ -89,7 +89,7 @@ export function SleepReminders() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 260, damping: 22 }}
-            className="pointer-events-auto flex w-full max-w-[420px] items-start gap-[12px] rounded-[24px] bg-[#2B303A] p-[14px] pe-[12px] text-white shadow-[0_16px_40px_rgba(43,48,58,0.3)]"
+            className="pointer-events-auto flex w-full max-w-[420px] items-start gap-[12px] rounded-[16px] bg-[#2B303A] p-[14px] pe-[12px] text-white shadow-[0_16px_40px_rgba(43,48,58,0.3)]"
           >
             <span className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-[#E88D67]">
               <Bell size={18} aria-hidden="true" />

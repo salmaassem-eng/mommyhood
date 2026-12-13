@@ -10,7 +10,7 @@ export function Composer({ name }: { name: string }) {
   const [note, setNote] = useState(false);
 
   return (
-    <div className="rounded-[24px] bg-white p-[16px] shadow-[0_8px_24px_rgba(43,48,58,0.05)]">
+    <div className="rounded-[16px] bg-white p-[16px] shadow-[0_8px_24px_rgba(43,48,58,0.05)]">
       <div className="flex gap-[12px]">
         <span className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-[#7A9E7E] text-[16px] font-bold text-white">
           {name.trim().charAt(0).toUpperCase() || "؟"}

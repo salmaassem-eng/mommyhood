@@ -1,7 +1,7 @@
 import { auth } from "../../auth";
 import { getProfile, getSleepPlan } from "../../db/sleep-queries";
 import { monthsSince } from "../../lib/sleep-logic";
-import { SleepPlanner } from "./sleep-planner.tsx";
+import { SleepPlanner } from "./sleep-planner";
 
 export async function PlannerLoader({ locale }: { locale: string }) {
   const session = await auth(); // بيقرا الكوكيز

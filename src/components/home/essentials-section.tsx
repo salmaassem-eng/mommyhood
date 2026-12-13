@@ -25,8 +25,8 @@ export async function EssentialsSection() {
                     return (
                         <li key={e.slug}>
                             <Reveal inView delay={i * 0.08} className="h-full">
-                                <div className="h-full rounded-[24px] bg-[#F5ECE6] p-[12px]">
-                                    <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[18px] bg-[#FDF8F5]">
+                                <div className="h-full rounded-[16px] bg-[#F5ECE6] p-[12px]">
+                                    <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[12px] bg-[#FDF8F5]">
                                         {e.image ? (
                                             <Image
                                                 src={e.image}

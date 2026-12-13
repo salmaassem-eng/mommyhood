@@ -93,7 +93,7 @@ export function OnboardingModal({ autoOpen }: { autoOpen: boolean }) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 12 }}
             transition={{ type: "spring", stiffness: 260, damping: 22 }}
-            className="relative max-h-[90vh] w-full max-w-[460px] overflow-y-auto rounded-[32px] bg-[#FDF8F5] p-[24px] shadow-[0_24px_64px_rgba(43,48,58,0.3)]"
+            className="relative max-h-[90vh] w-full max-w-[460px] overflow-y-auto rounded-[20px] bg-[#FDF8F5] p-[24px] shadow-[0_24px_64px_rgba(43,48,58,0.3)]"
           >
             <button
               type="button"
@@ -116,7 +116,7 @@ export function OnboardingModal({ autoOpen }: { autoOpen: boolean }) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setStage(id)}
-                    className="flex items-center gap-[14px] rounded-[20px] border-[2px] bg-white p-[14px] text-start transition-colors"
+                    className="flex items-center gap-[14px] rounded-[12px] border-[2px] bg-white p-[14px] text-start transition-colors"
                     style={{ borderColor: active ? color : "transparent" }}
                   >
                     <span

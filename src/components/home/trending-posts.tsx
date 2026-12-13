@@ -22,7 +22,7 @@ export async function TrendingPosts() {
 
   return (
     <section className="mx-auto max-w-[1200px] px-[20px] py-[40px] md:py-[72px]">
-      <div className="rounded-[40px] bg-[#F5ECE6] px-[20px] py-[40px] md:py-[64px]">
+      <div className="rounded-[24px] bg-[#F5ECE6] px-[20px] py-[40px] md:py-[64px]">
         <Reveal inView>
           <SectionHeading eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
         </Reveal>

@@ -27,7 +27,7 @@ export async function Footer() {
   const socials = site.social.filter((s) => s.url);
 
   return (
-    <footer className="mt-[40px] rounded-t-[40px] bg-[#F5ECE6]">
+    <footer className="mt-[40px] rounded-t-[24px] bg-[#F5ECE6]">
       <div className="mx-auto max-w-[1200px] px-[20px] pb-[32px] pt-[56px]">
         {/* الأعمدة */}
         <div className="grid gap-[40px] md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">

@@ -16,7 +16,7 @@ export function MockSleep({
   const reduce = useReducedMotion();
   return (
     <MockPanel>
-      <div className="rounded-[24px] bg-white p-[20px] shadow-[0_12px_40px_rgba(43,48,58,0.08)]">
+      <div className="rounded-[16px] bg-white p-[20px] shadow-[0_12px_40px_rgba(43,48,58,0.08)]">
         <p className="text-[14px] font-semibold text-[#2B303A]">{cardTitle}</p>
         <ul className="mt-[14px] space-y-[10px]">
           {rows.map((r, i) => {
@@ -53,7 +53,7 @@ export function MockSleep({
         <motion.div
           animate={reduce ? undefined : { y: [0, -6, 0] }}
           transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-          className="flex max-w-[280px] items-start gap-[10px] rounded-[20px] bg-[#2B303A] p-[12px] pe-[16px] text-white shadow-[0_16px_40px_rgba(43,48,58,0.25)]"
+          className="flex max-w-[280px] items-start gap-[10px] rounded-[12px] bg-[#2B303A] p-[12px] pe-[16px] text-white shadow-[0_16px_40px_rgba(43,48,58,0.25)]"
         >
           <motion.span
             animate={reduce ? undefined : { rotate: [0, -14, 14, -10, 10, 0] }}

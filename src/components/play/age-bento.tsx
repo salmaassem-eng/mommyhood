@@ -35,7 +35,7 @@ export function AgeBento({
             <motion.div key={c.id} className={c.area} {...enter(i)}>
               <Link
                 href={c.href}
-                className="group relative block h-full min-h-[240px] overflow-hidden rounded-[32px] md:min-h-0"
+                className="group relative block h-full min-h-[240px] overflow-hidden rounded-[20px] md:min-h-0"
                 style={{ backgroundColor: `${c.color}33` }}
               >
                 <div className="absolute inset-0 transition-transform duration-[700ms] ease-out group-hover:scale-[1.06]">
@@ -63,7 +63,7 @@ export function AgeBento({
 
       {/* الموبايل والشاشات: برا الشبكة */}
       <motion.div className="mt-[12px]" {...enter(cards.length)}>
-        <div className="flex flex-col gap-[16px] rounded-[32px] bg-[#2B303A] p-[24px] text-white md:flex-row md:items-center md:justify-between md:p-[32px]">
+        <div className="flex flex-col gap-[16px] rounded-[20px] bg-[#2B303A] p-[24px] text-white md:flex-row md:items-center md:justify-between md:p-[32px]">
           <div className="flex items-center gap-[14px]">
             <motion.span
               animate={reduce ? undefined : { rotate: [0, -10, 10, -6, 6, 0] }}

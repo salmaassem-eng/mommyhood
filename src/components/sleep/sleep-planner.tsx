@@ -158,7 +158,7 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
         </div>
 
         {outgrown && (
-          <div className="mt-[16px] flex flex-wrap items-center justify-between gap-[10px] rounded-[20px] bg-[#E88D67]/15 p-[14px]">
+          <div className="mt-[16px] flex flex-wrap items-center justify-between gap-[10px] rounded-[12px] bg-[#E88D67]/15 p-[14px]">
             <p className="text-[14px] text-[#2B303A]">{t("outgrown")}</p>
             <button
               type="button"
@@ -170,7 +170,7 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
           </div>
         )}
         {template.newborn && (
-          <p className="mt-[16px] rounded-[20px] bg-[#8FA6D6]/15 p-[14px] text-[14px] leading-[1.8] text-[#2B303A]">
+          <p className="mt-[16px] rounded-[12px] bg-[#8FA6D6]/15 p-[14px] text-[14px] leading-[1.8] text-[#2B303A]">
             {t("newbornNote")}
           </p>
         )}
@@ -210,7 +210,7 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
                   {awake[it.id] !== undefined && (
                     <p className="mb-[6px] text-[12px] text-[#6B645C]">{t("awake", { count: awake[it.id] })}</p>
                   )}
-                  <div className="rounded-[24px] bg-white p-[14px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
+                  <div className="rounded-[16px] bg-white p-[14px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
                     <div className="flex flex-wrap items-center justify-between gap-[8px]">
                       <h3 className="text-[18px] text-[#2B303A]">{label}</h3>
                       <div className="flex items-center gap-[8px] text-[12px]">
@@ -257,7 +257,7 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
 
       {/* ───── العمود الجانبي ───── */}
       <aside className="space-y-[16px] lg:sticky lg:top-[96px] lg:self-start">
-        <div className="rounded-[28px] bg-[#F5ECE6] p-[18px]">
+        <div className="rounded-[16px] bg-[#F5ECE6] p-[18px]">
           <label className="block">
             <span className="text-[14px] text-[#6B645C]">{t("wakeLabel")}</span>
             <div className="mt-[8px]">
@@ -272,7 +272,7 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
           </label>
         </div>
 
-        <div className="rounded-[28px] bg-white p-[18px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
+        <div className="rounded-[16px] bg-white p-[18px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
           <dl className="grid grid-cols-2 gap-[10px]">
             {[
               [t("stats.naps"), String(sum.napCount), "#8FA6D6"],
@@ -280,7 +280,7 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
               [t("stats.night"), hm(sum.nightMinutes), "#6C7AB8"],
               [t("stats.total"), hm(sum.totalMinutes), "#7A9E7E"],
             ].map(([label, value, color]) => (
-              <div key={label} className="rounded-[18px] p-[12px]" style={{ backgroundColor: `${color}1F` }}>
+              <div key={label} className="rounded-[12px] p-[12px]" style={{ backgroundColor: `${color}1F` }}>
                 <dt className="text-[12px] text-[#6B645C]">{label}</dt>
                 <dd className="mt-[2px] text-[18px] text-[#2B303A]">{value}</dd>
               </div>
@@ -292,7 +292,7 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
           {!inRange && <p className="mt-[6px] text-[12px] leading-[1.7] text-[#6B645C]">{t("outsideRange")}</p>}
         </div>
 
-        <div className="rounded-[28px] bg-white p-[18px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
+        <div className="rounded-[16px] bg-white p-[18px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
           <div className="flex items-center justify-between gap-[12px]">
             <h3 className="flex items-center gap-[8px] text-[17px] text-[#2B303A]">
               <Bell size={18} className="text-[#E88D67]" aria-hidden="true" />
@@ -353,7 +353,7 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
             {state === "error" && <p className="mt-[8px] text-center text-[13px] text-[#D96B6B]">{t("saveError")}</p>}
           </div>
         ) : (
-          <div className="rounded-[28px] bg-[#2B303A] p-[18px] text-white">
+          <div className="rounded-[16px] bg-[#2B303A] p-[18px] text-white">
             <p className="text-[15px] leading-[1.8]">{t("signInTitle")}</p>
             <a
               href={signInHref}

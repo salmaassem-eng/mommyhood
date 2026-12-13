@@ -36,7 +36,7 @@ export function StageMenu({ label, items }: { label: string; items: Item[] }) {
                         transition={{ type: "spring", stiffness: 400, damping: 30 }}
                         className="absolute start-0 top-[100%] z-10 pt-[12px]"
                     >
-                        <ul className="min-w-[200px] rounded-[20px] border-[1px] border-[#F5ECE6] bg-[#FDF8F5] p-[8px] shadow-[0_12px_32px_rgba(43,48,58,0.10)]">
+                        <ul className="min-w-[200px] rounded-[12px] border-[1px] border-[#F5ECE6] bg-[#FDF8F5] p-[8px] shadow-[0_12px_32px_rgba(43,48,58,0.10)]">
                             {items.map((i) => (
                                 <li key={i.slug}>
                                     <Link

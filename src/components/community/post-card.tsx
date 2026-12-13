@@ -44,7 +44,7 @@ export function PostCard({
   return (
     <article
       id={`post-${post.id}`}
-      className="scroll-mt-[96px] rounded-[24px] border-[1px] border-[#F5ECE6] bg-white p-[20px] shadow-[0_8px_24px_rgba(43,48,58,0.05)]"
+      className="scroll-mt-[96px] rounded-[16px] border-[1px] border-[#F5ECE6] bg-white p-[20px] shadow-[0_8px_24px_rgba(43,48,58,0.05)]"
     >
       <header className="flex items-center gap-[12px]">
         <span className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-[#E88D67] text-white">

@@ -19,7 +19,7 @@ export function MockCommunity({
 
   return (
     <MockPanel>
-      <div className="rounded-[24px] bg-white p-[20px] shadow-[0_12px_40px_rgba(43,48,58,0.08)]">
+      <div className="rounded-[16px] bg-white p-[20px] shadow-[0_12px_40px_rgba(43,48,58,0.08)]">
         <motion.span
           {...reveal(0.1)}
           className="inline-flex items-center gap-[6px] rounded-full bg-[#F5ECE6] px-[10px] py-[4px] text-[12px] text-[#6B645C]"
