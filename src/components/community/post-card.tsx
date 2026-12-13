@@ -1,37 +1,34 @@
 "use client";
-import { useOptimistic, useState, useTransition } from "react";
+import { useOptimistic, useRef, useState, useTransition, type RefObject } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Bookmark, Check, Heart, MessageCircle, MoreHorizontal, Share2 } from "lucide-react";
 import { Link, useRouter } from "../../i18n/navigation";
-import { authorLabel, type ViewPost } from "../../lib/community-types";
-import { addComment, deletePost, reportContent, toggleLike, toggleSave, votePoll } from "../../app/actions/community";
+import { authorLabel, type ViewComment, type ViewPost } from "../../lib/community-types";
+import {
+  addComment, deletePost, loadComments, reportContent, toggleLike, toggleSave, votePoll,
+} from "../../app/actions/community";
 import { Avatar } from "./avatar";
+import { CommentItem } from "./comment-section";
 import { TimeAgo } from "./time-ago";
 
 type Patch = Partial<{ liked: boolean; likes: number; saved: boolean; vote: number | null }>;
-function QuickComment({ postId, signedIn }: { postId: string; signedIn: boolean }) {
+
+function QuickComment({
+  postId, signedIn, inputRef, onNeedSignIn, onSent,
+}: {
+  postId: string;
+  signedIn: boolean;
+  inputRef: RefObject<HTMLInputElement | null>;
+  onNeedSignIn: () => void;
+  onSent: () => void;
+}) {
   const t = useTranslations("Community");
-  const locale = useLocale();
-  const router = useRouter();
   const [text, setText] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  if (!signedIn) {
-    return (
-      <p className="mt-[12px] rounded-[12px] bg-[#F5ECE6] px-[12px] py-[8px] text-[13px] text-[#2B303A]">
-        {t("signInToAct")}{" "}
-        <a
-          href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/${locale}/community`)}`}
-          className="text-[#E88D67] underline underline-offset-4"
-        >
-          {t("signInButton")}
-        </a>
-      </p>
-    );
-  }
-
   function send() {
+    if (!signedIn) return onNeedSignIn();
     if (!text.trim()) return;
     setError(null);
     startTransition(async () => {
@@ -39,7 +36,7 @@ function QuickComment({ postId, signedIn }: { postId: string; signedIn: boolean 
         const res = await addComment({ postId, body: text });
         if (res.ok) {
           setText("");
-          router.refresh();
+          onSent();
         } else {
           setError(
             { auth: t("errAuth"), invalid: t("errInvalid"), rate: t("errRate"), links: t("errLinks"), setup: t("errSetup") }[res.error],
@@ -55,9 +52,12 @@ function QuickComment({ postId, signedIn }: { postId: string; signedIn: boolean 
     <div className="mt-[12px]">
       <div className="flex items-center gap-[8px]">
         <input
+          ref={inputRef}
           dir="auto"
           value={text}
           maxLength={800}
+          readOnly={!signedIn}
+          onFocus={() => !signedIn && onNeedSignIn()}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => e.key === "Enter" && send()}
           placeholder={t("quickComment")}
@@ -91,6 +91,10 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
   const [hint, setHint] = useState(false);
   const [copied, setCopied] = useState(false);
   const [reported, setReported] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const [full, setFull] = useState<ViewComment[] | null>(null);
+  const [loadingAll, setLoadingAll] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const label = authorLabel(post.author, post.mine, {
     anonMine: t("anonymousMine"), anonMom: t("anonymousMom"), mom: t("mom"),
@@ -120,6 +124,33 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
       });
     });
 
+  // أيقونة التعليق: فوكس على خانة التعليق في نفس الكارت
+  function focusComment() {
+    if (!signedIn) return setHint(true);
+    inputRef.current?.focus();
+    inputRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+
+  async function fetchAll() {
+    setLoadingAll(true);
+    try {
+      setFull(await loadComments(post.id));
+    } catch {
+      /* هنعرض المعاينة بس */
+    } finally {
+      setLoadingAll(false);
+    }
+  }
+  function toggleAll() {
+    if (showAll) return setShowAll(false);
+    setShowAll(true);
+    if (!full) void fetchAll();
+  }
+  function afterSend() {
+    router.refresh();
+    if (showAll) void fetchAll();
+  }
+
   async function share() {
     try {
       await navigator.clipboard.writeText(`${window.location.origin}/${locale}/community/post/${post.id}`);
@@ -127,7 +158,6 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
       setTimeout(() => setCopied(false), 1800);
     } catch { /* المتصفح منع النسخ */ }
   }
-
   async function remove() {
     const res = await deletePost(post.id);
     if (res.ok && detail) router.push("/community");
@@ -138,14 +168,13 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
     setMenu(false);
   }
 
-  // نتيجة الاستطلاع (بتشمل صوتي لحظة ما أدوس)
   const poll = post.poll;
   const optimisticNew = poll && poll.myVote === null && state.vote !== null;
   const total = poll ? poll.total + (optimisticNew ? 1 : 0) : 0;
   const iconBtn = "flex items-center gap-[6px] text-[14px] transition-colors hover:text-[#E88D67]";
-  const nameEl = (
-    <span className="text-[15px] text-[#2B303A]">{label}</span>
-  );
+  const nameEl = <span className="text-[15px] text-[#2B303A]">{label}</span>;
+  const showCommentsBox = !detail && (showAll || post.comments.length > 0);
+  const hasMore = post.commentCount > post.comments.length;
 
   return (
     <article id={`post-${post.id}`} className="scroll-mt-[96px] rounded-[16px] border-[1px] border-[#F5ECE6] bg-white p-[18px] shadow-[0_8px_24px_rgba(43,48,58,0.05)]">
@@ -243,10 +272,19 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
             <Heart size={18} fill={state.liked ? "currentColor" : "none"} aria-hidden="true" />
             {state.likes > 0 && <span>{state.likes}</span>}
           </button>
-          <Link href={`/community/post/${post.id}`} className={iconBtn} aria-label={t("comments", { count: post.commentCount })}>
-            <MessageCircle size={18} aria-hidden="true" />
-            {post.commentCount > 0 && <span>{post.commentCount}</span>}
-          </Link>
+
+          {detail ? (
+            <span className="flex items-center gap-[6px] text-[14px]">
+              <MessageCircle size={18} aria-hidden="true" />
+              {post.commentCount > 0 && <span>{post.commentCount}</span>}
+            </span>
+          ) : (
+            <button type="button" onClick={focusComment} aria-label={t("writeComment")} className={iconBtn}>
+              <MessageCircle size={18} aria-hidden="true" />
+              {post.commentCount > 0 && <span>{post.commentCount}</span>}
+            </button>
+          )}
+
           <button type="button" onClick={share} aria-label={t("share")} className={iconBtn}>
             <Share2 size={18} aria-hidden="true" />
             {copied && <span className="text-[12px] text-[#7A9E7E]">{t("copied")}</span>}
@@ -266,29 +304,53 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
         </p>
       )}
 
-      {!detail && post.comments.length > 0 && (
-        <ul className="mt-[12px] space-y-[12px] rounded-[12px] bg-[#FDF8F5] p-[12px]">
-          {post.comments.map((c) => (
-            <li key={c.id} className="flex gap-[10px]">
-              <Avatar name={c.author.name} seed={c.author.seed} anonymous={c.author.anonymous} size={28} />
-              <div className="min-w-0">
-                <span className="text-[13px] text-[#2B303A]">
-                  {authorLabel(c.author, c.mine, { anonMine: t("anonymousMine"), anonMom: t("anonymousMom"), mom: t("mom") })}
-                </span>
-                <p dir="auto" className="mt-[2px] line-clamp-3 whitespace-pre-line text-[14px] leading-[1.8] text-[#2B303A]/85">{c.body}</p>
-              </div>
-            </li>
-          ))}
-          {post.commentCount > post.comments.length && (
-            <li>
-              <Link href={`/community/post/${post.id}`} className="text-[13px] text-[#E88D67] underline-offset-4 hover:underline">
-                {t("viewAll", { count: post.commentCount })}
-              </Link>
-            </li>
+      {showCommentsBox && (
+        <div className="mt-[12px] rounded-[12px] bg-[#FDF8F5] p-[12px]">
+          {showAll ? (
+            loadingAll && !full ? (
+              <p className="text-[13px] text-[#6B645C]">{t("loading")}</p>
+            ) : (
+              <ul className="space-y-[16px]">
+                {(full ?? []).map((c) => <CommentItem key={c.id} c={c} signedIn={signedIn} />)}
+              </ul>
+            )
+          ) : (
+            <ul className="space-y-[12px]">
+              {post.comments.map((c) => (
+                <li key={c.id} className="flex gap-[10px]">
+                  <Avatar name={c.author.name} seed={c.author.seed} anonymous={c.author.anonymous} size={28} />
+                  <div className="min-w-0">
+                    <span className="text-[13px] text-[#2B303A]">
+                      {authorLabel(c.author, c.mine, { anonMine: t("anonymousMine"), anonMom: t("anonymousMom"), mom: t("mom") })}
+                    </span>
+                    <p dir="auto" className="mt-[2px] line-clamp-3 whitespace-pre-line text-[14px] leading-[1.8] text-[#2B303A]/85">{c.body}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
           )}
-        </ul>
+          {(hasMore || showAll) && (
+            <button
+              type="button"
+              onClick={toggleAll}
+              aria-expanded={showAll}
+              className="mt-[10px] text-[13px] text-[#E88D67] underline-offset-4 hover:underline"
+            >
+              {showAll ? t("hideComments") : t("viewAll", { count: post.commentCount })}
+            </button>
+          )}
+        </div>
       )}
-      {!detail && <QuickComment postId={post.id} signedIn={signedIn} />}
+
+      {!detail && (
+        <QuickComment
+          postId={post.id}
+          signedIn={signedIn}
+          inputRef={inputRef}
+          onNeedSignIn={() => setHint(true)}
+          onSent={afterSend}
+        />
+      )}
     </article>
   );
 }

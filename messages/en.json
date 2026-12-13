@@ -87,6 +87,18 @@
       "tag2": "Allowed",
       "i3": "Grapes",
       "tag3": "Cut first"
+    },
+    "community": {
+      "eyebrow": "Moms community",
+      "title": "Ask, listen, and share with moms like you",
+      "desc": "Your baby's age is your room. Ask questions, share experiences, and get support from moms who get it.",
+      "cta": "Join the conversation",
+      "q1": "How do I know if my baby is ready for solids?",
+      "a1": "Usually around 6 months, but every baby is different. Talk to your pediatrician first.",
+      "q2": "My baby won't sleep through the night. What can I do?",
+      "a2": "Try a consistent bedtime routine and make sure he's not overtired. Every baby is different.",
+      "q3": "How do I soothe my teething baby?",
+      "a3": "Offer a cold teething ring or gently massage his gums. Avoid teething gels with medication."
     }
   },
   "Community": {
@@ -150,6 +162,9 @@
     "emptyTab": "No posts here yet.",
     "teamTitle": "From the Khota team",
     "teamSubtitle": "Questions moms ask a lot, with general answers for awareness.",
+    "writeComment": "Write a comment",
+    "hideComments": "Hide comments",
+    "loading": "Loading...",
     "back": "Community"
   },
   "Profile": {
