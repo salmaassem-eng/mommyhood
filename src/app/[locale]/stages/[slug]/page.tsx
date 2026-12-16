@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -6,7 +7,7 @@ import { routing } from "../../../../i18n/routing";
 import { Link } from "../../../../i18n/navigation";
 import { getStages } from "../../../../db/queries";
 import { pick } from "../../../../lib/localize";
-import { ArticleList } from "../../../../components/articles/article-list";
+import { ArticleList, ArticleListFallback } from "../../../../components/articles/article-list";
 
 export async function generateStaticParams() {
   const stages = await getStages();
@@ -44,7 +45,9 @@ export default async function StagePage({
       </p>
 
       <h2 className="mt-[40px] mb-[16px] text-[26px] text-[#2B303A]">{a("title")}</h2>
-      <ArticleList stage={slug} locale={locale} />
+      <Suspense fallback={<ArticleListFallback />}>
+        <ArticleList stage={slug} locale={locale} />
+      </Suspense>
     </main>
   );
 }

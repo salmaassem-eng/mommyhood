@@ -85,7 +85,11 @@ async function load(stage: string, slug: string, locale: Loc): Promise<Article |
 
 export async function getArticle(stage: string, slug: string, locale: Loc) {
   "use cache";
-  cacheLife("days");
+  if (process.env.NODE_ENV === "development") {
+    cacheLife("seconds");
+  } else {
+    cacheLife("days");
+  }
 
   const a = await load(stage, slug, locale);
   return a && (a.reviewed || showUnreviewed) ? a : null;
@@ -93,7 +97,11 @@ export async function getArticle(stage: string, slug: string, locale: Loc) {
 
 export async function listStageArticles(stage: string, locale: Loc): Promise<Article[]> {
   "use cache";
-  cacheLife("days");
+  if (process.env.NODE_ENV === "development") {
+    cacheLife("seconds");
+  } else {
+    cacheLife("days");
+  }
 
   const slugs = await listArticleSlugs(stage);
   const all = await Promise.all(slugs.map((s) => getArticle(stage, s, locale)));

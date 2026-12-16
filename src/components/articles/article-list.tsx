@@ -63,3 +63,7 @@ export async function ArticleList({
         </ul>
     );
 }
+
+export function ArticleListFallback() {
+    return <div aria-hidden="true" className="h-[180px] animate-pulse rounded-[16px] bg-[#F5ECE6]" />;
+}

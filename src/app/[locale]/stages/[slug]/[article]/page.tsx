@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { setRequestLocale } from "next-intl/server";
@@ -6,7 +7,10 @@ import { routing } from "../../../../../i18n/routing";
 import { getStages } from "../../../../../db/queries";
 import { getArticle, listArticleSlugs } from "../../../../../lib/articles";
 import { pick } from "../../../../../lib/localize";
-import { ArticleDetail } from "../../../../../components/articles/article-detail";
+import {
+  ArticleDetail,
+  ArticleDetailFallback,
+} from "../../../../../components/articles/article-detail";
 
 export async function generateStaticParams() {
   const stages = await getStages();
@@ -45,14 +49,16 @@ export default async function StageArticlePage({
   const title = pick(locale, stage.titleAr, stage.titleEn) ?? slug;
 
   return (
-    <ArticleDetail
-      folder={slug}
-      articleSlug={article}
-      locale={locale}
-      backHref={`/stages/${slug}`}
-      backLabel={title}
-      tag={title}
-      listBase={`/stages/${slug}`}
-    />
+    <Suspense fallback={<ArticleDetailFallback />}>
+      <ArticleDetail
+        folder={slug}
+        articleSlug={article}
+        locale={locale}
+        backHref={`/stages/${slug}`}
+        backLabel={title}
+        tag={title}
+        listBase={`/stages/${slug}`}
+      />
+    </Suspense>
   );
 }

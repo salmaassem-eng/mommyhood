@@ -1,10 +1,11 @@
+import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ArrowRight, Info } from "lucide-react";
 import { routing } from "../../../../i18n/routing";
 import { Link } from "../../../../i18n/navigation";
-import { ArticleList } from "../../../../components/articles/article-list";
+import { ArticleList, ArticleListFallback } from "../../../../components/articles/article-list";
 import { FloatingShapes } from "../../../../components/guides/floating-shapes";
 import { Reveal } from "../../../../components/ui/reveal";
 
@@ -43,7 +44,9 @@ export default async function WeaningPage({
       </div>
 
       <h2 className="mb-[16px] mt-[32px] text-[26px] text-[#2B303A]">{t("articlesTitle")}</h2>
-      <ArticleList stage="weaning" locale={locale} basePath="/guides/weaning" />
+      <Suspense fallback={<ArticleListFallback />}>
+        <ArticleList stage="weaning" locale={locale} basePath="/guides/weaning" />
+      </Suspense>
     </main>
   );
 }

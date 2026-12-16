@@ -91,3 +91,15 @@ export async function ArticleDetail({
     </main>
   );
 }
+
+export function ArticleDetailFallback() {
+  return (
+    <main aria-hidden="true" className="mx-auto max-w-[760px] px-[20px] py-[32px] md:py-[48px]">
+      <div className="h-[18px] w-[120px] animate-pulse rounded bg-[#F5ECE6]" />
+      <div className="mt-[24px] h-[48px] animate-pulse rounded bg-[#F5ECE6]" />
+      <div className="mt-[12px] h-[20px] w-1/2 animate-pulse rounded bg-[#F5ECE6]" />
+      <div className="mt-[24px] aspect-[16/9] animate-pulse rounded-[16px] bg-[#F5ECE6]" />
+      <div className="mt-[24px] h-[180px] animate-pulse rounded bg-[#F5ECE6]" />
+    </main>
+  );
+}
