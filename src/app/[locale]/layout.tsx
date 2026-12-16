@@ -37,7 +37,7 @@ export default async function LocaleLayout({
       className={`${righteous.variable} ${baloo.variable}`}
     >
       <body
-        className={`${isAr ? "font-[family-name:var(--font-righteous)]" : "font-[family-name:var(--font-baloo)]"
+        className={`${isAr ? "font-(family-name:--font-righteous)" : "font-(family-name:--font-baloo)"
           } bg-[#FDF8F5] text-[#2B303A] antialiased`}
       >
         <NextIntlClientProvider>

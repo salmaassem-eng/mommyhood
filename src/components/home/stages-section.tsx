@@ -15,19 +15,19 @@ export async function StagesSection() {
     const stages = await getStages();
 
     return (
-        <section className="mx-auto max-w-[1200px] px-[20px] py-[40px] md:py-[56px]">
+        <section className="mx-auto max-w-300 px-5 py-10 md:py-14">
             <Reveal inView>
                 <SectionHeading eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
             </Reveal>
 
-            <ul className="mt-[32px] grid grid-cols-2 gap-[16px] md:grid-cols-3 lg:grid-cols-5">
+            <ul className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-2 lg:grid-cols-4">
                 {stages.map((s, i) => {
                     const img = stageImages[s.slug] ?? null;
                     return (
-                        <li key={s.id} className="last:col-span-2 md:last:col-span-1">
+                        <li key={s.id}>
                             <Reveal inView delay={i * 0.08}>
                                 <Link href={`/stages/${s.slug}`} className="group block">
-                                    <div className="relative aspect-[3/4] overflow-hidden rounded-[16px] bg-[#F5ECE6]">
+                                    <div className="relative aspect-[3/4] overflow-hidden rounded-2xl bg-[#F5ECE6]">
                                         {img ? (
                                             <Image
                                                 src={img}
@@ -42,10 +42,10 @@ export async function StagesSection() {
                                             </div>
                                         )}
                                     </div>
-                                    <h3 className="mt-[12px] text-[17px] font-semibold text-[#2B303A] transition-colors group-hover:text-[#E88D67]">
+                                    <h3 className="mt-3 text-[17px] font-semibold text-[#2B303A] transition-colors group-hover:text-[#E88D67]">
                                         {pick(locale, s.titleAr, s.titleEn)}
                                     </h3>
-                                    <p className="mt-[2px] text-[13px] leading-[1.6] text-[#6B645C]">
+                                    <p className="mt-0.5 text-[13px] leading-[1.6] text-[#6B645C]">
                                         {pick(locale, s.descriptionAr, s.descriptionEn)}
                                     </p>
                                 </Link>

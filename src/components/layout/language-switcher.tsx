@@ -12,7 +12,7 @@ export function LanguageSwitcher() {
   return (
     <button
       onClick={() => router.replace(pathname, { locale: next })}
-      className="rounded-[12px] border-[1px] border-[#E88D67] px-[16px] py-[8px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6]"
+      className="rounded-xl border border-[#E88D67] px-4 py-2 text-[#2B303A] transition-colors hover:bg-[#F5ECE6]"
     >
       {t("switchLanguage")}
     </button>

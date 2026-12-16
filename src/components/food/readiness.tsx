@@ -23,37 +23,37 @@ export async function Readiness() {
   ];
 
   return (
-    <section className="mt-[40px]">
+    <section className="mt-10">
       <Reveal inView>
         <h2 className="text-[28px] text-[#2B303A] md:text-[40px]">{t("readinessTitle")}</h2>
-        <p className="mt-[4px] text-[16px] text-[#6B645C]">{t("readinessSub")}</p>
+        <p className="mt-1 text-[16px] text-[#6B645C]">{t("readinessSub")}</p>
       </Reveal>
 
-      <div className="mt-[24px] space-y-[28px]">
+      <div className="mt-6 space-y-7">
         {groups.map((g, gi) => (
           <div key={g.title}>
             <Reveal inView delay={gi * 0.1}>
               <span
-                className="inline-flex items-center gap-[8px] rounded-full px-[16px] py-[8px] text-[15px] text-white"
+                className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-[15px] text-white"
                 style={{ backgroundColor: g.color }}
               >
                 <g.HeadIcon size={16} aria-hidden="true" />
                 {g.title}
               </span>
             </Reveal>
-            <ul className="mt-[14px] grid grid-cols-1 gap-[16px] sm:grid-cols-3">
+            <ul className="mt-3.5 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {g.tiles.map(({ key, Icon }, i) => (
                 <li key={key}>
                   <Reveal inView delay={0.1 + i * 0.12}>
-                    <div className="overflow-hidden rounded-[16px] bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]">
-                      <div className="relative aspect-[4/3]" style={{ backgroundColor: `${g.color}1F` }}>
+                    <div className="overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]">
+                      <div className="relative aspect-4/3" style={{ backgroundColor: `${g.color}1F` }}>
                         <SmartImage
                           src={`/images/readiness/${key}.jpg`}
                           alt={t(key)}
                           fallback={<IconBubble color={g.color}><Icon size={34} aria-hidden="true" /></IconBubble>}
                         />
                       </div>
-                      <p className="px-[14px] py-[12px] text-center text-[15px] text-[#2B303A]">{t(key)}</p>
+                      <p className="px-3.5 py-3 text-center text-[15px] text-[#2B303A]">{t(key)}</p>
                     </div>
                   </Reveal>
                 </li>
@@ -63,7 +63,7 @@ export async function Readiness() {
         ))}
       </div>
 
-      <p className="mt-[20px] text-[13px] text-[#6B645C]">{t("readinessNote")}</p>
+      <p className="mt-5 text-[13px] text-[#6B645C]">{t("readinessNote")}</p>
     </section>
   );
 }

@@ -31,20 +31,20 @@ export default async function StagePage({
   const a = await getTranslations("Articles");
 
   return (
-    <main className="mx-auto max-w-[960px] px-[20px] py-[40px] md:py-[56px]">
-      <Link href="/" className="inline-flex items-center gap-[6px] text-[14px] text-[#6B645C] hover:text-[#E88D67]">
+    <main className="mx-auto max-w-240 px-5 py-10 md:py-14">
+      <Link href="/" className="inline-flex items-center gap-1.5 text-[14px] text-[#6B645C] hover:text-[#E88D67]">
         <ArrowRight size={16} className="ltr:rotate-180" aria-hidden="true" />
         {t("back")}
       </Link>
 
-      <h1 className="mt-[16px] text-[36px] leading-[1.3] text-[#2B303A] md:text-[52px]">
+      <h1 className="mt-4 text-[36px] leading-[1.3] text-[#2B303A] md:text-[52px]">
         {pick(locale, stage.titleAr, stage.titleEn)}
       </h1>
-      <p className="mt-[10px] max-w-[600px] text-[17px] leading-[1.9] text-[#6B645C]">
+      <p className="mt-2.5 max-w-150 text-[17px] leading-[1.9] text-[#6B645C]">
         {pick(locale, stage.descriptionAr, stage.descriptionEn)}
       </p>
 
-      <h2 className="mt-[40px] mb-[16px] text-[26px] text-[#2B303A]">{a("title")}</h2>
+      <h2 className="mt-10 mb-4 text-[26px] text-[#2B303A]">{a("title")}</h2>
       <Suspense fallback={<ArticleListFallback />}>
         <ArticleList stage={slug} locale={locale} />
       </Suspense>

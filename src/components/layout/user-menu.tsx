@@ -15,7 +15,7 @@ type Props = {
 };
 
 const itemClass =
-  "flex w-full items-center gap-[10px] rounded-[10px] px-[12px] py-[10px] text-start text-[15px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6]";
+  "flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-start text-[15px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6]";
 
 export function UserMenu({ name, seed, profileLabel, signOutLabel, signOutAction, variant }: Props) {
   const [open, setOpen] = useState(false);
@@ -39,7 +39,7 @@ export function UserMenu({ name, seed, profileLabel, signOutLabel, signOutAction
   if (variant === "inline") {
     return (
       <div className="w-full">
-        <div className="flex items-center gap-[10px] px-[4px] pb-[6px]">
+        <div className="flex items-center gap-2.5 px-1 pb-1.5">
           <Avatar name={name} seed={seed} size={36} />
           {name && <span className="text-[16px] text-[#2B303A]">{name}</span>}
         </div>
@@ -65,7 +65,7 @@ export function UserMenu({ name, seed, profileLabel, signOutLabel, signOutAction
         aria-expanded={open}
         aria-label={profileLabel}
         onClick={() => setOpen((o) => !o)}
-        className={`block rounded-full ring-[2px] transition-shadow ${
+        className={`block rounded-full ring-2 transition-shadow ${
           open ? "ring-[#E88D67]" : "ring-transparent hover:ring-[#E88D67]/60"
         }`}
       >
@@ -80,10 +80,10 @@ export function UserMenu({ name, seed, profileLabel, signOutLabel, signOutAction
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -6, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 420, damping: 30 }}
-            className="absolute end-0 top-[calc(100%+10px)] z-50 w-[210px] origin-top rounded-[16px] border-[1px] border-[#F5ECE6] bg-white p-[6px] shadow-[0_16px_40px_rgba(43,48,58,0.14)]"
+            className="absolute end-0 top-[calc(100%+10px)] z-50 w-52.5 origin-top rounded-2xl border border-[#F5ECE6] bg-white p-1.5 shadow-[0_16px_40px_rgba(43,48,58,0.14)]"
           >
             {name && (
-              <p className="truncate px-[12px] pb-[6px] pt-[8px] text-[13px] text-[#6B645C]">{name}</p>
+              <p className="truncate px-3 pb-1.5 pt-2 text-[13px] text-[#6B645C]">{name}</p>
             )}
             <Link href="/profile" role="menuitem" onClick={() => setOpen(false)} className={itemClass}>
               <UserRound size={18} aria-hidden="true" />

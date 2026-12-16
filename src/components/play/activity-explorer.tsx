@@ -31,26 +31,26 @@ export function ActivityExplorer({
   return (
     <div>
       {/* الشاشات */}
-      <div className="flex items-start gap-[14px] rounded-[16px] p-[18px]" style={{ backgroundColor: `${screen.color}1A` }}>
+      <div className="flex items-start gap-3.5 rounded-2xl p-4.5" style={{ backgroundColor: `${screen.color}1A` }}>
         <span
-          className="flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-white"
+          className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white"
           style={{ backgroundColor: screen.color }}
         >
           <Smartphone size={22} aria-hidden="true" />
         </span>
         <div>
-          <div className="flex flex-wrap items-center gap-[8px]">
+          <div className="flex flex-wrap items-center gap-2">
             <h3 className="text-[17px] text-[#2B303A]">{screen.title}</h3>
-            <span className="rounded-full px-[10px] py-[3px] text-[12px] text-white" style={{ backgroundColor: screen.color }}>
+            <span className="rounded-full px-2.5 py-0.75 text-[12px] text-white" style={{ backgroundColor: screen.color }}>
               {screen.tag}
             </span>
           </div>
-          <p className="mt-[4px] text-[14px] leading-[1.8] text-[#2B303A]/80">{screen.text}</p>
+          <p className="mt-1 text-[14px] leading-[1.8] text-[#2B303A]/80">{screen.text}</p>
         </div>
       </div>
 
       {/* الأنواع */}
-      <div className="mt-[24px] flex flex-wrap gap-[8px]">
+      <div className="mt-6 flex flex-wrap gap-2">
         {(["all", ...cats] as const).map((key) => {
           const active = cat === key;
           const color = key === "all" ? "#2B303A" : CATEGORY_COLOR[key];
@@ -61,7 +61,7 @@ export function ActivityExplorer({
               type="button"
               aria-pressed={active}
               onClick={() => setCat(key)}
-              className="rounded-full border-[1px] px-[16px] py-[8px] text-[14px] transition-colors"
+              className="rounded-full border px-4 py-2 text-[14px] transition-colors"
               style={{
                 borderColor: color,
                 backgroundColor: active ? color : "transparent",
@@ -75,7 +75,7 @@ export function ActivityExplorer({
       </div>
 
       {/* الألعاب */}
-      <ul className="mt-[20px] grid grid-cols-2 gap-[16px] md:grid-cols-3 lg:grid-cols-4">
+      <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
         <AnimatePresence mode="popLayout">
           {visible.map((it) => {
             const color = CATEGORY_COLOR[it.category];
@@ -93,26 +93,26 @@ export function ActivityExplorer({
                   <motion.div
                     whileHover={reduce ? undefined : { y: -6, rotate: -1.5 }}
                     transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                    className="overflow-hidden rounded-[16px] bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]"
+                    className="overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]"
                   >
-                    <div className="relative aspect-[4/3]" style={{ backgroundColor: `${color}26` }}>
+                    <div className="relative aspect-4/3" style={{ backgroundColor: `${color}26` }}>
                       <SmartImage
                         src={`/images/play/${it.slug}.jpg`}
                         alt={it.title}
                         fallback={<IconBubble color={color}><Icon size={34} aria-hidden="true" /></IconBubble>}
                       />
                       <span
-                        className="absolute start-[10px] top-[10px] rounded-full px-[10px] py-[4px] text-[12px] text-white"
+                        className="absolute start-2.5 top-2.5 rounded-full px-2.5 py-1 text-[12px] text-white"
                         style={{ backgroundColor: color }}
                       >
                         {t(`categories.${it.category}`)}
                       </span>
-                      <span className="absolute bottom-[10px] end-[10px] flex items-center gap-[4px] rounded-full bg-white px-[10px] py-[4px] text-[12px] text-[#2B303A]">
+                      <span className="absolute bottom-2.5 end-2.5 flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[12px] text-[#2B303A]">
                         <Clock size={12} aria-hidden="true" />
                         {t("minutes", { count: it.minutes })}
                       </span>
                     </div>
-                    <p className="px-[12px] py-[12px] text-center text-[15px] text-[#2B303A]">{it.title}</p>
+                    <p className="px-3 py-3 text-center text-[15px] text-[#2B303A]">{it.title}</p>
                   </motion.div>
                 </Link>
               </motion.li>

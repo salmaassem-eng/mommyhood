@@ -22,13 +22,13 @@ export function MockFood({
       <motion.div
         animate={reduce ? undefined : { y: [0, -6, 0] }}
         transition={{ duration: 3.8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-[14px] start-[20px] z-10 flex items-center gap-[8px] rounded-full bg-[#FDF8F5] px-[14px] py-[8px] text-[13px] font-medium text-[#2B303A] shadow-[0_8px_24px_rgba(43,48,58,0.10)]"
+        className="absolute -top-3.5 start-5 z-10 flex items-center gap-2 rounded-full bg-[#FDF8F5] px-3.5 py-2 text-[13px] font-medium text-[#2B303A] shadow-[0_8px_24px_rgba(43,48,58,0.10)]"
       >
         <Baby size={16} className="text-[#E88D67]" aria-hidden="true" />
         {ageLabel}
       </motion.div>
 
-      <ul className="space-y-[12px] pt-[12px]">
+      <ul className="space-y-3 pt-3">
         {items.map((it, i) => {
           const { color, Icon } = TONES[it.tone];
           return (
@@ -38,11 +38,11 @@ export function MockFood({
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.2 + i * 0.18 }}
-              className="flex items-center justify-between gap-[12px] rounded-[12px] bg-white p-[14px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]"
+              className="flex items-center justify-between gap-3 rounded-xl bg-white p-3.5 shadow-[0_8px_24px_rgba(43,48,58,0.06)]"
             >
               <span className="text-[16px] font-semibold text-[#2B303A]">{it.name}</span>
               <span
-                className="flex items-center gap-[6px] rounded-full px-[12px] py-[6px] text-[13px] font-medium"
+                className="flex items-center gap-1.5 rounded-full px-3 py-1.5 text-[13px] font-medium"
                 style={{ color, backgroundColor: `${color}1F` }}
               >
                 <Icon size={14} aria-hidden="true" />

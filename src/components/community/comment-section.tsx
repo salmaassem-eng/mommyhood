@@ -23,10 +23,10 @@ export function CommentItem({ c, signedIn }: { c: ViewComment; signedIn: boolean
     };
 
     return (
-        <li className="flex gap-[10px]">
+        <li className="flex gap-2.5">
             <Avatar name={c.author.name} seed={c.author.seed} anonymous={c.author.anonymous} size={34} />
             <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-[8px]">
+                <div className="flex flex-wrap items-center gap-2">
                     {c.author.href ? (
                         <Link href={c.author.href} className="text-[14px] text-[#2B303A] hover:text-[#E88D67]">{label}</Link>
                     ) : (
@@ -34,14 +34,14 @@ export function CommentItem({ c, signedIn }: { c: ViewComment; signedIn: boolean
                     )}
                     <span className="text-[12px] text-[#6B645C]"><TimeAgo iso={c.createdAt} /></span>
                 </div>
-                <p dir="auto" className="mt-[2px] whitespace-pre-line text-[15px] leading-[1.9] text-[#2B303A]/90">{c.body}</p>
-                <div className="mt-[4px] flex items-center gap-[14px] text-[13px] text-[#6B645C]">
+                <p dir="auto" className="mt-0.5 whitespace-pre-line text-[15px] leading-[1.9] text-[#2B303A]/90">{c.body}</p>
+                <div className="mt-1 flex items-center gap-3.5 text-[13px] text-[#6B645C]">
                     <button
                         type="button"
                         onClick={toggle}
                         disabled={c.mine}
                         aria-pressed={tip.on}
-                        className={`flex items-center gap-[6px] rounded-full px-[10px] py-[3px] transition-colors ${tip.on ? "bg-[#7A9E7E]/20 text-[#5E8463]" : "hover:bg-[#F5ECE6]"}`}
+                        className={`flex items-center gap-1.5 rounded-full px-2.5 py-0.75 transition-colors ${tip.on ? "bg-[#7A9E7E]/20 text-[#5E8463]" : "hover:bg-[#F5ECE6]"}`}
                     >
                         <ThumbsUp size={14} aria-hidden="true" />
                         {t("tip")}
@@ -83,11 +83,11 @@ export function CommentSection({
     }
 
     return (
-        <section className="mt-[24px]">
+        <section className="mt-6">
             <h2 className="text-[20px] text-[#2B303A]">{t("comments", { count: comments.length })}</h2>
 
             {signedIn ? (
-                <div className="mt-[12px] flex gap-[10px]">
+                <div className="mt-3 flex gap-2.5">
                     <Avatar name={name} seed={seed} anonymous={anon} size={34} />
                     <div className="min-w-0 flex-1">
                         <textarea
@@ -97,14 +97,14 @@ export function CommentSection({
                             onChange={(e) => setText(e.target.value)}
                             rows={2}
                             placeholder={t("commentPlaceholder")}
-                            className="w-full resize-none rounded-[12px] border-[1px] border-[#F5ECE6] bg-white px-[12px] py-[10px] text-[15px] leading-[1.8] outline-none focus:border-[#E88D67]"
+                            className="w-full resize-none rounded-xl border border-[#F5ECE6] bg-white px-3 py-2.5 text-[15px] leading-[1.8] outline-none focus:border-[#E88D67]"
                         />
-                        <div className="mt-[8px] flex items-center justify-between">
+                        <div className="mt-2 flex items-center justify-between">
                             <button
                                 type="button"
                                 aria-pressed={anon}
                                 onClick={() => setAnon((a) => !a)}
-                                className={`flex items-center gap-[6px] rounded-full px-[12px] py-[5px] text-[13px] ${anon ? "bg-[#2B303A] text-white" : "bg-[#F5ECE6] text-[#6B645C]"}`}
+                                className={`flex items-center gap-1.5 rounded-full px-3 py-1.25 text-[13px] ${anon ? "bg-[#2B303A] text-white" : "bg-[#F5ECE6] text-[#6B645C]"}`}
                             >
                                 <EyeOff size={13} aria-hidden="true" />
                                 {t("anonymous")}
@@ -113,16 +113,16 @@ export function CommentSection({
                                 type="button"
                                 disabled={!text.trim() || pending}
                                 onClick={submit}
-                                className="rounded-full bg-[#E88D67] px-[22px] py-[7px] text-[14px] text-white disabled:opacity-50"
+                                className="rounded-full bg-[#E88D67] px-5.5 py-1.75 text-[14px] text-white disabled:opacity-50"
                             >
                                 {pending ? t("sending") : t("send")}
                             </button>
                         </div>
-                        {error && <p className="mt-[6px] text-[13px] text-[#D96B6B]">{error}</p>}
+                        {error && <p className="mt-1.5 text-[13px] text-[#D96B6B]">{error}</p>}
                     </div>
                 </div>
             ) : (
-                <p className="mt-[12px] rounded-[12px] bg-[#F5ECE6] px-[14px] py-[10px] text-[14px] text-[#2B303A]">
+                <p className="mt-3 rounded-xl bg-[#F5ECE6] px-3.5 py-2.5 text-[14px] text-[#2B303A]">
                     {t("signInToAct")}{" "}
                     <a href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/${locale}/community/post/${postId}`)}`} className="text-[#E88D67] underline underline-offset-4">
                         {t("signInButton")}
@@ -131,9 +131,9 @@ export function CommentSection({
             )}
 
             {comments.length === 0 ? (
-                <p className="mt-[20px] text-[14px] text-[#6B645C]">{t("noComments")}</p>
+                <p className="mt-5 text-[14px] text-[#6B645C]">{t("noComments")}</p>
             ) : (
-                <ul className="mt-[20px] space-y-[18px]">
+                <ul className="mt-5 space-y-4.5">
                     {comments.map((c) => <CommentItem key={c.id} c={c} signedIn={signedIn} />)}
                 </ul>
             )}

@@ -26,8 +26,8 @@ export default async function ProfilePage({
   setRequestLocale(locale);
 
   return (
-    <main className="mx-auto max-w-[720px] px-[20px] py-[32px] md:py-[48px]">
-      <Suspense fallback={<div className="h-[320px] animate-pulse rounded-[20px] bg-[#F5ECE6]" />}>
+    <main className="mx-auto max-w-180 px-5 py-8 md:py-12">
+      <Suspense fallback={<div className="h-80 animate-pulse rounded-[20px] bg-[#F5ECE6]" />}>
         <Owner searchParams={searchParams} />
       </Suspense>
     </main>

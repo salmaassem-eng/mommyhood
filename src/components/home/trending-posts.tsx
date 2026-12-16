@@ -21,20 +21,20 @@ export async function TrendingPosts() {
   }));
 
   return (
-    <section className="mx-auto max-w-[1200px] px-[20px] py-[40px] md:py-[72px]">
-      <div className="rounded-[24px] bg-[#F5ECE6] px-[20px] py-[40px] md:py-[64px]">
+    <section className="mx-auto max-w-300 px-5 py-10 md:py-18">
+      <div className="rounded-3xl bg-[#F5ECE6] px-5 py-10 md:py-16">
         <Reveal inView>
           <SectionHeading eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
         </Reveal>
 
-        <div className="mt-[40px]">
+        <div className="mt-10">
           <PopupList items={items} />
         </div>
 
-        <div className="mt-[32px] text-center">
+        <div className="mt-8 text-center">
           <Link
             href="/community"
-            className="inline-flex items-center gap-[8px] rounded-full bg-[#2B303A] px-[24px] py-[12px] text-[15px] font-semibold text-white transition-transform hover:scale-[1.03]"
+            className="inline-flex items-center gap-2 rounded-full bg-[#2B303A] px-6 py-3 text-[15px] font-semibold text-white transition-transform hover:scale-[1.03]"
           >
             {t("cta")}
             <ArrowRight size={16} className="rtl:rotate-180" aria-hidden="true" />

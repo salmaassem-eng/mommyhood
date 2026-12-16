@@ -48,15 +48,15 @@ export default async function FoodDetailPage({
   ).filter(Boolean);
 
   return (
-    <main className="mx-auto max-w-[1000px] px-[20px] py-[32px] md:py-[48px]">
-      <Link href="/guides/food" className="inline-flex items-center gap-[6px] text-[14px] text-[#6B645C] hover:text-[#E88D67]">
+    <main className="mx-auto max-w-250 px-5 py-8 md:py-12">
+      <Link href="/guides/food" className="inline-flex items-center gap-1.5 text-[14px] text-[#6B645C] hover:text-[#E88D67]">
         <ArrowRight size={16} className="ltr:rotate-180" aria-hidden="true" />
         {t("back")}
       </Link>
 
-      <div className="mt-[20px] grid items-center gap-[28px] md:grid-cols-2">
+      <div className="mt-5 grid items-center gap-7 md:grid-cols-2">
         <Reveal>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[20px] bg-[#F5ECE6]">
+          <div className="relative aspect-4/3 overflow-hidden rounded-[20px] bg-[#F5ECE6]">
             <SmartImage
               src={`/images/foods/${slug}.jpg`}
               alt={name}
@@ -68,30 +68,30 @@ export default async function FoodDetailPage({
         <Reveal delay={0.1}>
           <h1 className="text-[36px] leading-[1.3] text-[#2B303A] md:text-[48px]">{name}</h1>
           {food.choking && (
-            <p className="mt-[10px] inline-flex items-center gap-[8px] rounded-full bg-[#D96B6B]/10 px-[14px] py-[8px] text-[14px] text-[#D96B6B]">
+            <p className="mt-2.5 inline-flex items-center gap-2 rounded-full bg-[#D96B6B]/10 px-3.5 py-2 text-[14px] text-[#D96B6B]">
               <ShieldAlert size={16} aria-hidden="true" />
               {t("choking")}
             </p>
           )}
-          <p className="mt-[20px] text-[14px] text-[#6B645C]">{t("byAge")}</p>
-          <ul className="mt-[8px] space-y-[10px]">
+          <p className="mt-5 text-[14px] text-[#6B645C]">{t("byAge")}</p>
+          <ul className="mt-2 space-y-2.5">
             {ages.map((a, i) => {
               if (!a.status) return null;
               const { color, Icon } = STATUS[a.status];
               return (
                 <Reveal key={a.id} delay={0.2 + i * 0.12} y={14}>
-                  <li className="rounded-[12px] p-[14px]" style={{ backgroundColor: `${color}1A` }}>
-                    <div className="flex items-center justify-between gap-[8px]">
+                  <li className="rounded-xl p-3.5" style={{ backgroundColor: `${color}1A` }}>
+                    <div className="flex items-center justify-between gap-2">
                       <span className="text-[15px] text-[#2B303A]">{a.label}</span>
                       <span
-                        className="flex items-center gap-[4px] rounded-full px-[10px] py-[4px] text-[12px] text-white"
+                        className="flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] text-white"
                         style={{ backgroundColor: color }}
                       >
                         <Icon size={12} aria-hidden="true" />
                         {t(a.status)}
                       </span>
                     </div>
-                    {a.reason && <p className="mt-[6px] text-[13px] leading-[1.8] text-[#2B303A]/80">{a.reason}</p>}
+                    {a.reason && <p className="mt-1.5 text-[13px] leading-[1.8] text-[#2B303A]/80">{a.reason}</p>}
                   </li>
                 </Reveal>
               );
@@ -100,7 +100,7 @@ export default async function FoodDetailPage({
         </Reveal>
       </div>
 
-      <section className="mt-[56px]">
+      <section className="mt-14">
         <Reveal inView>
           <h2 className="text-[28px] text-[#2B303A] md:text-[36px]">{t("howTo")}</h2>
         </Reveal>
@@ -112,23 +112,23 @@ export default async function FoodDetailPage({
               playsInline
               preload="metadata"
               src={extra.video}
-              className="mt-[20px] w-full rounded-[16px] bg-[#2B303A]"
+              className="mt-5 w-full rounded-2xl bg-[#2B303A]"
             />
           </Reveal>
         )}
 
-        <ol className="mt-[20px] space-y-[20px]">
+        <ol className="mt-5 space-y-5">
           {steps.map((text, i) => (
             <li key={i}>
               <Reveal inView delay={0.05}>
-                <div className="flex flex-col gap-[16px] overflow-hidden rounded-[16px] bg-white p-[16px] shadow-[0_8px_24px_rgba(43,48,58,0.08)] sm:flex-row sm:items-center">
-                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[12px] bg-[#F5ECE6] sm:w-[260px]">
+                <div className="flex flex-col gap-4 overflow-hidden rounded-2xl bg-white p-4 shadow-[0_8px_24px_rgba(43,48,58,0.08)] sm:flex-row sm:items-center">
+                  <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-xl bg-[#F5ECE6] sm:w-65">
                     <SmartImage
                       src={`/images/foods/${slug}-${i + 1}.jpg`}
                       alt=""
                       fallback={<IconBubble color="#E88D67"><Glyph size={30} aria-hidden="true" /></IconBubble>}
                     />
-                    <span className="absolute start-[10px] top-[10px] flex h-[34px] w-[34px] items-center justify-center rounded-full bg-[#E88D67] text-[16px] text-white">
+                    <span className="absolute start-2.5 top-2.5 flex h-8.5 w-8.5 items-center justify-center rounded-full bg-[#E88D67] text-[16px] text-white">
                       {i + 1}
                     </span>
                   </div>
@@ -140,7 +140,7 @@ export default async function FoodDetailPage({
         </ol>
       </section>
 
-      <p className="mt-[40px] text-center text-[13px] text-[#6B645C]">{t("disclaimer")}</p>
+      <p className="mt-10 text-center text-[13px] text-[#6B645C]">{t("disclaimer")}</p>
     </main>
   );
 }

@@ -16,9 +16,9 @@ export function MockSleep({
   const reduce = useReducedMotion();
   return (
     <MockPanel>
-      <div className="rounded-[16px] bg-white p-[20px] shadow-[0_12px_40px_rgba(43,48,58,0.08)]">
+      <div className="rounded-2xl bg-white p-5 shadow-[0_12px_40px_rgba(43,48,58,0.08)]">
         <p className="text-[14px] font-semibold text-[#2B303A]">{cardTitle}</p>
-        <ul className="mt-[14px] space-y-[10px]">
+        <ul className="mt-3.5 space-y-2.5">
           {rows.map((r, i) => {
             const Icon = ICONS[i] ?? Sun;
             return (
@@ -28,10 +28,10 @@ export function MockSleep({
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ type: "spring", stiffness: 120, damping: 18, delay: 0.15 + i * 0.15 }}
-                className="flex items-center justify-between rounded-[16px] bg-[#FDF8F5] px-[14px] py-[12px]"
+                className="flex items-center justify-between rounded-2xl bg-[#FDF8F5] px-3.5 py-3"
               >
-                <span className="flex items-center gap-[10px] text-[15px] font-medium text-[#2B303A]">
-                  <span className="flex h-[32px] w-[32px] items-center justify-center rounded-full bg-[#7A9E7E]/15 text-[#7A9E7E]">
+                <span className="flex items-center gap-2.5 text-[15px] font-medium text-[#2B303A]">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#7A9E7E]/15 text-[#7A9E7E]">
                     <Icon size={16} aria-hidden="true" />
                   </span>
                   {r.label}
@@ -44,7 +44,7 @@ export function MockSleep({
       </div>
 
       <motion.div
-        className="absolute -bottom-[20px] end-[16px] md:end-[28px]"
+        className="absolute -bottom-5 end-4 md:end-7"
         initial={reduce ? false : { opacity: 0, scale: 0.9, y: 12 }}
         whileInView={{ opacity: 1, scale: 1, y: 0 }}
         viewport={{ once: true }}
@@ -53,12 +53,12 @@ export function MockSleep({
         <motion.div
           animate={reduce ? undefined : { y: [0, -6, 0] }}
           transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
-          className="flex max-w-[280px] items-start gap-[10px] rounded-[12px] bg-[#2B303A] p-[12px] pe-[16px] text-white shadow-[0_16px_40px_rgba(43,48,58,0.25)]"
+          className="flex max-w-70 items-start gap-2.5 rounded-xl bg-[#2B303A] p-3 pe-4 text-white shadow-[0_16px_40px_rgba(43,48,58,0.25)]"
         >
           <motion.span
             animate={reduce ? undefined : { rotate: [0, -14, 14, -10, 10, 0] }}
             transition={{ duration: 1.2, repeat: Infinity, repeatDelay: 2.5 }}
-            className="flex h-[32px] w-[32px] shrink-0 items-center justify-center rounded-full bg-[#E88D67]"
+            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E88D67]"
           >
             <Bell size={16} aria-hidden="true" />
           </motion.span>

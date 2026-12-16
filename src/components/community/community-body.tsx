@@ -40,7 +40,7 @@ export async function CommunityBody({ searchParams }: { searchParams: Promise<{ 
 
   return (
     <>
-      <div className="mt-[24px]">
+      <div className="mt-6">
         {viewerId ? (
           <Composer name={name} seed={viewerId} />
         ) : (
@@ -48,13 +48,13 @@ export async function CommunityBody({ searchParams }: { searchParams: Promise<{ 
         )}
       </div>
 
-      <div className="mt-[20px] flex flex-wrap gap-[8px]">
+      <div className="mt-5 flex flex-wrap gap-2">
         {tabs.map(({ key, label }) => (
           <Link
             key={key}
             href={key === "all" ? "/community" : `/community?tab=${key}`}
             aria-current={tab === key ? "page" : undefined}
-            className={`rounded-full border-[1px] px-[16px] py-[7px] text-[14px] transition-colors ${
+            className={`rounded-full border px-4 py-1.75 text-[14px] transition-colors ${
               tab === key ? "border-[#2B303A] bg-[#2B303A] text-white" : "border-[#E88D67]/40 text-[#2B303A] hover:bg-[#F5ECE6]"
             }`}
           >
@@ -63,9 +63,9 @@ export async function CommunityBody({ searchParams }: { searchParams: Promise<{ 
         ))}
       </div>
 
-      <div className="mt-[16px] space-y-[14px]">
+      <div className="mt-4 space-y-3.5">
         {posts.length === 0 ? (
-          <p className="rounded-[16px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">
+          <p className="rounded-2xl bg-[#F5ECE6] p-7 text-center text-[15px] text-[#6B645C]">
             {tab === "saved" ? t("emptySaved") : tab === "all" ? t("emptyAll") : t("emptyTab")}
           </p>
         ) : (

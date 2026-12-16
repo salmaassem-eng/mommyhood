@@ -9,7 +9,7 @@ export function PopupList({ items }: { items: { id: string; text: string; count:
   const reduce = useReducedMotion();
 
   return (
-    <ul className="mx-auto flex max-w-[620px] flex-col gap-[20px]">
+    <ul className="mx-auto flex max-w-155 flex-col gap-5">
       {items.map((it, i) => (
         <motion.li
           key={it.id}
@@ -17,7 +17,7 @@ export function PopupList({ items }: { items: { id: string; text: string; count:
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ type: "spring", stiffness: 180, damping: 15, delay: i * 0.15 }}
-          className={i % 2 === 0 ? "md:me-[56px]" : "md:ms-[56px]"}
+          className={i % 2 === 0 ? "md:me-14" : "md:ms-14"}
         >
           <motion.div
             animate={reduce ? undefined : { y: [0, -6, 0] }}
@@ -25,16 +25,16 @@ export function PopupList({ items }: { items: { id: string; text: string; count:
           >
             <Link
               href={"/community"}
-              className="block rounded-[16px] bg-white p-[18px] shadow-[0_12px_32px_rgba(43,48,58,0.10)] transition-transform hover:scale-[1.02]"
+              className="block rounded-2xl bg-white p-4.5 shadow-[0_12px_32px_rgba(43,48,58,0.10)] transition-transform hover:scale-[1.02]"
             >
-              <div className="flex items-start gap-[12px]">
-                <span className="flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full bg-[#E88D67] text-white">
+              <div className="flex items-start gap-3">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E88D67] text-white">
                   <Heart size={16} fill="currentColor" aria-hidden="true" />
                 </span>
                 <p className="text-[17px] font-semibold leading-[1.7] text-[#2B303A]">{it.text}</p>
               </div>
-              <div className="mt-[12px] flex items-center gap-[16px] ps-[48px] text-[13px] text-[#6B645C]">
-                <span className="flex items-center gap-[6px]">
+              <div className="mt-3 flex items-center gap-4 ps-12 text-[13px] text-[#6B645C]">
+                <span className="flex items-center gap-1.5">
                   <MessageCircle size={14} aria-hidden="true" />
                   {t("comments", { count: it.count })}
                 </span>

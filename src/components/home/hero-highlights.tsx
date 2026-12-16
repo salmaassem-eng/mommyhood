@@ -22,7 +22,7 @@ function Chip({ item }: { item: Item }) {
       <motion.span
         animate={isHeart && !reduce ? { scale: [1, 1.15, 1] } : undefined}
         transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-        className={`flex h-[36px] w-[36px] shrink-0 items-center justify-center rounded-full text-white ${isHeart ? "bg-[#E88D67] shadow-[0_8px_24px_rgba(232,141,103,0.55)]" : "bg-[#7A9E7E]"
+        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white ${isHeart ? "bg-[#E88D67] shadow-[0_8px_24px_rgba(232,141,103,0.55)]" : "bg-[#7A9E7E]"
           }`}
       >
         <Icon size={18} fill={isHeart ? "currentColor" : "none"} aria-hidden="true" />
@@ -33,7 +33,7 @@ function Chip({ item }: { item: Item }) {
 }
 
 const chipClass =
-  "flex items-center gap-[10px] rounded-full border-[1px] border-white/30 bg-white/15 py-[8px] ps-[8px] pe-[18px] backdrop-blur-[12px]";
+  "flex items-center gap-2.5 rounded-full border border-white/30 bg-white/15 py-2 ps-2 pe-4.5 backdrop-blur-md";
 
 /* شاشات كبيرة: عايمين على الجنب */
 export function HeroFloatingHighlights({ items }: { items: Item[] }) {
@@ -62,7 +62,7 @@ export function HeroFloatingHighlights({ items }: { items: Item[] }) {
 export function HeroHighlightsRow({ items }: { items: Item[] }) {
   const reduce = useReducedMotion();
   return (
-    <div className="mt-[40px] hidden flex-wrap justify-center gap-[12px] md:flex xl:hidden">      {items.map((item, i) => (
+    <div className="mt-10 hidden flex-wrap justify-center gap-3 md:flex xl:hidden">      {items.map((item, i) => (
       <motion.div
         key={item.text}
         initial={reduce ? false : { opacity: 0, y: 16 }}

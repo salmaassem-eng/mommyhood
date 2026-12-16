@@ -18,12 +18,12 @@ export default async function CommunityPage({
   const t = await getTranslations("Community");
 
   return (
-    <main className="mx-auto max-w-[720px] px-[20px] py-[40px] md:py-[56px]">
+    <main className="mx-auto max-w-180 px-5 py-10 md:py-14">
       <h1 className="text-[32px] leading-[1.3] text-[#2B303A] md:text-[44px]">{t("title")}</h1>
-      <p className="mt-[8px] text-[16px] leading-[1.9] text-[#6B645C]">{t("subtitle")}</p>
-      <p className="mt-[4px] text-[13px] leading-[1.8] text-[#6B645C]">{t("disclaimer")}</p>
+      <p className="mt-2 text-[16px] leading-[1.9] text-[#6B645C]">{t("subtitle")}</p>
+      <p className="mt-1 text-[13px] leading-[1.8] text-[#6B645C]">{t("disclaimer")}</p>
 
-      <Suspense fallback={<div className="mt-[24px] h-[320px] animate-pulse rounded-[16px] bg-[#F5ECE6]" />}>
+      <Suspense fallback={<div className="mt-6 h-80 animate-pulse rounded-2xl bg-[#F5ECE6]" />}>
         <CommunityBody searchParams={searchParams} />
       </Suspense>
     </main>

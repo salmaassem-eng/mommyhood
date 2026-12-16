@@ -78,7 +78,7 @@ export function SleepReminders() {
   return (
     <div
       aria-live="polite"
-      className="pointer-events-none fixed inset-x-0 bottom-[16px] z-[90] flex flex-col items-center gap-[10px] px-[16px]"
+      className="pointer-events-none fixed inset-x-0 bottom-4 z-[90] flex flex-col items-center gap-2.5 px-4"
     >
       <AnimatePresence>
         {toasts.map((x) => (
@@ -89,9 +89,9 @@ export function SleepReminders() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
             transition={{ type: "spring", stiffness: 260, damping: 22 }}
-            className="pointer-events-auto flex w-full max-w-[420px] items-start gap-[12px] rounded-[16px] bg-[#2B303A] p-[14px] pe-[12px] text-white shadow-[0_16px_40px_rgba(43,48,58,0.3)]"
+            className="pointer-events-auto flex w-full max-w-105 items-start gap-3 rounded-2xl bg-[#2B303A] p-3.5 pe-3 text-white shadow-[0_16px_40px_rgba(43,48,58,0.3)]"
           >
-            <span className="flex h-[40px] w-[40px] shrink-0 items-center justify-center rounded-full bg-[#E88D67]">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#E88D67]">
               <Bell size={18} aria-hidden="true" />
             </span>
             <div className="min-w-0 flex-1">
@@ -102,7 +102,7 @@ export function SleepReminders() {
               type="button"
               onClick={() => close(x.id)}
               aria-label={t("close")}
-              className="flex h-[28px] w-[28px] shrink-0 items-center justify-center rounded-full text-white/60 hover:bg-white/10"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-white/60 hover:bg-white/10"
             >
               <X size={14} aria-hidden="true" />
             </button>

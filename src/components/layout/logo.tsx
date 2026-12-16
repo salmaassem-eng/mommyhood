@@ -8,14 +8,14 @@ export function Logo({ name }: { name: string; }) {
     <Link
       href="/"
       aria-label={`${name}`}
-      className="inline-flex select-none items-center gap-[8px] md:gap-[10px]"
+      className="inline-flex select-none items-center gap-2 md:gap-2.5"
     >
       <motion.span
         whileHover={{ rotate: -6, scale: 1.06 }}
         transition={{ type: "spring", stiffness: 300, damping: 14 }}
         className="block"
       >
-        <KhotaMark className="h-[34px] w-[31px] md:h-[46px] md:w-[42px]" />      </motion.span>
+        <KhotaMark className="h-8.5 w-7.75 md:h-11.5 md:w-10.5" />      </motion.span>
       <span className="flex flex-col leading-none">
         <span className="text-[20px] text-[#2B303A] md:text-[26px]">{name}</span>
       </span>
