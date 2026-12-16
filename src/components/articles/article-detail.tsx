@@ -29,17 +29,17 @@ export async function ArticleDetail({
     : null;
 
   return (
-    <main className="mx-auto max-w-[760px] px-[20px] py-[32px] md:py-[48px]">
-      <Link href={backHref} className="inline-flex items-center gap-[6px] text-[14px] text-[#6B645C] hover:text-[#E88D67]">
+    <main className="mx-auto max-w-190 px-5 py-8 md:py-12">
+      <Link href={backHref} className="inline-flex items-center gap-1.5 text-[14px] text-[#6B645C] hover:text-[#E88D67]">
         <ArrowRight size={16} className="ltr:rotate-180" aria-hidden="true" />
         {backLabel}
       </Link>
 
       <Reveal>
-        <h1 className="mt-[16px] text-[34px] leading-[1.4] text-[#2B303A] md:text-[48px]">{article.title}</h1>
-        <div className="mt-[14px] flex flex-wrap items-center gap-[10px] text-[13px]">
-          <span className="rounded-full bg-[#E88D67] px-[12px] py-[5px] text-white">{tag}</span>
-          <span className="flex items-center gap-[4px] text-[#6B645C]">
+        <h1 className="mt-4 text-[34px] leading-[1.4] text-[#2B303A] md:text-[48px]">{article.title}</h1>
+        <div className="mt-3.5 flex flex-wrap items-center gap-2.5 text-[13px]">
+          <span className="rounded-full bg-[#E88D67] px-3 py-1.25 text-white">{tag}</span>
+          <span className="flex items-center gap-1 text-[#6B645C]">
             <Clock size={14} aria-hidden="true" />
             {t("minutes", { count: article.minutes })}
           </span>
@@ -48,7 +48,7 @@ export async function ArticleDetail({
       </Reveal>
 
       <Reveal delay={0.1}>
-        <div className="relative mt-[24px] aspect-[16/9] overflow-hidden rounded-[16px] bg-[#F5ECE6]">
+        <div className="relative mt-6 aspect-video overflow-hidden rounded-2xl bg-[#F5ECE6]">
           <SmartImage
             src={article.image}
             alt={article.title}
@@ -58,27 +58,27 @@ export async function ArticleDetail({
       </Reveal>
 
       {fallback && (
-        <p className="mt-[16px] rounded-[12px] bg-[#8FA6D6]/15 p-[12px] text-[14px] text-[#2B303A]">{t("fallbackNotice")}</p>
+        <p className="mt-4 rounded-xl bg-[#8FA6D6]/15 p-3 text-[14px] text-[#2B303A]">{t("fallbackNotice")}</p>
       )}
 
-      <article lang={article.contentLocale} dir={article.contentLocale === "ar" ? "rtl" : "ltr"} className="mt-[8px]">
+      <article lang={article.contentLocale} dir={article.contentLocale === "ar" ? "rtl" : "ltr"} className="mt-2">
         <Prose>{article.body}</Prose>
       </article>
 
-      <div className="mt-[40px] flex flex-wrap items-center justify-between gap-[12px] border-t-[1px] border-[#F5ECE6] pt-[20px]">
+      <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#F5ECE6] pt-5">
         <CopyLink label={t("share")} done={t("copied")} />
         <p className="text-[12px] leading-[1.8] text-[#6B645C]">{t("disclaimer")}</p>
       </div>
 
       {others.length > 0 && (
-        <section className="mt-[48px]">
+        <section className="mt-12">
           <h2 className="text-[22px] text-[#2B303A]">{t("more")}</h2>
-          <ul className="mt-[14px] space-y-[10px]">
+          <ul className="mt-3.5 space-y-2.5">
             {others.map((o) => (
               <li key={o.slug}>
                 <Link
                   href={`${listBase}/${o.slug}`}
-                  className="flex items-center justify-between gap-[12px] rounded-[12px] bg-[#F5ECE6] px-[16px] py-[14px] text-[16px] text-[#2B303A] transition-transform hover:-translate-y-[2px]"
+                  className="flex items-center justify-between gap-3 rounded-xl bg-[#F5ECE6] px-4 py-3.5 text-[16px] text-[#2B303A] transition-transform hover:-translate-y-0.5"
                 >
                   {o.title}
                   <ArrowRight size={16} className="shrink-0 rtl:rotate-180" aria-hidden="true" />
@@ -88,6 +88,18 @@ export async function ArticleDetail({
           </ul>
         </section>
       )}
+    </main>
+  );
+}
+
+export function ArticleDetailFallback() {
+  return (
+    <main aria-hidden="true" className="mx-auto max-w-190 px-5 py-8 md:py-12">
+      <div className="h-4.5 w-30 animate-pulse rounded bg-[#F5ECE6]" />
+      <div className="mt-6 h-12 animate-pulse rounded bg-[#F5ECE6]" />
+      <div className="mt-3 h-5 w-1/2 animate-pulse rounded bg-[#F5ECE6]" />
+      <div className="mt-6 aspect-video animate-pulse rounded-2xl bg-[#F5ECE6]" />
+      <div className="mt-6 h-45 animate-pulse rounded bg-[#F5ECE6]" />
     </main>
   );
 }

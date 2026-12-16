@@ -7,7 +7,7 @@ import { MockCommunity } from "./mock-community";
 export async function FeaturesSection() {
   const t = await getTranslations("Features");
   return (
-    <section className="mx-auto max-w-[1200px] space-y-[72px] px-[20px] py-[40px] md:space-y-[112px] md:py-[72px]">
+    <section className="mx-auto max-w-300 space-y-18 px-5 py-10 md:space-y-28 md:py-18">
       <FeatureSection
         eyebrow={t("sleep.eyebrow")} title={t("sleep.title")} desc={t("sleep.desc")}
         cta={t("sleep.cta")} href="/planners/sleep"

@@ -23,11 +23,6 @@ async function main() {
       descriptionAr: "من سنة لحد 13 سنة", descriptionEn: "1 to 13 years",
       minAgeMonths: 12, maxAgeMonths: 156, sortOrder: 4
     },
-    {
-      slug: "teen", titleAr: "المراهقة", titleEn: "Teenagers",
-      descriptionAr: "من 13 سنة وطالع", descriptionEn: "13 years and up",
-      minAgeMonths: 156, maxAgeMonths: null, sortOrder: 5
-    },
   ]).onConflictDoNothing({ target: stages.slug });
 
   await db.insert(rooms).values([

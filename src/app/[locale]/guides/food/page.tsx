@@ -40,29 +40,29 @@ export default async function FoodGuidePage({
   }));
 
   return (
-    <main className="mx-auto max-w-[1200px] px-[20px] py-[32px] md:py-[48px]">
-      <header className="relative overflow-hidden rounded-[24px] bg-[#7A9E7E]/15 px-[24px] py-[40px] text-center md:py-[56px]">
+    <main className="mx-auto max-w-300 px-5 py-8 md:py-12">
+      <header className="relative overflow-hidden rounded-3xl bg-[#7A9E7E]/15 px-6 py-10 text-center md:py-14">
         <FloatingShapes />
         <Reveal>
           <div className="relative">
-            <span className="inline-block rounded-full bg-white/70 px-[14px] py-[6px] text-[13px] text-[#6B645C]">
+            <span className="inline-block rounded-full bg-white/70 px-3.5 py-1.5 text-[13px] text-[#6B645C]">
               {t("eyebrow")}
             </span>
-            <h1 className="mt-[14px] text-[36px] leading-[1.3] text-[#2B303A] md:text-[56px]">{t("title")}</h1>
-            <p className="mt-[6px] text-[17px] text-[#6B645C]">{t("subtitle")}</p>
+            <h1 className="mt-3.5 text-[36px] leading-[1.3] text-[#2B303A] md:text-[56px]">{t("title")}</h1>
+            <p className="mt-1.5 text-[17px] text-[#6B645C]">{t("subtitle")}</p>
           </div>
         </Reveal>
       </header>
 
       <Readiness />
 
-      <section className="mt-[56px]">
+      <section className="mt-14">
         <Reveal inView>
           <h2 className="text-[28px] text-[#2B303A] md:text-[40px]">{t("exploreTitle")}</h2>
         </Reveal>
-        <div className="mt-[20px]">
+        <div className="mt-5">
           {items.length === 0 ? (
-            <p className="rounded-[16px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">
+            <p className="rounded-2xl bg-[#F5ECE6] p-7 text-center text-[15px] text-[#6B645C]">
               {t("underReview")}
             </p>
           ) : (
@@ -71,7 +71,7 @@ export default async function FoodGuidePage({
         </div>
       </section>
 
-      <p className="mt-[32px] text-center text-[13px] text-[#6B645C]">{t("disclaimer")}</p>
+      <p className="mt-8 text-center text-[13px] text-[#6B645C]">{t("disclaimer")}</p>
     </main>
   );
 }

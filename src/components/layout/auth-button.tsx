@@ -25,7 +25,7 @@ export async function AuthButton({ variant = "dropdown" }: { variant?: "dropdown
 
   return (
     <form action={async () => { "use server"; await signIn("google"); }}>
-      <button className="rounded-full bg-[#E88D67] px-[20px] py-[9px] text-[14px] text-white transition-colors hover:bg-[#DE7F58]">
+      <button className="rounded-full bg-[#E88D67] px-5 py-2.25 text-[14px] text-white transition-colors hover:bg-[#DE7F58]">
         {t("signIn")}
       </button>
     </form>

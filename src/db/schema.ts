@@ -58,7 +58,7 @@ export const profiles = pgTable("profiles", {
 /* ───────────── 2) المراحل (جدول مرجعي) ───────────── */
 export const stages = pgTable("stages", {
   id: serial("id").primaryKey(),
-  slug: text("slug").notNull().unique(),      // pre-pregnancy, newborn, infant, toddler, teen
+  slug: text("slug").notNull().unique(),      // pre-pregnancy, newborn, infant, toddler
   titleAr: text("title_ar").notNull(),
   titleEn: text("title_en").notNull(),
   descriptionAr: text("description_ar"),

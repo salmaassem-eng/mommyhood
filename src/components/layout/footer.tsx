@@ -27,18 +27,18 @@ export async function Footer() {
   const socials = site.social.filter((s) => s.url);
 
   return (
-    <footer className="mt-[40px] rounded-t-[24px] bg-[#F5ECE6]">
-      <div className="mx-auto max-w-[1200px] px-[20px] pb-[32px] pt-[56px]">
+    <footer className="mt-10 rounded-t-3xl bg-[#F5ECE6]">
+      <div className="mx-auto max-w-300 px-5 pb-8 pt-14">
         {/* الأعمدة */}
-        <div className="grid gap-[40px] md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Logo name={nav("brand")} />
-            <p className="mt-[16px] max-w-[320px] text-[14px] leading-[1.9] text-[#6B645C]">{t("about")}</p>
+            <p className="mt-4 max-w-80 text-[14px] leading-[1.9] text-[#6B645C]">{t("about")}</p>
           </div>
 
           <div>
             <h3 className="text-[15px] font-semibold text-[#2B303A]">{t("explore")}</h3>
-            <ul className="mt-[16px] space-y-[12px]">
+            <ul className="mt-4 space-y-3">
               {explore.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className={linkClass}>{l.label}</Link>
@@ -49,7 +49,7 @@ export async function Footer() {
 
           <div>
             <h3 className="text-[15px] font-semibold text-[#2B303A]">{t("stages")}</h3>
-            <ul className="mt-[16px] space-y-[12px]">
+            <ul className="mt-4 space-y-3">
               {stages.map((s) => (
                 <li key={s.id}>
                   <Link href={`/stages/${s.slug}`} className={linkClass}>
@@ -62,16 +62,16 @@ export async function Footer() {
 
           <div>
             <h3 className="text-[15px] font-semibold text-[#2B303A]">{t("contact")}</h3>
-            <ul className="mt-[16px] space-y-[12px]">
+            <ul className="mt-4 space-y-3">
               <li>
-                <a href={`mailto:${site.email}`} className={`${linkClass} inline-flex items-center gap-[6px]`}>
+                <a href={`mailto:${site.email}`} className={`${linkClass} inline-flex items-center gap-1.5`}>
                   <Mail size={16} aria-hidden="true" />
                   <span dir="ltr">{site.email}</span>
                 </a>
               </li>
               {socials.map((s) => (
                 <li key={s.name}>
-                  <a href={s.url} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex items-center gap-[4px]`}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer" className={`${linkClass} inline-flex items-center gap-1`}>
                     {s.name}
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
@@ -82,10 +82,10 @@ export async function Footer() {
         </div>
 
         {/* الشريط السفلي */}
-        <div className="mt-[48px] flex flex-col gap-[12px] border-t-[1px] border-[#E88D67]/25 pt-[24px] text-[13px] text-[#6B645C] md:flex-row md:items-center md:justify-between">
+        <div className="mt-12 flex flex-col gap-3 border-t border-[#E88D67]/25 pt-6 text-[13px] text-[#6B645C] md:flex-row md:items-center md:justify-between">
           <p>© {site.since} {nav("brand")}. {t("rights")}</p>
-          <p className="max-w-[520px] leading-[1.8]">{t("disclaimer")}</p>
-          <p className="inline-flex items-center gap-[6px]">
+          <p className="max-w-130 leading-[1.8]">{t("disclaimer")}</p>
+          <p className="inline-flex items-center gap-1.5">
             {t("madeWith")}
             <Heart size={14} fill="#E88D67" className="text-[#E88D67]" aria-hidden="true" />
           </p>

@@ -4,5 +4,4 @@ export const stageImages: Record<string, string | null> = {
   newborn: "/images/stages/newborn.jpg",
   infant: "/images/stages/infant.jpg",
   toddler: "/images/stages/toddler.jpg",
-  teen: "/images/stages/teen.jpg",
 };

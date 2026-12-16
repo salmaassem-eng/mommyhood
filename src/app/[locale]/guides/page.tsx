@@ -33,24 +33,24 @@ export default async function GuidesPage({
     }));
 
     return (
-        <main className="mx-auto max-w-[1200px] px-[20px] py-[32px] md:py-[48px]">
-            <section className="relative overflow-hidden rounded-[24px] bg-[#F5ECE6] px-[24px] py-[32px] md:px-[56px] md:py-[40px]">
+        <main className="mx-auto max-w-300 px-5 py-8 md:py-12">
+            <section className="relative overflow-hidden rounded-3xl bg-[#F5ECE6] px-6 py-8 md:px-14 md:py-10">
                 <FloatingShapes />
-                <div className="relative grid items-center gap-[24px] md:grid-cols-2">
+                <div className="relative grid items-center gap-6 md:grid-cols-2">
                     <Reveal>
-                        <span className="inline-block rounded-full bg-white/70 px-[14px] py-[6px] text-[13px] font-medium text-[#6B645C]">
+                        <span className="inline-block rounded-full bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-[#6B645C]">
                             {t("eyebrow")}
                         </span>
-                        <h1 className="mt-[16px] text-[36px] leading-[1.3] text-[#2B303A] md:text-[56px]">{t("title")}</h1>
-                        <p className="mt-[8px] text-[18px] text-[#6B645C]">{t("subtitle")}</p>
+                        <h1 className="mt-4 text-[36px] leading-[1.3] text-[#2B303A] md:text-[56px]">{t("title")}</h1>
+                        <p className="mt-2 text-[18px] text-[#6B645C]">{t("subtitle")}</p>
                     </Reveal>
                     <Reveal delay={0.15}>
-                        <PlayScene className="mx-auto w-full max-w-[520px]" />
+                        <PlayScene className="mx-auto w-full max-w-130" />
                     </Reveal>
                 </div>
             </section>
 
-            <div className="mt-[40px]">
+            <div className="mt-10">
                 <GuideTiles tiles={tiles} soon={t("soon")} />
             </div>
         </main>

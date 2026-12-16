@@ -14,19 +14,19 @@ export async function EssentialsSection() {
     const locale = (await getLocale()) as Locale;
 
     return (
-        <section className="mx-auto max-w-[1200px] px-[20px] py-[40px] md:py-[56px]">
+        <section className="mx-auto max-w-300 px-5 py-10 md:py-14">
             <Reveal inView>
                 <SectionHeading eyebrow={t("eyebrow")} title={t("title")} subtitle={t("subtitle")} />
             </Reveal>
 
-            <ul className="mt-[32px] grid gap-[16px] sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 {essentials.map((e, i) => {
                     const Icon = ICONS[e.icon];
                     return (
                         <li key={e.slug}>
                             <Reveal inView delay={i * 0.08} className="h-full">
-                                <div className="h-full rounded-[16px] bg-[#F5ECE6] p-[12px]">
-                                    <div className="relative flex aspect-[4/3] items-center justify-center overflow-hidden rounded-[12px] bg-[#FDF8F5]">
+                                <div className="h-full rounded-2xl bg-[#F5ECE6] p-3">
+                                    <div className="relative flex aspect-4/3 items-center justify-center overflow-hidden rounded-xl bg-[#FDF8F5]">
                                         {e.image ? (
                                             <Image
                                                 src={e.image}
@@ -39,16 +39,16 @@ export async function EssentialsSection() {
                                             <Icon size={40} className="text-[#E88D67]" aria-hidden="true" />
                                         )}
                                     </div>
-                                    <div className="p-[8px]">
-                                        <div className="mt-[8px] flex items-center justify-between gap-[8px]">
+                                    <div className="p-2">
+                                        <div className="mt-2 flex items-center justify-between gap-2">
                                             <h3 className="text-[17px] font-semibold text-[#2B303A]">
                                                 {pick(locale, e.titleAr, e.titleEn)}
                                             </h3>
-                                            <span className="shrink-0 rounded-full bg-[#FDF8F5] px-[10px] py-[3px] text-[12px] text-[#6B645C]">
+                                            <span className="shrink-0 rounded-full bg-[#FDF8F5] px-2.5 py-0.75 text-[12px] text-[#6B645C]">
                                                 {t("soon")}
                                             </span>
                                         </div>
-                                        <p className="mt-[4px] text-[14px] leading-[1.7] text-[#6B645C]">
+                                        <p className="mt-1 text-[14px] leading-[1.7] text-[#6B645C]">
                                             {pick(locale, e.descAr, e.descEn)}
                                         </p>
                                     </div>

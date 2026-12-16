@@ -28,10 +28,10 @@ export async function Header() {
   const linkClass = "text-[15px] text-[#2B303A] hover:text-[#E88D67]";
 
   return (
-    <header className="sticky top-0 z-50 border-b-[1px] border-[#F5ECE6] bg-[#FDF8F5]/85 backdrop-blur-[12px]">
-      <div className="mx-auto flex h-[56px] max-w-[1200px] items-center justify-between gap-[12px] px-[16px] md:h-[72px] md:gap-[16px] md:px-[20px]">        <Logo name={t("brand")} />
+    <header className="sticky top-0 z-50 border-b border-[#F5ECE6] bg-[#FDF8F5]/85 backdrop-blur-md">
+      <div className="mx-auto flex h-14 max-w-300 items-center justify-between gap-3 px-4 md:h-18 md:gap-4 md:px-5">        <Logo name={t("brand")} />
 
-        <nav className="hidden items-center gap-[32px] md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           <Link href="/" className={linkClass}>{links[0].label}</Link>
           <StageMenu label={t("stages")} items={stages} />
           {links.slice(1).map((l) => (
@@ -40,9 +40,9 @@ export async function Header() {
         </nav>
 
         {/* على الكمبيوتر بس */}
-        <div className="hidden items-center gap-[12px] md:flex">
+        <div className="hidden items-center gap-3 md:flex">
           <LanguageSwitcher />
-          <Suspense fallback={<div className="h-[40px] w-[96px]" />}>
+          <Suspense fallback={<div className="h-10 w-24" />}>
             <AuthButton />
           </Suspense>
         </div>

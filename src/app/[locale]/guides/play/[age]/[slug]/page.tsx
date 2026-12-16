@@ -40,14 +40,14 @@ export default async function ActivityPage({
     .slice(0, 3);
 
   return (
-    <main className="mx-auto max-w-[1000px] px-[20px] py-[32px] md:py-[48px]">
-      <Link href={`/guides/play/${act.age}`} className="inline-flex items-center gap-[6px] text-[14px] text-[#6B645C] hover:text-[#E88D67]">
+    <main className="mx-auto max-w-250 px-5 py-8 md:py-12">
+      <Link href={`/guides/play/${act.age}`} className="inline-flex items-center gap-1.5 text-[14px] text-[#6B645C] hover:text-[#E88D67]">
         <ArrowRight size={16} className="ltr:rotate-180" aria-hidden="true" />
         {t(`ages.${act.age}.title`)}
       </Link>
 
       <Reveal>
-        <div className="relative mt-[16px] aspect-[16/9] overflow-hidden rounded-[24px]" style={{ backgroundColor: `${color}26` }}>
+        <div className="relative mt-4 aspect-video overflow-hidden rounded-3xl" style={{ backgroundColor: `${color}26` }}>
           <SmartImage
             src={`/images/play/${act.slug}.jpg`}
             alt={title}
@@ -57,17 +57,17 @@ export default async function ActivityPage({
       </Reveal>
 
       <Reveal delay={0.1}>
-        <h1 className="mt-[24px] text-[34px] leading-[1.3] text-[#2B303A] md:text-[48px]">{title}</h1>
-        <p className="mt-[6px] text-[17px] text-[#6B645C]">{pick(locale, act.desc.ar, act.desc.en)}</p>
-        <div className="mt-[14px] flex flex-wrap gap-[8px] text-[13px]">
-          <span className="rounded-full px-[12px] py-[5px] text-white" style={{ backgroundColor: color }}>
+        <h1 className="mt-6 text-[34px] leading-[1.3] text-[#2B303A] md:text-[48px]">{title}</h1>
+        <p className="mt-1.5 text-[17px] text-[#6B645C]">{pick(locale, act.desc.ar, act.desc.en)}</p>
+        <div className="mt-3.5 flex flex-wrap gap-2 text-[13px]">
+          <span className="rounded-full px-3 py-1.25 text-white" style={{ backgroundColor: color }}>
             {t(`categories.${act.category}`)}
           </span>
-          <span className="flex items-center gap-[4px] rounded-full bg-[#F5ECE6] px-[12px] py-[5px] text-[#2B303A]">
+          <span className="flex items-center gap-1 rounded-full bg-[#F5ECE6] px-3 py-1.25 text-[#2B303A]">
             <Clock size={13} aria-hidden="true" />
             {t("minutes", { count: act.minutes })}
           </span>
-          <span className="rounded-full px-[12px] py-[5px] text-white" style={{ backgroundColor: ageColor }}>
+          <span className="rounded-full px-3 py-1.25 text-white" style={{ backgroundColor: ageColor }}>
             {t(`ages.${act.age}.title`)}
           </span>
         </div>
@@ -75,8 +75,8 @@ export default async function ActivityPage({
 
       {act.safety && (
         <Reveal inView>
-          <div className="mt-[24px] flex items-start gap-[12px] rounded-[12px] bg-[#D96B6B]/10 p-[16px] text-[#2B303A]">
-            <ShieldAlert size={20} className="mt-[2px] shrink-0 text-[#D96B6B]" aria-hidden="true" />
+          <div className="mt-6 flex items-start gap-3 rounded-xl bg-[#D96B6B]/10 p-4 text-[#2B303A]">
+            <ShieldAlert size={20} className="mt-0.5 shrink-0 text-[#D96B6B]" aria-hidden="true" />
             <p className="text-[14px] leading-[1.8]">
               <span className="font-bold">{t("safety")}: </span>
               {pick(locale, act.safety.ar, act.safety.en)}
@@ -85,12 +85,12 @@ export default async function ActivityPage({
         </Reveal>
       )}
 
-      <section className="mt-[36px] grid gap-[24px] md:grid-cols-2">
+      <section className="mt-9 grid gap-6 md:grid-cols-2">
         <Reveal inView>
           <h2 className="text-[22px] text-[#2B303A]">{t("materials")}</h2>
-          <ul className="mt-[10px] flex flex-wrap gap-[8px]">
+          <ul className="mt-2.5 flex flex-wrap gap-2">
             {act.materials.map((m, i) => (
-              <li key={i} className="rounded-full bg-[#F5ECE6] px-[14px] py-[8px] text-[14px] text-[#2B303A]">
+              <li key={i} className="rounded-full bg-[#F5ECE6] px-3.5 py-2 text-[14px] text-[#2B303A]">
                 {pick(locale, m.ar, m.en)}
               </li>
             ))}
@@ -98,9 +98,9 @@ export default async function ActivityPage({
         </Reveal>
         <Reveal inView delay={0.1}>
           <h2 className="text-[22px] text-[#2B303A]">{t("skills")}</h2>
-          <ul className="mt-[10px] flex flex-wrap gap-[8px]">
+          <ul className="mt-2.5 flex flex-wrap gap-2">
             {act.skills.map((s, i) => (
-              <li key={i} className="rounded-full px-[14px] py-[8px] text-[14px] text-white" style={{ backgroundColor: color }}>
+              <li key={i} className="rounded-full px-3.5 py-2 text-[14px] text-white" style={{ backgroundColor: color }}>
                 {pick(locale, s.ar, s.en)}
               </li>
             ))}
@@ -108,7 +108,7 @@ export default async function ActivityPage({
         </Reveal>
       </section>
 
-      <section className="mt-[48px]">
+      <section className="mt-12">
         <Reveal inView>
           <h2 className="text-[28px] text-[#2B303A] md:text-[36px]">{t("steps")}</h2>
         </Reveal>
@@ -120,23 +120,23 @@ export default async function ActivityPage({
               playsInline
               preload="metadata"
               src={act.video}
-              className="mt-[20px] w-full rounded-[16px] bg-[#2B303A]"
+              className="mt-5 w-full rounded-2xl bg-[#2B303A]"
             />
           </Reveal>
         )}
 
-        <ol className="mt-[20px] space-y-[20px]">
+        <ol className="mt-5 space-y-5">
           {act.steps.map((s, i) => (
             <li key={i}>
               <Reveal inView delay={0.05}>
-                <div className="flex flex-col gap-[16px] overflow-hidden rounded-[16px] bg-white p-[16px] shadow-[0_8px_24px_rgba(43,48,58,0.08)] sm:flex-row sm:items-center">
-                  <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden rounded-[12px] sm:w-[260px]" style={{ backgroundColor: `${color}1F` }}>
+                <div className="flex flex-col gap-4 overflow-hidden rounded-2xl bg-white p-4 shadow-[0_8px_24px_rgba(43,48,58,0.08)] sm:flex-row sm:items-center">
+                  <div className="relative aspect-4/3 w-full shrink-0 overflow-hidden rounded-xl sm:w-65" style={{ backgroundColor: `${color}1F` }}>
                     <SmartImage
                       src={`/images/play/${act.slug}-${i + 1}.jpg`}
                       alt=""
                       fallback={<IconBubble color={color}><Icon size={30} aria-hidden="true" /></IconBubble>}
                     />
-                    <span className="absolute start-[10px] top-[10px] flex h-[34px] w-[34px] items-center justify-center rounded-full text-[16px] text-white" style={{ backgroundColor: color }}>
+                    <span className="absolute start-2.5 top-2.5 flex h-8.5 w-8.5 items-center justify-center rounded-full text-[16px] text-white" style={{ backgroundColor: color }}>
                       {i + 1}
                     </span>
                   </div>
@@ -149,16 +149,16 @@ export default async function ActivityPage({
       </section>
 
       {related.length > 0 && (
-        <section className="mt-[56px]">
+        <section className="mt-14">
           <Reveal inView>
             <h2 className="text-[24px] text-[#2B303A]">{t("related")}</h2>
           </Reveal>
-          <ul className="mt-[16px] grid grid-cols-1 gap-[12px] sm:grid-cols-3">
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
             {related.map((r) => (
               <li key={r.slug}>
                 <Link
                   href={`/guides/play/${r.age}/${r.slug}`}
-                  className="flex items-center justify-between gap-[8px] rounded-[12px] bg-[#F5ECE6] px-[16px] py-[14px] text-[15px] text-[#2B303A] transition-transform hover:-translate-y-[3px]"
+                  className="flex items-center justify-between gap-2 rounded-xl bg-[#F5ECE6] px-4 py-3.5 text-[15px] text-[#2B303A] transition-transform hover:-translate-y-0.75"
                 >
                   {pick(locale, r.title.ar, r.title.en)}
                   <ArrowRight size={16} className="shrink-0 rtl:rotate-180" aria-hidden="true" />
@@ -169,7 +169,7 @@ export default async function ActivityPage({
         </section>
       )}
 
-      <p className="mt-[40px] text-center text-[13px] text-[#6B645C]">{t("disclaimer")}</p>
+      <p className="mt-10 text-center text-[13px] text-[#6B645C]">{t("disclaimer")}</p>
     </main>
   );
 }

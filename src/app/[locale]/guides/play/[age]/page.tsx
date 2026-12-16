@@ -41,30 +41,30 @@ export default async function PlayAgePage({
   const verdict = SCREEN_BY_AGE[ageDef.id];
 
   return (
-    <main className="mx-auto max-w-[1200px] px-[20px] py-[32px] md:py-[48px]">
-      <Link href="/guides/play" className="inline-flex items-center gap-[6px] text-[14px] text-[#6B645C] hover:text-[#E88D67]">
+    <main className="mx-auto max-w-300 px-5 py-8 md:py-12">
+      <Link href="/guides/play" className="inline-flex items-center gap-1.5 text-[14px] text-[#6B645C] hover:text-[#E88D67]">
         <ArrowRight size={16} className="ltr:rotate-180" aria-hidden="true" />
         {t("back")}
       </Link>
 
       <header
-        className="relative mt-[16px] overflow-hidden rounded-[24px] px-[24px] py-[36px] text-center md:py-[48px]"
+        className="relative mt-4 overflow-hidden rounded-3xl px-6 py-9 text-center md:py-12"
         style={{ backgroundColor: `${ageDef.color}22` }}
       >
         <FloatingShapes />
         <Reveal>
           <div className="relative">
             <h1 className="text-[34px] leading-[1.3] text-[#2B303A] md:text-[52px]">{t(`ages.${ageDef.id}.title`)}</h1>
-            <p className="mx-auto mt-[8px] max-w-[560px] text-[17px] leading-[1.9] text-[#6B645C]">
+            <p className="mx-auto mt-2 max-w-140 text-[17px] leading-[1.9] text-[#6B645C]">
               {t(`ages.${ageDef.id}.intro`)}
             </p>
           </div>
         </Reveal>
       </header>
 
-      <div className="mt-[28px]">
+      <div className="mt-7">
         {items.length === 0 ? (
-          <p className="rounded-[16px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">{t("underReview")}</p>
+          <p className="rounded-2xl bg-[#F5ECE6] p-7 text-center text-[15px] text-[#6B645C]">{t("underReview")}</p>
         ) : (
           <ActivityExplorer
             ageId={ageDef.id}
@@ -78,7 +78,7 @@ export default async function PlayAgePage({
           />
         )}
       </div>
-      <p className="mt-[28px] text-center text-[13px] text-[#6B645C]">{t("disclaimer")}</p>
+      <p className="mt-7 text-center text-[13px] text-[#6B645C]">{t("disclaimer")}</p>
     </main>
   );
 }

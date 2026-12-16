@@ -54,14 +54,14 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
   return (
     <div>
       {/* اختيار السن */}
-      <div className="inline-flex max-w-full flex-wrap gap-[4px] rounded-full bg-[#F5ECE6] p-[4px]">
+      <div className="inline-flex max-w-full flex-wrap gap-1 rounded-full bg-[#F5ECE6] p-1">
         {bands.map((b) => (
           <button
             key={b.id}
             type="button"
             aria-pressed={band === b.id}
             onClick={() => setBand(b.id)}
-            className="relative rounded-full px-[18px] py-[10px] text-[15px]"
+            className="relative rounded-full px-4.5 py-2.5 text-[15px]"
           >
             {band === b.id && (
               <motion.span
@@ -75,7 +75,7 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
         ))}
       </div>
 
-      <div className="mt-[10px] min-h-[26px]">
+      <div className="mt-2.5 min-h-6.5">
         <AnimatePresence mode="wait">
           <motion.p
             key={band}
@@ -91,8 +91,8 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
       </div>
 
       {/* الفلاتر والبحث */}
-      <div className="mt-[20px] flex flex-col gap-[14px] md:flex-row md:items-center md:justify-between">
-        <div className="flex flex-wrap gap-[8px]">
+      <div className="mt-5 flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-wrap gap-2">
           {filters.map((key) => {
             const active = filter === key;
             const color = key === "all" ? "#2B303A" : STATUS[key].color;
@@ -102,7 +102,7 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
                 type="button"
                 aria-pressed={active}
                 onClick={() => setFilter(key)}
-                className="rounded-full border-[1px] px-[16px] py-[8px] text-[14px] transition-colors"
+                className="rounded-full border px-4 py-2 text-[14px] transition-colors"
                 style={{
                   borderColor: color,
                   backgroundColor: active ? color : "transparent",
@@ -114,25 +114,25 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
             );
           })}
         </div>
-        <label className="relative block md:w-[260px]">
-          <Search size={16} className="pointer-events-none absolute start-[14px] top-1/2 -translate-y-1/2 text-[#6B645C]" aria-hidden="true" />
+        <label className="relative block md:w-65">
+          <Search size={16} className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-[#6B645C]" aria-hidden="true" />
           <input
             dir="auto"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t("searchPlaceholder")}
-            className="w-full rounded-full border-[1px] border-[#F5ECE6] bg-white py-[10px] ps-[40px] pe-[16px] text-[14px] text-[#2B303A] outline-none focus:border-[#E88D67]"
+            className="w-full rounded-full border border-[#F5ECE6] bg-white py-2.5 ps-10 pe-4 text-[14px] text-[#2B303A] outline-none focus:border-[#E88D67]"
           />
         </label>
       </div>
 
       {/* الكروت */}
       {visible.length === 0 ? (
-        <p className="mt-[20px] rounded-[16px] bg-[#F5ECE6] p-[28px] text-center text-[15px] text-[#6B645C]">
+        <p className="mt-5 rounded-2xl bg-[#F5ECE6] p-7 text-center text-[15px] text-[#6B645C]">
           {t("empty")}
         </p>
       ) : (
-        <ul className="mt-[20px] grid grid-cols-2 gap-[16px] md:grid-cols-3 lg:grid-cols-4">
+        <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
           <AnimatePresence mode="popLayout">
             {visible.map((f) => {
               const { color, Icon: StatusIcon } = STATUS[f.status];
@@ -150,16 +150,16 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
                     <motion.div
                       whileHover={reduce ? undefined : { y: -6, rotate: -1.5 }}
                       transition={{ type: "spring", stiffness: 300, damping: 18 }}
-                      className="overflow-hidden rounded-[16px] bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]"
+                      className="overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]"
                     >
-                      <div className="relative aspect-[4/3]" style={{ backgroundColor: `${color}1F` }}>
+                      <div className="relative aspect-4/3" style={{ backgroundColor: `${color}1F` }}>
                         <SmartImage
                           src={`/images/foods/${f.slug}.jpg`}
                           alt={f.name}
                           fallback={<IconBubble color={color}><Glyph size={34} aria-hidden="true" /></IconBubble>}
                         />
                         <span
-                          className="absolute start-[10px] top-[10px] flex items-center gap-[4px] rounded-full px-[10px] py-[4px] text-[12px] text-white"
+                          className="absolute start-2.5 top-2.5 flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] text-white"
                           style={{ backgroundColor: color }}
                         >
                           <StatusIcon size={12} aria-hidden="true" />
@@ -168,13 +168,13 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
                         {f.choking && (
                           <span
                             title={t("choking")}
-                            className="absolute end-[10px] top-[10px] flex h-[28px] w-[28px] items-center justify-center rounded-full bg-white text-[#D96B6B]"
+                            className="absolute end-2.5 top-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#D96B6B]"
                           >
                             <ShieldAlert size={15} aria-label={t("choking")} />
                           </span>
                         )}
                       </div>
-                      <p className="px-[12px] py-[12px] text-center text-[14px] text-[#2B303A]">{f.name}</p>
+                      <p className="px-3 py-3 text-center text-[14px] text-[#2B303A]">{f.name}</p>
                     </motion.div>
                   </Link>
                 </motion.li>

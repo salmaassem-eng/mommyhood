@@ -21,7 +21,7 @@
   },
   "Hero": {
     "title": "You don't have to figure it all out alone",
-    "subtitle": "From day one to the teen years, we explain every stage calmly and simply, with tools that organize your day and ease your mind.",
+    "subtitle": "From day one through childhood, we explain every stage calmly and simply, with tools that organize your day and ease your mind.",
     "ctaPrimary": "Plan your day",
     "ctaSecondary": "Join the moms community",
     "badge": "Safe, judgment-free, and no question is silly",
@@ -88,18 +88,18 @@
       "i3": "Grapes",
       "tag3": "Cut first"
     },
-    "community": {
-      "eyebrow": "Moms community",
-      "title": "Ask, listen, and share with moms like you",
-      "desc": "Your baby's age is your room. Ask questions, share experiences, and get support from moms who get it.",
-      "cta": "Join the conversation",
-      "q1": "How do I know if my baby is ready for solids?",
-      "a1": "Usually around 6 months, but every baby is different. Talk to your pediatrician first.",
-      "q2": "My baby won't sleep through the night. What can I do?",
-      "a2": "Try a consistent bedtime routine and make sure he's not overtired. Every baby is different.",
-      "q3": "How do I soothe my teething baby?",
-      "a3": "Offer a cold teething ring or gently massage his gums. Avoid teething gels with medication."
-    }
+   "community": {
+    "eyebrow": "Moms community",
+    "title": "Moms whose babies are your baby's age",
+    "desc": "Ask, listen, and share. If a question is sensitive, ask anonymously.",
+    "cta": "Join the community",
+    "anon": "Anonymous",
+    "q": "Who's up feeding right now?",
+    "o1": "I'm up",
+    "o2": "Finally asleep",
+    "badge": "Mom-tested",
+    "reply": "Dim lighting during night feeds keeps things calmer."
+  }
   },
   "Community": {
     "title": "Moms community",

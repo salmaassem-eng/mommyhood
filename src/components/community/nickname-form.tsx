@@ -24,7 +24,7 @@ export function NicknameForm({ initial, placeholder }: { initial: string; placeh
   return (
     <div>
       <label className="text-[14px] text-[#6B645C]" htmlFor="nick">{t("nameLabel")}</label>
-      <div className="mt-[6px] flex flex-wrap gap-[8px]">
+      <div className="mt-1.5 flex flex-wrap gap-2">
         <input
           id="nick"
           dir="auto"
@@ -32,19 +32,19 @@ export function NicknameForm({ initial, placeholder }: { initial: string; placeh
           maxLength={LIMITS.nickname}
           onChange={(e) => { setValue(e.target.value); setState("idle"); }}
           placeholder={placeholder}
-          className="min-w-[200px] flex-1 rounded-full border-[1px] border-[#F5ECE6] bg-white px-[16px] py-[10px] text-[15px] outline-none focus:border-[#E88D67]"
+          className="min-w-50 flex-1 rounded-full border border-[#F5ECE6] bg-white px-4 py-2.5 text-[15px] outline-none focus:border-[#E88D67]"
         />
         <button
           type="button"
           disabled={pending || value.trim().length < 2}
           onClick={save}
-          className="rounded-full bg-[#E88D67] px-[24px] py-[10px] text-[14px] text-white disabled:opacity-50"
+          className="rounded-full bg-[#E88D67] px-6 py-2.5 text-[14px] text-white disabled:opacity-50"
         >
           {state === "saved" ? t("nameSaved") : t("nameSave")}
         </button>
       </div>
-      <p className="mt-[6px] text-[12px] text-[#6B645C]">{t("nameHelp")}</p>
-      {state === "error" && <p className="mt-[4px] text-[13px] text-[#D96B6B]">{t("nameError")}</p>}
+      <p className="mt-1.5 text-[12px] text-[#6B645C]">{t("nameHelp")}</p>
+      {state === "error" && <p className="mt-1 text-[13px] text-[#D96B6B]">{t("nameError")}</p>}
     </div>
   );
 }

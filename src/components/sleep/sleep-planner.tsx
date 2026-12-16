@@ -32,7 +32,7 @@ function TimeField({ value, onChange, label }: { value: string; onChange: (v: st
       aria-label={label}
       value={value}
       onChange={(e) => e.target.value && onChange(e.target.value)}
-      className="rounded-full bg-[#F5ECE6] px-[14px] py-[8px] text-[16px] text-[#2B303A] outline-none focus:ring-[2px] focus:ring-[#E88D67]"
+      className="rounded-full bg-[#F5ECE6] px-3.5 py-2 text-[16px] text-[#2B303A] outline-none focus:ring-2 focus:ring-[#E88D67]"
     />
   );
 }
@@ -110,17 +110,17 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
   let napNumber = 0;
 
   return (
-    <div className="grid gap-[20px] lg:grid-cols-[1fr_360px]">
+    <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
       {/* ───── العمود الرئيسي ───── */}
       <div>
-        <div className="flex flex-wrap items-center gap-[10px]">
+        <div className="flex flex-wrap items-center gap-2.5">
           {ageMonths !== null && (
-            <span className="rounded-full bg-[#E88D67] px-[14px] py-[6px] text-[14px] text-white">
+            <span className="rounded-full bg-[#E88D67] px-3.5 py-1.5 text-[14px] text-white">
               {t("babyAge", { months: ageMonths })}
             </span>
           )}
           {lifeStage === "pregnant" && pregnancyMonth && (
-            <span className="rounded-full bg-[#7A9E7E] px-[14px] py-[6px] text-[14px] text-white">
+            <span className="rounded-full bg-[#7A9E7E] px-3.5 py-1.5 text-[14px] text-white">
               {t("pregnantChip", { month: pregnancyMonth })}
             </span>
           )}
@@ -128,17 +128,17 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
             <button
               type="button"
               onClick={() => window.dispatchEvent(new Event(EVENTS.onboarding))}
-              className="flex items-center gap-[6px] text-[13px] text-[#6B645C] underline-offset-4 hover:underline"
+              className="flex items-center gap-1.5 text-[13px] text-[#6B645C] underline-offset-4 hover:underline"
             >
               <Settings2 size={14} aria-hidden="true" />
               {t("changeInfo")}
             </button>
           )}
         </div>
-        {lifeStage === "pregnant" && <p className="mt-[8px] text-[14px] text-[#6B645C]">{t("pregnantNote")}</p>}
+        {lifeStage === "pregnant" && <p className="mt-2 text-[14px] text-[#6B645C]">{t("pregnantNote")}</p>}
 
-        <p className="mt-[18px] text-[14px] text-[#6B645C]">{t("ageTitle")}</p>
-        <div className="mt-[8px] flex flex-wrap gap-[8px]">
+        <p className="mt-4.5 text-[14px] text-[#6B645C]">{t("ageTitle")}</p>
+        <div className="mt-2 flex flex-wrap gap-2">
           {TEMPLATES.map((tp) => {
             const active = tp.id === templateId;
             return (
@@ -147,7 +147,7 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
                 type="button"
                 aria-pressed={active}
                 onClick={() => pickTemplate(tp.id)}
-                className={`rounded-full px-[16px] py-[8px] text-[14px] transition-colors ${
+                className={`rounded-full px-4 py-2 text-[14px] transition-colors ${
                   active ? "bg-[#2B303A] text-white" : "bg-[#F5ECE6] text-[#6B645C] hover:bg-[#EBDDD2]"
                 }`}
               >
@@ -158,25 +158,25 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
         </div>
 
         {outgrown && (
-          <div className="mt-[16px] flex flex-wrap items-center justify-between gap-[10px] rounded-[12px] bg-[#E88D67]/15 p-[14px]">
+          <div className="mt-4 flex flex-wrap items-center justify-between gap-2.5 rounded-xl bg-[#E88D67]/15 p-3.5">
             <p className="text-[14px] text-[#2B303A]">{t("outgrown")}</p>
             <button
               type="button"
               onClick={() => pickTemplate(currentTemplateId)}
-              className="rounded-full bg-[#E88D67] px-[18px] py-[8px] text-[14px] text-white"
+              className="rounded-full bg-[#E88D67] px-4.5 py-2 text-[14px] text-white"
             >
               {t("update")}
             </button>
           </div>
         )}
         {template.newborn && (
-          <p className="mt-[16px] rounded-[12px] bg-[#8FA6D6]/15 p-[14px] text-[14px] leading-[1.8] text-[#2B303A]">
+          <p className="mt-4 rounded-xl bg-[#8FA6D6]/15 p-3.5 text-[14px] leading-[1.8] text-[#2B303A]">
             {t("newbornNote")}
           </p>
         )}
 
         {/* الجدول */}
-        <ol className="mt-[20px]">
+        <ol className="mt-5">
           {items.map((it, i) => {
             const { color, Icon } = KIND[it.kind];
             const b = base.find((x) => x.id === it.id);
@@ -191,16 +191,16 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ type: "spring", stiffness: 200, damping: 22, delay: i * 0.05 }}
-                className="relative flex gap-[14px] pb-[18px]"
+                className="relative flex gap-3.5 pb-4.5"
               >
                 {!isLast && (
                   <span
                     aria-hidden="true"
-                    className="absolute start-[21px] top-[44px] bottom-0 w-[2px] rounded-full bg-[#F5ECE6]"
+                    className="absolute start-5.25 top-11 bottom-0 w-0.5 rounded-full bg-[#F5ECE6]"
                   />
                 )}
                 <span
-                  className="relative z-10 flex h-[44px] w-[44px] shrink-0 items-center justify-center rounded-full text-white"
+                  className="relative z-10 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white"
                   style={{ backgroundColor: color }}
                 >
                   <Icon size={20} aria-hidden="true" />
@@ -208,24 +208,24 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
 
                 <div className="min-w-0 flex-1">
                   {awake[it.id] !== undefined && (
-                    <p className="mb-[6px] text-[12px] text-[#6B645C]">{t("awake", { count: awake[it.id] })}</p>
+                    <p className="mb-1.5 text-[12px] text-[#6B645C]">{t("awake", { count: awake[it.id] })}</p>
                   )}
-                  <div className="rounded-[16px] bg-white p-[14px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
-                    <div className="flex flex-wrap items-center justify-between gap-[8px]">
+                  <div className="rounded-2xl bg-white p-3.5 shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <h3 className="text-[18px] text-[#2B303A]">{label}</h3>
-                      <div className="flex items-center gap-[8px] text-[12px]">
+                      <div className="flex items-center gap-2 text-[12px]">
                         {it.kind === "nap" && it.end && (
-                          <span className="rounded-full bg-[#F5ECE6] px-[10px] py-[3px] text-[#6B645C]">
+                          <span className="rounded-full bg-[#F5ECE6] px-2.5 py-0.75 text-[#6B645C]">
                             {t("min", { count: spanMinutes(it.start, it.end) })}
                           </span>
                         )}
                         {edited && it.kind !== "wake" && (
-                          <span className="rounded-full bg-[#E88D67]/15 px-[10px] py-[3px] text-[#E88D67]">{t("edited")}</span>
+                          <span className="rounded-full bg-[#E88D67]/15 px-2.5 py-0.75 text-[#E88D67]">{t("edited")}</span>
                         )}
                       </div>
                     </div>
 
-                    <div className="mt-[10px] flex flex-wrap items-center gap-[8px]">
+                    <div className="mt-2.5 flex flex-wrap items-center gap-2">
                       {it.kind === "wake" ? (
                         <span dir="ltr" className="text-[22px] text-[#2B303A]">{it.start}</span>
                       ) : it.kind === "nap" ? (
@@ -248,7 +248,7 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
         <button
           type="button"
           onClick={() => regenerate(templateId, wakeTime)}
-          className="flex items-center gap-[8px] rounded-full border-[1px] border-[#E88D67] px-[18px] py-[10px] text-[14px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6]"
+          className="flex items-center gap-2 rounded-full border border-[#E88D67] px-4.5 py-2.5 text-[14px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6]"
         >
           <RotateCcw size={16} aria-hidden="true" />
           {t("reset")}
@@ -256,45 +256,45 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
       </div>
 
       {/* ───── العمود الجانبي ───── */}
-      <aside className="space-y-[16px] lg:sticky lg:top-[96px] lg:self-start">
-        <div className="rounded-[16px] bg-[#F5ECE6] p-[18px]">
+      <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+        <div className="rounded-2xl bg-[#F5ECE6] p-4.5">
           <label className="block">
             <span className="text-[14px] text-[#6B645C]">{t("wakeLabel")}</span>
-            <div className="mt-[8px]">
+            <div className="mt-2">
               <input
                 type="time"
                 dir="ltr"
                 value={wakeTime}
                 onChange={(e) => changeWake(e.target.value)}
-                className="w-full rounded-full bg-white px-[16px] py-[10px] text-[20px] text-[#2B303A] outline-none focus:ring-[2px] focus:ring-[#E88D67]"
+                className="w-full rounded-full bg-white px-4 py-2.5 text-[20px] text-[#2B303A] outline-none focus:ring-2 focus:ring-[#E88D67]"
               />
             </div>
           </label>
         </div>
 
-        <div className="rounded-[16px] bg-white p-[18px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
-          <dl className="grid grid-cols-2 gap-[10px]">
+        <div className="rounded-2xl bg-white p-4.5 shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
+          <dl className="grid grid-cols-2 gap-2.5">
             {[
               [t("stats.naps"), String(sum.napCount), "#8FA6D6"],
               [t("stats.day"), hm(sum.dayMinutes), "#F2C14E"],
               [t("stats.night"), hm(sum.nightMinutes), "#6C7AB8"],
               [t("stats.total"), hm(sum.totalMinutes), "#7A9E7E"],
             ].map(([label, value, color]) => (
-              <div key={label} className="rounded-[12px] p-[12px]" style={{ backgroundColor: `${color}1F` }}>
+              <div key={label} className="rounded-xl p-3" style={{ backgroundColor: `${color}1F` }}>
                 <dt className="text-[12px] text-[#6B645C]">{label}</dt>
-                <dd className="mt-[2px] text-[18px] text-[#2B303A]">{value}</dd>
+                <dd className="mt-0.5 text-[18px] text-[#2B303A]">{value}</dd>
               </div>
             ))}
           </dl>
-          <p className="mt-[12px] text-[13px] leading-[1.7] text-[#6B645C]">
+          <p className="mt-3 text-[13px] leading-[1.7] text-[#6B645C]">
             {t("range", { min: template.range[0], max: template.range[1] })} ({t("rangeSource")})
           </p>
-          {!inRange && <p className="mt-[6px] text-[12px] leading-[1.7] text-[#6B645C]">{t("outsideRange")}</p>}
+          {!inRange && <p className="mt-1.5 text-[12px] leading-[1.7] text-[#6B645C]">{t("outsideRange")}</p>}
         </div>
 
-        <div className="rounded-[16px] bg-white p-[18px] shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
-          <div className="flex items-center justify-between gap-[12px]">
-            <h3 className="flex items-center gap-[8px] text-[17px] text-[#2B303A]">
+        <div className="rounded-2xl bg-white p-4.5 shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
+          <div className="flex items-center justify-between gap-3">
+            <h3 className="flex items-center gap-2 text-[17px] text-[#2B303A]">
               <Bell size={18} className="text-[#E88D67]" aria-hidden="true" />
               {t("remindersToggle")}
             </h3>
@@ -304,27 +304,27 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
               aria-checked={remindersEnabled}
               aria-label={t("remindersToggle")}
               onClick={() => { setRemindersEnabled((v) => !v); setState("idle"); }}
-              className={`relative h-[28px] w-[50px] shrink-0 rounded-full transition-colors ${remindersEnabled ? "bg-[#7A9E7E]" : "bg-[#D8CFC7]"}`}
+              className={`relative h-7 w-12.5 shrink-0 rounded-full transition-colors ${remindersEnabled ? "bg-[#7A9E7E]" : "bg-[#D8CFC7]"}`}
             >
               <motion.span
                 layout
                 transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                className={`absolute top-[3px] h-[22px] w-[22px] rounded-full bg-white shadow ${remindersEnabled ? "end-[3px]" : "start-[3px]"}`}
+                className={`absolute top-0.75 h-5.5 w-5.5 rounded-full bg-white shadow ${remindersEnabled ? "end-0.75" : "start-0.75"}`}
               />
             </button>
           </div>
 
           {remindersEnabled && (
-            <div className="mt-[14px]">
+            <div className="mt-3.5">
               <p className="text-[13px] text-[#6B645C]">{t("leadLabel")}</p>
-              <div className="mt-[6px] flex flex-wrap gap-[8px]">
+              <div className="mt-1.5 flex flex-wrap gap-2">
                 {LEAD_OPTIONS.map((n) => (
                   <button
                     key={n}
                     type="button"
                     aria-pressed={leadMinutes === n}
                     onClick={() => { setLeadMinutes(n); setState("idle"); }}
-                    className={`rounded-full px-[14px] py-[6px] text-[14px] ${
+                    className={`rounded-full px-3.5 py-1.5 text-[14px] ${
                       leadMinutes === n ? "bg-[#2B303A] text-white" : "bg-[#F5ECE6] text-[#6B645C]"
                     }`}
                   >
@@ -332,10 +332,10 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
                   </button>
                 ))}
               </div>
-              <button type="button" onClick={testReminder} className="mt-[12px] text-[14px] text-[#E88D67] underline-offset-4 hover:underline">
+              <button type="button" onClick={testReminder} className="mt-3 text-[14px] text-[#E88D67] underline-offset-4 hover:underline">
                 {t("test")}
               </button>
-              <p className="mt-[8px] text-[12px] leading-[1.7] text-[#6B645C]">{t("remindersNote")}</p>
+              <p className="mt-2 text-[12px] leading-[1.7] text-[#6B645C]">{t("remindersNote")}</p>
             </div>
           )}
         </div>
@@ -346,18 +346,18 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
               type="button"
               onClick={save}
               disabled={state === "saving"}
-              className="w-full rounded-full bg-[#E88D67] px-[24px] py-[14px] text-[16px] text-white transition-transform hover:scale-[1.02] disabled:opacity-60"
+              className="w-full rounded-full bg-[#E88D67] px-6 py-3.5 text-[16px] text-white transition-transform hover:scale-[1.02] disabled:opacity-60"
             >
               {state === "saving" ? t("saving") : state === "saved" ? t("saved") : t("save")}
             </button>
-            {state === "error" && <p className="mt-[8px] text-center text-[13px] text-[#D96B6B]">{t("saveError")}</p>}
+            {state === "error" && <p className="mt-2 text-center text-[13px] text-[#D96B6B]">{t("saveError")}</p>}
           </div>
         ) : (
-          <div className="rounded-[16px] bg-[#2B303A] p-[18px] text-white">
+          <div className="rounded-2xl bg-[#2B303A] p-4.5 text-white">
             <p className="text-[15px] leading-[1.8]">{t("signInTitle")}</p>
             <a
               href={signInHref}
-              className="mt-[12px] inline-block rounded-full bg-white px-[24px] py-[10px] text-[15px] text-[#2B303A]"
+              className="mt-3 inline-block rounded-full bg-white px-6 py-2.5 text-[15px] text-[#2B303A]"
             >
               {t("signIn")}
             </a>

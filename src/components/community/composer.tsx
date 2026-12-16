@@ -38,8 +38,8 @@ export function Composer({ name, seed }: { name: string; seed: string }) {
   }
 
   return (
-    <div className="rounded-[16px] bg-white p-[16px] shadow-[0_8px_24px_rgba(43,48,58,0.05)]">
-      <div className="flex gap-[12px]">
+    <div className="rounded-2xl bg-white p-4 shadow-[0_8px_24px_rgba(43,48,58,0.05)]">
+      <div className="flex gap-3">
         <Avatar name={name} seed={seed} anonymous={anon} />
         <div className="min-w-0 flex-1">
           <textarea
@@ -52,16 +52,16 @@ export function Composer({ name, seed }: { name: string; seed: string }) {
             className="w-full resize-none bg-transparent text-[16px] leading-[1.8] text-[#2B303A] outline-none placeholder:text-[#6B645C]"
           />
           {kind === "poll" && (
-            <div className="space-y-[8px]">
+            <div className="space-y-2">
               {options.map((o, i) => (
-                <div key={i} className="flex items-center gap-[8px]">
+                <div key={i} className="flex items-center gap-2">
                   <input
                     dir="auto"
                     value={o}
                     maxLength={LIMITS.option}
                     onChange={(e) => setOptions((cur) => cur.map((x, j) => (j === i ? e.target.value : x)))}
                     placeholder={t("optionPlaceholder", { n: i + 1 })}
-                    className="w-full rounded-[12px] border-[1px] border-[#F5ECE6] bg-[#FDF8F5] px-[12px] py-[9px] text-[15px] outline-none focus:border-[#E88D67]"
+                    className="w-full rounded-xl border border-[#F5ECE6] bg-[#FDF8F5] px-3 py-2.25 text-[15px] outline-none focus:border-[#E88D67]"
                   />
                   {options.length > 2 && (
                     <button type="button" onClick={() => setOptions((cur) => cur.filter((_, j) => j !== i))} aria-label={t("cancel")} className="text-[#6B645C]">
@@ -71,7 +71,7 @@ export function Composer({ name, seed }: { name: string; seed: string }) {
                 </div>
               ))}
               {options.length < LIMITS.options && (
-                <button type="button" onClick={() => setOptions((cur) => [...cur, ""])} className="flex items-center gap-[6px] text-[13px] text-[#E88D67]">
+                <button type="button" onClick={() => setOptions((cur) => [...cur, ""])} className="flex items-center gap-1.5 text-[13px] text-[#E88D67]">
                   <Plus size={14} aria-hidden="true" />
                   {t("addOption")}
                 </button>
@@ -81,15 +81,15 @@ export function Composer({ name, seed }: { name: string; seed: string }) {
         </div>
       </div>
 
-      <div className="mt-[12px] flex flex-wrap items-center justify-between gap-[10px]">
-        <div className="flex flex-wrap items-center gap-[8px]">
+      <div className="mt-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
           {(["question", "poll"] as const).map((k) => (
             <button
               key={k}
               type="button"
               aria-pressed={kind === k}
               onClick={() => setKind(k)}
-              className={`rounded-full px-[14px] py-[6px] text-[13px] ${kind === k ? "bg-[#2B303A] text-white" : "bg-[#F5ECE6] text-[#6B645C]"}`}
+              className={`rounded-full px-3.5 py-1.5 text-[13px] ${kind === k ? "bg-[#2B303A] text-white" : "bg-[#F5ECE6] text-[#6B645C]"}`}
             >
               {t(k === "question" ? "kindQuestion" : "kindPoll")}
             </button>
@@ -98,7 +98,7 @@ export function Composer({ name, seed }: { name: string; seed: string }) {
             type="button"
             aria-pressed={anon}
             onClick={() => setAnon((a) => !a)}
-            className={`flex items-center gap-[6px] rounded-full px-[14px] py-[6px] text-[13px] ${anon ? "bg-[#2B303A] text-white" : "bg-[#F5ECE6] text-[#6B645C]"}`}
+            className={`flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[13px] ${anon ? "bg-[#2B303A] text-white" : "bg-[#F5ECE6] text-[#6B645C]"}`}
           >
             <EyeOff size={14} aria-hidden="true" />
             {t("anonymous")}
@@ -108,14 +108,14 @@ export function Composer({ name, seed }: { name: string; seed: string }) {
           type="button"
           disabled={!valid || pending}
           onClick={submit}
-          className="rounded-full bg-[#E88D67] px-[28px] py-[9px] text-[15px] text-white transition-opacity disabled:opacity-50"
+          className="rounded-full bg-[#E88D67] px-7 py-2.25 text-[15px] text-white transition-opacity disabled:opacity-50"
         >
           {pending ? t("posting") : t("post")}
         </button>
       </div>
 
-      {error && <p className="mt-[10px] text-[13px] text-[#D96B6B]">{error}</p>}
-      <p className="mt-[10px] text-[12px] leading-[1.7] text-[#6B645C]">
+      {error && <p className="mt-2.5 text-[13px] text-[#D96B6B]">{error}</p>}
+      <p className="mt-2.5 text-[12px] leading-[1.7] text-[#6B645C]">
         {anon ? t("publishAnon") : t("publishAs", { name: name || t("mom") })} {t("composerNote")}
       </p>
     </div>
