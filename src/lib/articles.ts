@@ -2,6 +2,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import matter from "gray-matter";
 import { cacheLife } from "next/cache";
+import { getCloudinaryArticleUrl } from "./cloudinary";
 
 const ROOT = path.join(process.cwd(), "content", "articles");
 const SAFE = /^[a-z0-9-]+$/;
@@ -61,9 +62,15 @@ async function load(stage: string, slug: string, locale: Loc): Promise<Article |
         : typeof data.date === "string"
           ? data.date
           : null;
-    const words = content.trim().split(/\s+/).filter(Boolean).length;
-    const img = typeof data.image === "string" ? data.image : "";
+   const words = content.trim().split(/\s+/).filter(Boolean).length;
+    const img = typeof data.image === "string" ? data.image.trim() : "";
 
+    const image =
+      img.startsWith("https://res.cloudinary.com/")
+        ? img
+        : img.startsWith("/") && !img.startsWith("//") && !img.includes("..")
+          ? img
+          : getCloudinaryArticleUrl(slug);
     return {
       stage,
       slug,
@@ -71,10 +78,7 @@ async function load(stage: string, slug: string, locale: Loc): Promise<Article |
       title: typeof data.title === "string" ? data.title : slug,
       summary: typeof data.summary === "string" ? data.summary : "",
       date,
-      image:
-        img.startsWith("/") && !img.startsWith("//") && !img.includes("..")
-          ? img
-          : `/images/articles/${stage}/${slug}.jpg`,
+      image,
       minutes: Math.max(1, Math.ceil(words / 180)),
       reviewed: data.reviewed === true,
       body: content,
