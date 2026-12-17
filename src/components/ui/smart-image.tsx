@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { getCloudinaryImageUrl } from "../../lib/cloudinary";
 
 /* بيعرض الصورة لو الملف موجود، ولو لأ بيعرض fallback.
    الأب لازم يكون relative وله مقاس. */
@@ -24,7 +25,7 @@ export function SmartImage({
     // eslint-disable-next-line @next/next/no-img-element
     <img
       ref={ref}
-      src={src}
+      src={getCloudinaryImageUrl(src)}
       alt={alt}
       loading="lazy"
       onError={() => setFailed(true)}

@@ -1,5 +1,5 @@
 /* ⚠️ لازم يتراجع مع دكتور أطفال. الأكلات اللي مش هنا بتعرض نص "طريقة التحضير" في خطوة واحدة.
-   الصور: public/images/foods/<slug>-1.jpg و -2 و -3... (اختياري)
+   الصور: Cloudinary public IDs بصيغة foods/<slug>-1.jpg و -2 و -3... (اختياري)
    الفيديو: حطي الملف في public/videos/foods/ واكتبي مساره في video (اختياري). */
 
 export type Step = { ar: string; en: string };

@@ -2,6 +2,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { getCloudinaryImageUrl } from "../../lib/cloudinary";
 
 export function HeroImage({ alt }: { alt: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -19,7 +20,7 @@ export function HeroImage({ alt }: { alt: string }) {
     >
       <motion.div style={reduce ? undefined : { y, scale: 1.1 }} className="absolute inset-0">
         <Image
-          src="/images/hero.jpg"
+          src={getCloudinaryImageUrl("/images/hero.jpg")}
           alt={alt}
           fill
           preload

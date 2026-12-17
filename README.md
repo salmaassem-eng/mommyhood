@@ -29,10 +29,10 @@ stage-by-stage guidance, smart daily planners, bite-sized guides, and a supporti
 - **Profile data** (`life_stage`, birth date, pregnancy month) is used for the sleep planner only for now.
 - [x] Phase 6: Guides hub (`/guides`), food guide + food detail pages (content pending pediatric review)
 - **Fonts:** Righteous (Latin) + Baloo Bhaijaan 2 (Arabic fallback) via `next/font/google`.
-- **Images:** placed under `public/images/{guides,readiness,foods}/`; missing files fall back to animated icons.
+- **Images:** upload the contents of `public/images/` to Cloudinary, preserving subfolders but omitting the leading `images/` folder. For example, `public/images/foods/banana-avocado.jpg` must have the Cloudinary public ID `foods/banana-avocado.jpg`; `public/images/hero.jpg` uses `hero.jpg`. Set `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` in `.env.local`. Article images continue to use their article slug as the Cloudinary public ID.
 - [ ] Phase 7: Screen-free play hub
 - [x] Phase 8: Stage articles (`content/articles/<stage>/<slug>.<locale>.md`), written as Markdown files. See `content/articles/README.md`.
-- **Articles:** `reviewed: false` articles are hidden in production unless `SHOW_UNREVIEWED_QA=true`. Images by convention: `public/images/articles/<stage>/<slug>.jpg`.
+- **Articles:** `reviewed: false` articles are hidden in production unless `SHOW_UNREVIEWED_QA=true`. Article images use the article slug as the Cloudinary public ID (for example, `safe-sleep`).
 - **Design:** card radius 16px, inner images 12px, large sections 20–24px; chips and buttons stay pill-shaped.
 - [x] Phase 9: Weaning guide (`/guides/weaning`): Markdown articles in `content/articles/weaning/`.
 - **Community** is fully real now (no static posts); home page questions are an editorial FAQ and link to `/community`.
@@ -57,6 +57,7 @@ See `.env.example`. Never commit `.env.local`.
 
 | Variable | Purpose |
 | --- | --- |
+| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | Cloudinary cloud name used to load site images |
 | `DATABASE_URL` | Neon pooled connection string |
 | `AUTH_SECRET` | Generate with `npx auth secret` |
 | `AUTH_GOOGLE_ID` | Google OAuth client ID |
@@ -92,7 +93,7 @@ src/
 - **Content language:** DB content uses separate columns (`titleAr` / `titleEn`) and is
   chosen with `pick(locale, ar, en)`. UI strings live in `messages/*.json`.
 - **Auth:** reading is public; posting, commenting, and voting require Google sign-in.
-- **Images:** only use photos you have a license for (Unsplash/Pexels or your own). Never copy images from reference designs.
+- **Images:** only use photos you have a license for (Unsplash/Pexels or your own). Never copy images from reference designs. Site image paths under `/images/` map to Cloudinary public IDs with the same subfolder structure.
 - **Medical content:** items in `src/data/community-posts.ts` and `src/data/foods.ts` must be reviewed by a pediatrician before `reviewed: true`. In production, unreviewed items are hidden unless `SHOW_UNREVIEWED_QA=true`.
 - **Brand:** the logo is the 3-footprint mark (`src/components/brand/khota-mark.tsx`) + wordmark; Arabic "خُطى" and English "Khota" are always both visible. Static copies live in `public/brand/` and `src/app/icon.svg`.
 

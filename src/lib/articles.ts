@@ -15,7 +15,7 @@ const showUnreviewed =
 export type Article = {
   stage: string;
   slug: string;
-  contentLocale: Loc; // لغة الملف اللي اتقرا فعلًا
+  contentLocale: Loc; 
   title: string;
   summary: string;
   date: string | null;
