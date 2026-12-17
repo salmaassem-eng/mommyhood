@@ -15,7 +15,7 @@ export const essentials: {
     titleAr: "الرضاعة والأكل", titleEn: "Feeding",
     descAr: "من الرضاعة لأول لقمة، كل اللي يسهّل الأكل.",
     descEn: "From the first feed to the first bite." },
-  { slug: "bath-care", icon: "bath", image: "/images/essentials/bath.jpg",
+  { slug: "bath", icon: "bath", image: "/images/essentials/bath.jpg",
     titleAr: "الاستحمام والعناية", titleEn: "Bath & care",
     descAr: "حاجات لطيفة على بشرة طفلك وروتين استحمام هادي.",
     descEn: "Gentle on baby's skin, for a calm bath routine." },

@@ -1,6 +1,6 @@
 /* ⚠️ لازم يتراجع مع دكتور أطفال قبل النشر، وبعدها reviewed: true.
    الشاشات: حسب توصيات منظمة الصحة العالمية 2019 (تحت سنة: لا، سنة: مش مُنصح، من سنتين: ساعة بحد أقصى).
-   الصور: public/images/play/<slug>.jpg وللخطوات <slug>-1.jpg ...
+   الصور: Cloudinary public IDs بصيغة play/<slug>.jpg وللخطوات <slug>-1.jpg ...
    الفيديو (اختياري): public/videos/play/<slug>.mp4 واكتبي مساره في video. */
 
 export type L = { ar: string; en: string };
