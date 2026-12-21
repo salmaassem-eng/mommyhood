@@ -35,11 +35,19 @@ export async function generateMetadata({
   return a ? { title: a.title, description: a.summary || undefined } : {};
 }
 
-export default async function StageArticlePage({
-  params,
-}: {
+type StageArticlePageProps = {
   params: Promise<{ locale: string; slug: string; article: string }>;
-}) {
+};
+
+export default function StageArticlePage({ params }: StageArticlePageProps) {
+  return (
+    <Suspense fallback={<ArticleDetailFallback />}>
+      <StageArticleContent params={params} />
+    </Suspense>
+  );
+}
+
+async function StageArticleContent({ params }: StageArticlePageProps) {
   const { locale, slug, article } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
@@ -49,16 +57,14 @@ export default async function StageArticlePage({
   const title = pick(locale, stage.titleAr, stage.titleEn) ?? slug;
 
   return (
-    <Suspense fallback={<ArticleDetailFallback />}>
-      <ArticleDetail
-        folder={slug}
-        articleSlug={article}
-        locale={locale}
-        backHref={`/stages/${slug}`}
-        backLabel={title}
-        tag={title}
-        listBase={`/stages/${slug}`}
-      />
-    </Suspense>
+    <ArticleDetail
+      folder={slug}
+      articleSlug={article}
+      locale={locale}
+      backHref={`/stages/${slug}`}
+      backLabel={title}
+      tag={title}
+      listBase={`/stages/${slug}`}
+    />
   );
 }

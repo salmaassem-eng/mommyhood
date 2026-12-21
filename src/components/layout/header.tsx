@@ -41,7 +41,9 @@ export async function Header() {
 
         {/* على الكمبيوتر بس */}
         <div className="hidden items-center gap-3 md:flex">
-          <LanguageSwitcher />
+          <Suspense fallback={<div className="h-10 w-24" />}>
+            <LanguageSwitcher />
+          </Suspense>
           <Suspense fallback={<div className="h-10 w-24" />}>
             <AuthButton />
           </Suspense>
@@ -55,7 +57,9 @@ export async function Header() {
           stages={stages}
           extra={
             <>
-              <LanguageSwitcher />
+              <Suspense fallback={null}>
+                <LanguageSwitcher />
+              </Suspense>
               <Suspense fallback={null}>
                 <AuthButton variant="inline" />
               </Suspense>

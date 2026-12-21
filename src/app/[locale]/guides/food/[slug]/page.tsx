@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -16,11 +17,26 @@ export function generateStaticParams() {
   return routing.locales.flatMap((locale) => allFoodSlugs().map((slug) => ({ locale, slug })));
 }
 
-export default async function FoodDetailPage({
-  params,
-}: {
+type FoodDetailPageProps = {
   params: Promise<{ locale: string; slug: string }>;
-}) {
+};
+
+export default function FoodDetailPage({ params }: FoodDetailPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main aria-hidden="true" className="mx-auto max-w-250 px-5 py-8 md:py-12">
+          <div className="h-64 animate-pulse rounded-2xl bg-[#F5ECE6]" />
+          <div className="mt-6 h-10 animate-pulse rounded bg-[#F5ECE6]" />
+        </main>
+      }
+    >
+      <FoodDetailContent params={params} />
+    </Suspense>
+  );
+}
+
+async function FoodDetailContent({ params }: FoodDetailPageProps) {
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);

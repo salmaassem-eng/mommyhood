@@ -1,5 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { ArrowUpRight, Heart, Mail } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import { Link } from "../../i18n/navigation";
 import type { Locale } from "../../i18n/routing";
 import { getStages } from "../../db/queries";
@@ -18,10 +18,9 @@ export async function Footer() {
   const explore = [
     { href: "/", label: t("home") },
     { href: "/planners/sleep", label: t("sleepPlanner") },
-    { href: "/planners/weaning", label: t("weaningPlanner") },
+    { href: "/guides/weaning", label: t("weaningPlanner") },
     { href: "/guides/food", label: t("foodGuide") },
     { href: "/guides/play", label: t("playHub") },
-    { href: "/guides/articles", label: t("articles") },
     { href: "/community", label: t("community") },
   ];
   const socials = site.social.filter((s) => s.url);
@@ -86,8 +85,7 @@ export async function Footer() {
           <p>© {site.since} {nav("brand")}. {t("rights")}</p>
           <p className="max-w-130 leading-[1.8]">{t("disclaimer")}</p>
           <p className="inline-flex items-center gap-1.5">
-            {t("madeWith")}
-            <Heart size={14} fill="#E88D67" className="text-[#E88D67]" aria-hidden="true" />
+            {t("madeWith", { name: "Salma Assem" })}
           </p>
         </div>
       </div>

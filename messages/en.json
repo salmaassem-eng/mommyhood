@@ -27,8 +27,8 @@
     "badge": "Safe, judgment-free, and no question is silly",
     "imageAlt": "A mother playing with her daughter",
     "eyebrow": "Everything feels new, and that's okay",
-    "highlight1": "Safe and judgment-free",
-    "highlight2": "Moms who get it",
+    "highlight1": "Safe for your baby",
+    "highlight2": "share your experience",
     "highlight3": "Simple, easy steps"
   },
   "Stage": {
@@ -170,6 +170,7 @@
   "Profile": {
     "signInTitle": "Sign in with Google to see your profile",
     "signIn": "Sign in with Google",
+    "signOut": "Sign out",
     "fallbackName": "Mom",
     "member": "Khota member",
     "nameLabel": "The name other moms see",
@@ -295,7 +296,7 @@
     "contact": "Get in touch",
     "rights": "All rights reserved.",
     "disclaimer": "Content is for general information only and does not replace medical advice.",
-    "madeWith": "Made with love for every mom"
+    "madeWith": "Made with Salma Assem"
   },
   "Guides": {
     "eyebrow": "Guides",

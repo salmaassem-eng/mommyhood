@@ -27,27 +27,33 @@ export async function generateMetadata({
   return a ? { title: a.title, description: a.summary || undefined } : {};
 }
 
-export default async function WeaningArticlePage({
-  params,
-}: {
+type WeaningArticlePageProps = {
   params: Promise<{ locale: string; article: string }>;
-}) {
+};
+
+export default function WeaningArticlePage({ params }: WeaningArticlePageProps) {
+  return (
+    <Suspense fallback={<ArticleDetailFallback />}>
+      <WeaningArticleContent params={params} />
+    </Suspense>
+  );
+}
+
+async function WeaningArticleContent({ params }: WeaningArticlePageProps) {
   const { locale, article } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
   const t = await getTranslations("Weaning");
   return (
-    <Suspense fallback={<ArticleDetailFallback />}>
-      <ArticleDetail
-        folder="weaning"
-        articleSlug={article}
-        locale={locale}
-        backHref="/guides/weaning"
-        backLabel={t("title")}
-        tag={t("eyebrow")}
-        listBase="/guides/weaning"
-      />
-    </Suspense>
+    <ArticleDetail
+      folder="weaning"
+      articleSlug={article}
+      locale={locale}
+      backHref="/guides/weaning"
+      backLabel={t("title")}
+      tag={t("eyebrow")}
+      listBase="/guides/weaning"
+    />
   );
 }

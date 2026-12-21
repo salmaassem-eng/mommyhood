@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { auth, signIn, signOut } from "../../auth";
 import { displayName } from "../../db/community-queries";
@@ -5,6 +6,7 @@ import { getProfile } from "../../db/sleep-queries";
 import { UserMenu } from "./user-menu";
 
 export async function AuthButton({ variant = "dropdown" }: { variant?: "dropdown" | "inline" }) {
+  await connection();
   const t = await getTranslations("Nav");
   const session = await auth();
 

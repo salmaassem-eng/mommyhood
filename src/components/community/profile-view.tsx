@@ -98,7 +98,7 @@ export async function ProfileView({
                                 <p dir="auto" className="mt-1.5 whitespace-pre-line text-[15px] leading-[1.9] text-[#2B303A]">{c.body}</p>
                                 <p className="mt-1.5 flex items-center gap-2 text-[12px] text-[#6B645C]">
                                     <TimeAgo iso={c.createdAt} />
-                                    {c.anonymous && <span className="rounded-full bg-[#2B303A] px-2 py-0.25 text-white">{t("anonymousBadge")}</span>}
+                                    {c.anonymous && <span className="rounded-full bg-[#2B303A] px-2 py-px text-white">{t("anonymousBadge")}</span>}
                                 </p>
                             </Link>
                         ))

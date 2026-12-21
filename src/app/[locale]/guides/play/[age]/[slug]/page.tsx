@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -17,11 +18,27 @@ export function generateStaticParams() {
   );
 }
 
-export default async function ActivityPage({
-  params,
-}: {
+type ActivityPageProps = {
   params: Promise<{ locale: string; age: string; slug: string }>;
-}) {
+};
+
+export default function ActivityPage({ params }: ActivityPageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main aria-hidden="true" className="mx-auto max-w-250 px-5 py-8 md:py-12">
+          <div className="h-4 w-32 animate-pulse rounded bg-[#F5ECE6]" />
+          <div className="mt-5 aspect-video animate-pulse rounded-3xl bg-[#F5ECE6]" />
+          <div className="mt-6 h-10 animate-pulse rounded bg-[#F5ECE6]" />
+        </main>
+      }
+    >
+      <ActivityContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ActivityContent({ params }: ActivityPageProps) {
   const { locale, age, slug } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
