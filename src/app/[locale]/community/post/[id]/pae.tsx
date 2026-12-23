@@ -10,6 +10,7 @@ import { displayName, getComments, getPost } from "../../../../../db/community-q
 import { getProfile } from "../../../../../db/sleep-queries";
 import { PostCard } from "../../../../../components/community/post-card";
 import { CommentSection } from "../../../../../components/community/comment-section";
+import {getMyAvatar} from "@/db/community-queries";
 
 async function PostDetail({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params;
@@ -19,10 +20,11 @@ async function PostDetail({ params }: { params: Promise<{ locale: string; id: st
   const t = await getTranslations("Community");
   const session = await auth();
   const viewerId = session?.user?.id ?? null;
-  const [post, comments, profile] = await Promise.all([
+   const [post, comments, profile, me] = await Promise.all([
     getPost(id, viewerId),
     getComments(id, viewerId),
     viewerId ? getProfile(viewerId) : null,
+    viewerId ? getMyAvatar(viewerId) : null,
   ]);
   if (!post) notFound();
   const name = displayName(profile?.nickname ?? null, session?.user?.name ?? null) ?? "";
@@ -36,7 +38,7 @@ async function PostDetail({ params }: { params: Promise<{ locale: string; id: st
       <div className="mt-4">
         <PostCard post={post} signedIn={!!viewerId} detail />
       </div>
-      <CommentSection postId={post.id} comments={comments} signedIn={!!viewerId} name={name} seed={viewerId ?? post.id} />
+      <CommentSection postId={post.id} comments={comments} signedIn={!!viewerId} name={name} seed={viewerId ?? post.id} avatar={me?.src ?? null} />
       <p className="mt-7 text-center text-[12px] text-[#6B645C]">{t("disclaimer")}</p>
     </main>
   );

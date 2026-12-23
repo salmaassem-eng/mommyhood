@@ -7,7 +7,9 @@ import { getProfile } from "../../db/sleep-queries";
 import { pick } from "../../lib/localize";
 import { Composer } from "./composer";
 import { PostCard } from "./post-card";
+import {getMyAvatar} from "../../db/community-queries";
 import { SignInCard } from "./signin-card";
+
 
 const TABS: FeedTab[] = ["all", "room", "question", "poll", "saved"];
 
@@ -21,12 +23,13 @@ export async function CommunityBody({ searchParams }: { searchParams: Promise<{ 
   const wanted: FeedTab = TABS.find((x) => x === sp.tab) ?? "all";
   const roomP = viewerId ? getMyRoom(viewerId) : Promise.resolve(null);
   const profileP = viewerId ? getProfile(viewerId) : Promise.resolve(null);
-
+  const avatarP = viewerId ? getMyAvatar(viewerId) : Promise.resolve(null);
+  
   // الفيد بيبدأ فورًا بالتوازي مع الغرفة والبروفايل (إلا تاب "سن طفلي" لأنه محتاج الغرفة)
   const safeTab: FeedTab = wanted === "saved" && !viewerId ? "all" : wanted;
   const feedP = safeTab === "room" ? null : getFeed({ viewerId, tab: safeTab });
 
-  const [myRoom, profile] = await Promise.all([roomP, profileP]);
+  const [myRoom, profile, me] = await Promise.all([roomP, profileP, avatarP]);
   const tab: FeedTab = safeTab === "room" && !myRoom ? "all" : safeTab;
   const posts = feedP ? await feedP : await getFeed({ viewerId, tab, roomSlug: myRoom?.slug });
 
@@ -46,7 +49,7 @@ export async function CommunityBody({ searchParams }: { searchParams: Promise<{ 
     <>
       <div className="mt-[24px]">
         {viewerId ? (
-          <Composer name={name} seed={viewerId} />
+          <Composer name={name} seed={viewerId} avatar={me?.src?? null} />
         ) : (
           <SignInCard text={t("signInToShare")} button={t("signInButton")} />
         )}

@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { and, asc, desc, eq, inArray, isNull, lte, sql, type SQL } from "drizzle-orm";
 import { cacheLife, cacheTag } from "next/cache";
 import { db } from "./index";
@@ -6,6 +7,7 @@ import {
 } from "./schema";
 import { getProfile } from "./sleep-queries";
 import { monthsSince } from "../lib/sleep-logic";
+import { resolveAvatar, type AvatarModeValue } from "../lib/avatar-url";
 import type { ViewComment, ViewPost } from "../lib/community-types";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -15,7 +17,24 @@ const firstName = (n: string | null) => (n ? n.trim().split(/\s+/)[0] : "");
 export const displayName = (nickname: string | null, name: string | null) =>
   nickname?.trim() || firstName(name) || null;
 
-/* ───── الغرف (ثابتة، متكاشية، من غير استعلام في كل طلب) ───── */
+/* ───── صورة المستخدمة الحالية (مرة واحدة في الطلب) ───── */
+export const getMyAvatar = cache(async (userId: string) => {
+  const [r] = await db
+    .select({ mode: profiles.avatarMode, custom: profiles.avatarUrl, google: users.image })
+    .from(users)
+    .leftJoin(profiles, eq(profiles.userId, users.id))
+    .where(eq(users.id, userId))
+    .limit(1);
+  const mode = (r?.mode ?? "letter") as AvatarModeValue;
+  return {
+    mode,
+    src: resolveAvatar(mode, r?.google ?? null, r?.custom ?? null),
+    googleSrc: resolveAvatar("google", r?.google ?? null, null),
+    customSrc: resolveAvatar("custom", null, r?.custom ?? null),
+  };
+});
+
+/* ───── الغرف (ثابتة، متكاشية) ───── */
 export async function getRooms() {
   "use cache";
   cacheLife("days");
@@ -24,7 +43,7 @@ export async function getRooms() {
 }
 
 export async function getMyRoom(userId: string) {
-  const p = await getProfile(userId); // متكاشية في الطلب
+  const p = await getProfile(userId);
   if (p?.lifeStage !== "baby" || !p.babyBirthDate) return null;
   const months = monthsSince(p.babyBirthDate, new Date());
   const all = await getRooms();
@@ -42,24 +61,27 @@ export async function getPostingRoomId(userId: string): Promise<number | null> {
 }
 
 /* ───── أنواع الصفوف ───── */
-type PostRow = {
+type AvatarFields = { avatarMode: AvatarModeValue | null; avatarUrl: string | null; userImage: string | null };
+
+type PostRow = AvatarFields & {
   id: string; kind: "question" | "poll" | "tip"; body: string; anonymous: boolean; createdAt: Date;
   authorId: string; nickname: string | null; userName: string | null;
   roomAr: string; roomEn: string; roomSlug: string;
   likes: number; commentCount: number; liked: boolean; saved: boolean; myVote: number | null;
 };
 
-type CommentRow = {
+type CommentRow = AvatarFields & {
   id: string; postId: string; parentId: string | null; body: string; anonymous: boolean; createdAt: Date;
   authorId: string; nickname: string | null; userName: string | null; tips: number; tipped: boolean;
 };
 
-/* ───── المنشورات: استعلام واحد فيه كل العدّادات (من غير موجات) ───── */
+/* ───── المنشورات: استعلام واحد فيه كل العدّادات ───── */
 async function fetchPostRows(where: SQL | undefined, viewerId: string | null, limit: number): Promise<PostRow[]> {
   return db
     .select({
       id: posts.id, kind: posts.type, body: posts.body, anonymous: posts.isAnonymous, createdAt: posts.createdAt,
       authorId: posts.authorId, nickname: profiles.nickname, userName: users.name,
+      avatarMode: profiles.avatarMode, avatarUrl: profiles.avatarUrl, userImage: users.image,
       roomAr: rooms.nameAr, roomEn: rooms.nameEn, roomSlug: rooms.slug,
       likes: sql<number>`(select count(*)::int from ${postLikes} where ${postLikes.postId} = ${posts.id})`,
       commentCount: sql<number>`(select count(*)::int from ${comments} where ${comments.postId} = ${posts.id})`,
@@ -82,13 +104,14 @@ async function fetchPostRows(where: SQL | undefined, viewerId: string | null, li
     .limit(limit);
 }
 
-/* ───── التعليقات (بعدّاد "جرّبته ونفع" جوا نفس الاستعلام) ───── */
+/* ───── التعليقات ───── */
 function commentQuery(viewerId: string | null) {
   return db
     .select({
       id: comments.id, postId: comments.postId, parentId: comments.parentId, body: comments.body,
       anonymous: comments.isAnonymous, createdAt: comments.createdAt, authorId: comments.authorId,
       nickname: profiles.nickname, userName: users.name,
+      avatarMode: profiles.avatarMode, avatarUrl: profiles.avatarUrl, userImage: users.image,
       tips: sql<number>`(select count(*)::int from ${commentTips} where ${commentTips.commentId} = ${comments.id})`,
       tipped: viewerId
         ? sql<boolean>`exists(select 1 from ${commentTips} where ${commentTips.commentId} = ${comments.id} and ${commentTips.userId} = ${viewerId})`
@@ -136,8 +159,14 @@ function toViewComment(c: CommentRow, viewerId: string | null): ViewComment {
     body: c.body,
     createdAt: c.createdAt.toISOString(),
     author: c.anonymous
-      ? { name: mine ? displayName(c.nickname, c.userName) : null, seed: c.id, href: null, anonymous: true }
-      : { name: displayName(c.nickname, c.userName), seed: c.authorId, href: `/community/u/${c.authorId}`, anonymous: false },
+      ? { name: mine ? displayName(c.nickname, c.userName) : null, seed: c.id, href: null, anonymous: true, avatar: null }
+      : {
+          name: displayName(c.nickname, c.userName),
+          seed: c.authorId,
+          href: `/community/u/${c.authorId}`,
+          anonymous: false,
+          avatar: resolveAvatar(c.avatarMode, c.userImage, c.avatarUrl, 56),
+        },
     mine,
     tips: c.tips,
     tipped: c.tipped,
@@ -149,7 +178,6 @@ async function hydratePosts(rows: PostRow[], viewerId: string | null, previewCou
   const ids = rows.map((r) => r.id);
   const pollIds = rows.filter((r) => r.kind === "poll").map((r) => r.id);
 
-  // موجة واحدة بس
   const [optionRows, previewRows] = await Promise.all([
     fetchPollOptions(pollIds),
     previewCount > 0 ? fetchPreviewComments(ids, viewerId, previewCount) : Promise.resolve([] as CommentRow[]),
@@ -170,8 +198,14 @@ async function hydratePosts(rows: PostRow[], viewerId: string | null, previewCou
       body: r.body,
       createdAt: r.createdAt.toISOString(),
       author: r.anonymous
-        ? { name: mine ? displayName(r.nickname, r.userName) : null, seed: r.id, href: null, anonymous: true }
-        : { name: displayName(r.nickname, r.userName), seed: r.authorId, href: `/community/u/${r.authorId}`, anonymous: false },
+        ? { name: mine ? displayName(r.nickname, r.userName) : null, seed: r.id, href: null, anonymous: true, avatar: null }
+        : {
+            name: displayName(r.nickname, r.userName),
+            seed: r.authorId,
+            href: `/community/u/${r.authorId}`,
+            anonymous: false,
+            avatar: resolveAvatar(r.avatarMode, r.userImage, r.avatarUrl),
+          },
       mine,
       room: r.roomSlug === "general" ? null : { ar: r.roomAr, en: r.roomEn },
       likes: r.likes,
@@ -230,12 +264,22 @@ export async function getComments(postId: string, viewerId: string | null): Prom
 export async function getUserCard(userId: string) {
   if (!isUUID(userId)) return null;
   const [u] = await db
-    .select({ id: users.id, name: users.name, nickname: profiles.nickname })
+    .select({
+      id: users.id, name: users.name, nickname: profiles.nickname,
+      mode: profiles.avatarMode, custom: profiles.avatarUrl, google: users.image,
+    })
     .from(users)
     .leftJoin(profiles, eq(profiles.userId, users.id))
     .where(eq(users.id, userId))
     .limit(1);
-  return u ? { id: u.id, name: displayName(u.nickname, u.name), nickname: u.nickname } : null;
+  return u
+    ? {
+        id: u.id,
+        name: displayName(u.nickname, u.name),
+        nickname: u.nickname,
+        avatar: resolveAvatar(u.mode, u.google, u.custom, 136),
+      }
+    : null;
 }
 
 export async function getUserPosts(userId: string, viewerId: string | null, includeAnon: boolean) {

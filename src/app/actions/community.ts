@@ -6,6 +6,7 @@ import { db } from "../../db";
 import { comments, commentTips, pollOptions, pollVotes, postLikes, postSaves, posts, profiles, reports } from "../../db/schema";
 import { getComments, getPostingRoomId, isUUID } from "../../db/community-queries";
 import { LIMITS, LINK_RE, type ActionResult, type ViewComment } from "../../lib/community-types";
+import { violatesMedicalRule } from "../../lib/safety";
 
 const fail = (error: Extract<ActionResult, { ok: false }>["error"]): ActionResult => ({ ok: false, error });
 const norm = (s: unknown) =>
@@ -15,6 +16,11 @@ async function me() {
     const session = await auth();
     return session?.user?.id ?? null;
 }
+async function suspended(uid: string) {
+  const [p] = await db.select({ s: profiles.suspendedAt }).from(profiles).where(eq(profiles.userId, uid)).limit(1);
+  return !!p?.s;
+}
+const REPORT_REASONS = ["medical", "abuse", "spam", "other"];
 
 function refreshCommunity() {
     revalidatePath("/[locale]/community", "page");
@@ -26,40 +32,43 @@ function refreshCommunity() {
 const hourAgo = () => new Date(Date.now() - 3_600_000);
 
 export async function createPost(input: {
-    body: string; kind: "question" | "poll"; options?: string[]; anonymous?: boolean;
+  body: string; kind: "question" | "poll"; options?: string[]; anonymous?: boolean;
 }): Promise<ActionResult> {
-    const uid = await me();
-    if (!uid) return fail("auth");
+  const uid = await me();
+  if (!uid) return fail("auth");
+  if (await suspended(uid)) return fail("suspended");
 
-    const body = norm(input.body);
-    if (!body || body.length > LIMITS.post) return fail("invalid");
-    if (LINK_RE.test(body)) return fail("links");
+  const body = norm(input.body);
+  if (!body || body.length > LIMITS.post) return fail("invalid");
+  if (LINK_RE.test(body)) return fail("links");
+  if (violatesMedicalRule(body)) return fail("medical");
 
-    const kind = input.kind === "poll" ? "poll" : "question";
-    let options: string[] = [];
-    if (kind === "poll") {
-        options = [...new Set((input.options ?? []).map(norm).filter(Boolean))];
-        if (options.length < 2 || options.length > LIMITS.options) return fail("invalid");
-        if (options.some((o) => o.length > LIMITS.option || LINK_RE.test(o))) return fail("invalid");
-    }
+  const kind = input.kind === "poll" ? "poll" : "question";
+  let options: string[] = [];
+  if (kind === "poll") {
+    options = [...new Set((input.options ?? []).map(norm).filter(Boolean))];
+    if (options.length < 2 || options.length > LIMITS.options) return fail("invalid");
+    if (options.some((o) => o.length > LIMITS.option || LINK_RE.test(o))) return fail("invalid");
+    if (options.some(violatesMedicalRule)) return fail("medical");
+  }
 
-    const [recent] = await db
-        .select({ n: count() }).from(posts)
-        .where(and(eq(posts.authorId, uid), gt(posts.createdAt, hourAgo())));
-    if ((recent?.n ?? 0) >= LIMITS.postsPerHour) return fail("rate");
+  const [recent] = await db
+    .select({ n: count() }).from(posts)
+    .where(and(eq(posts.authorId, uid), gt(posts.createdAt, hourAgo())));
+  if ((recent?.n ?? 0) >= LIMITS.postsPerHour) return fail("rate");
 
-    const roomId = await getPostingRoomId(uid);
-    if (!roomId) return fail("setup");
+  const roomId = await getPostingRoomId(uid);
+  if (!roomId) return fail("setup");
 
-    const [row] = await db
-        .insert(posts)
-        .values({ roomId, authorId: uid, type: kind, body, isAnonymous: input.anonymous === true })
-        .returning({ id: posts.id });
-    if (kind === "poll") {
-        await db.insert(pollOptions).values(options.map((label, i) => ({ postId: row.id, label, sortOrder: i })));
-    }
-    refreshCommunity();
-    return { ok: true, id: row.id };
+  const [row] = await db
+    .insert(posts)
+    .values({ roomId, authorId: uid, type: kind, body, isAnonymous: input.anonymous === true })
+    .returning({ id: posts.id });
+  if (kind === "poll") {
+    await db.insert(pollOptions).values(options.map((label, i) => ({ postId: row.id, label, sortOrder: i })));
+  }
+  refreshCommunity();
+  return { ok: true, id: row.id };
 }
 
 export async function deletePost(id: string): Promise<ActionResult> {
@@ -76,9 +85,11 @@ export async function addComment(input: {
 }): Promise<ActionResult> {
   const uid = await me();
   if (!uid) return fail("auth");
+    if (await suspended(uid)) return fail("suspended");
   const body = norm(input.body);
   if (!isUUID(input.postId) || !body || body.length > LIMITS.comment) return fail("invalid");
   if (LINK_RE.test(body)) return fail("links");
+    if (violatesMedicalRule(body)) return fail("medical");
 
   let parentId: string | null = null;
   if (input.parentId) {
@@ -163,14 +174,15 @@ export async function votePoll(postId: string, optionId: number): Promise<Action
 }
 
 export async function reportContent(input: { type: "post" | "comment"; id: string; reason?: string }): Promise<ActionResult> {
-    const uid = await me();
-    if (!uid) return fail("auth");
-    if ((input.type !== "post" && input.type !== "comment") || !isUUID(input.id)) return fail("invalid");
-    await db
-        .insert(reports)
-        .values({ reporterId: uid, targetType: input.type, targetId: input.id, reason: norm(input.reason).slice(0, 300) || null })
-        .onConflictDoNothing();
-    return { ok: true };
+  const uid = await me();
+  if (!uid) return fail("auth");
+  if ((input.type !== "post" && input.type !== "comment") || !isUUID(input.id)) return fail("invalid");
+  const reason = input.reason && REPORT_REASONS.includes(input.reason) ? input.reason : null;
+  await db
+    .insert(reports)
+    .values({ reporterId: uid, targetType: input.type, targetId: input.id, reason })
+    .onConflictDoNothing();
+  return { ok: true };
 }
 
 export async function updateNickname(name: string): Promise<ActionResult> {

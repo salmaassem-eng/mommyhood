@@ -121,7 +121,7 @@
     "posting": "Posting...",
     "publishAs": "You'll post as {name}. You can change it from your profile.",
     "publishAnon": "You'll post without your name.",
-    "composerNote": "No links, please.",
+    "composerNote": "No links or medication doses, please.",
     "signInToShare": "Sign in with Google to ask and comment",
     "signInButton": "Sign in with Google",
     "signInToAct": "Sign in with Google to join in.",
@@ -155,6 +155,15 @@
     "send": "Send",
     "sending": "Sending...",
     "tip": "like",
+    "errMedical": "To keep babies safe, we don't allow medication doses in the community. Please ask your pediatrician or pharmacist.",
+    "errSuspended": "Your account is currently suspended from posting.",
+    "reportWhy": "Reason for the report:",
+    "reasons": {
+      "medical": "Dangerous medical info or dose",
+      "abuse": "Abuse or bullying",
+      "spam": "Spam or ads",
+      "other": "Other reason"
+    },
     "deleteComment": "Delete comment",
     "noComments": "No comments yet. Be the first.",
     "pollVotes": "{count, plural, one {# vote} other {# votes}}",
@@ -170,6 +179,19 @@
     "back": "Community"
   },
   "Profile": {
+    "avatarTitle": "Your photo",
+    "avatarHelp": "Your photo is shown to everyone next to your name on posts and comments. Anything posted anonymously never shows a photo.",
+    "avatarLetter": "My initial",
+    "avatarGoogle": "Google photo",
+    "avatarGoogleNone": "No photo on your account",
+    "avatarCustom": "My own photo",
+    "avatarChoose": "Choose a photo",
+    "avatarSave": "Use this photo",
+    "avatarSaving": "Uploading...",
+    "avatarSaved": "Saved",
+    "avatarError": "We couldn't upload the photo, please try another one.",
+    "avatarSetup": "Photo upload isn't set up yet.",
+    "avatarBig": "The photo must be under 8 MB.",
     "signInTitle": "Sign in with Google to see your profile",
     "signIn": "Sign in with Google",
     "signOut": "Sign out",
@@ -451,5 +473,30 @@
     "copied": "Copied",
     "fallbackNotice": "This article is currently available in another language only.",
     "disclaimer": "General information only, not a substitute for medical advice."
-  }
+  },
+  "Admin": {
+  "title": "Reports",
+  "empty": "No open reports.",
+  "post": "Post",
+  "comment": "Comment",
+  "reports": "{count, plural, one {# report} other {# reports}}",
+  "by": "Author",
+  "anonymousNote": "(anonymous to others)",
+  "gone": "The content has already been deleted.",
+  "open": "Open the post",
+  "remove": "Delete content",
+  "suspend": "Delete and suspend account",
+  "dismiss": "Dismiss report",
+  "suspendedTitle": "Suspended accounts",
+  "noSuspended": "No suspended accounts.",
+  "unsuspend": "Lift suspension"
+},
+"Teething": {
+  "eyebrow": "Teething guide",
+  "title": "Gentle teething",
+  "subtitle": "Articles about the signs of teething and how to soothe your baby.",
+  "doctorNote": "If your baby has a fever, severe diarrhea, or refuses to eat, don't assume it's only teething. Talk to your pediatrician.",
+  "articlesTitle": "Articles",
+  "back": "Guides"
+}
 }

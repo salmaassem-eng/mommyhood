@@ -16,6 +16,7 @@ import {
 } from "../../app/actions/community";
 import { Avatar } from "./avatar";
 import { TimeAgo } from "./time-ago";
+import { ReportMenu } from "./report-menu";
 
 type Target = { parentId: string; mention: string };
 type Node = ViewComment & { replies: ViewComment[] };
@@ -155,6 +156,7 @@ function CommentRow({
         seed={c.author.seed}
         anonymous={c.author.anonymous}
         size={small ? 28 : 34}
+        src={c.author.avatar}
       />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-[8px]">
@@ -200,6 +202,9 @@ function CommentRow({
               <CornerDownLeft size={14} aria-hidden="true" />
               {t("reply")}
             </a>
+          )}
+          {!c.mine && (
+            <ReportMenu type="comment" id={c.id} signedIn={signedIn} inline />
           )}
           {c.mine && (
             <button

@@ -19,14 +19,18 @@ export async function GuidesStrip() {
   return (
     <section className="mx-auto max-w-[1200px] px-[20px] py-[40px] md:py-[72px]">
       <Reveal inView>
-        <SectionHeading eyebrow={h("eyebrow")} title={h("title")} subtitle={h("subtitle")} />
+        <SectionHeading
+          eyebrow={h("eyebrow")}
+          title={h("title")}
+          subtitle={h("subtitle")}
+        />
       </Reveal>
 
       <div className="mt-[32px]">
         <GuideTiles
           tiles={tiles}
           soon={t("soon")}
-          gridClass="grid-cols-2 gap-[16px] lg:grid-cols-4 lg:gap-[24px]"
+          gridClass="grid-cols-2 gap-[16px] md:grid-cols-3 lg:grid-cols-5 lg:gap-[20px]"
         />
       </div>
 

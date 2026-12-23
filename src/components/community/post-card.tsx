@@ -27,7 +27,6 @@ import {
   addComment,
   deletePost,
   loadComments,
-  reportContent,
   toggleLike,
   toggleSave,
   votePoll,
@@ -35,6 +34,7 @@ import {
 import { Avatar } from "./avatar";
 import { CommentThread } from "./comment-thread";
 import { TimeAgo } from "./time-ago";
+import { ReportMenu } from "./report-menu";
 
 function QuickComment({
   postId,
@@ -131,7 +131,6 @@ export function PostCard({
   const [confirm, setConfirm] = useState(false);
   const [hint, setHint] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [reported, setReported] = useState(false);
   const [showAll, setShowAll] = useState(false);
   const [full, setFull] = useState<ViewComment[] | null>(null);
   const [loadingAll, setLoadingAll] = useState(false);
@@ -224,11 +223,6 @@ export function PostCard({
     const res = await deletePost(post.id);
     if (res.ok && detail) router.push("/community");
   }
-  async function report() {
-    await reportContent({ type: "post", id: post.id });
-    setReported(true);
-    setMenu(false);
-  }
 
   const poll = post.poll;
   const optimisticNew = poll && poll.myVote === null && state.vote !== null;
@@ -250,6 +244,7 @@ export function PostCard({
             name={post.author.name}
             seed={post.author.seed}
             anonymous={post.author.anonymous}
+            src={post.author.avatar}
           />
           <div>
             {post.author.href ? (
@@ -318,14 +313,7 @@ export function PostCard({
                   </button>
                 )
               ) : (
-                <button
-                  type="button"
-                  disabled={reported}
-                  onClick={() => guard(report)}
-                  className="w-full rounded-[8px] px-[10px] py-[8px] text-start text-[14px] text-[#2B303A] hover:bg-[#F5ECE6]"
-                >
-                  {reported ? t("reported") : t("report")}
-                </button>
+                <ReportMenu type="post" id={post.id} signedIn={signedIn} />
               )}
             </div>
           )}
@@ -481,6 +469,7 @@ export function PostCard({
                     seed={c.author.seed}
                     anonymous={c.author.anonymous}
                     size={28}
+                    src={c.author.avatar}
                   />
                   <div className="min-w-0">
                     <span className="text-[13px] text-[#2B303A]">

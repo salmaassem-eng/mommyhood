@@ -6,7 +6,15 @@ import { createPost } from "../../app/actions/community";
 import { ERROR_KEYS, LIMITS } from "../../lib/community-types";
 import { Avatar } from "./avatar";
 
-export function Composer({ name, seed }: { name: string; seed: string }) {
+export function Composer({
+  name,
+  seed,
+  avatar,
+}: {
+  name: string;
+  seed: string;
+  avatar: string | null;
+}) {
   const t = useTranslations("Community");
   const [body, setBody] = useState("");
   const [kind, setKind] = useState<"question" | "poll">("question");
@@ -47,7 +55,7 @@ export function Composer({ name, seed }: { name: string; seed: string }) {
   return (
     <div className="rounded-2xl bg-white p-4 shadow-[0_8px_24px_rgba(43,48,58,0.05)]">
       <div className="flex gap-3">
-        <Avatar name={name} seed={seed} anonymous={anon} />
+        <Avatar name={name} seed={seed} anonymous={anon} src={avatar} />{" "}
         <div className="min-w-0 flex-1">
           <textarea
             dir="auto"
