@@ -7,22 +7,37 @@ import { IconBubble } from "../ui/icon-bubble";
 import { PLAY_ICONS, type PlayIconKey } from "./play-meta";
 
 export type AgeCard = {
-  id: string; href: string; title: string; line: string;
-  color: string; icon: PlayIconKey; area: string;
+  id: string;
+  href: string;
+  title: string;
+  line: string;
+  color: string;
+  icon: PlayIconKey;
+  area: string;
 };
 
 export function AgeBento({
-  cards, screen,
+  cards,
+  screen,
 }: {
   cards: AgeCard[];
-  screen: { title: string; source: string; pills: { label: string; color: string }[] };
+  screen: {
+    title: string;
+    source: string;
+    pills: { label: string; color: string }[];
+  };
 }) {
   const reduce = useReducedMotion();
   const enter = (i: number) => ({
-    initial: reduce ? (false as const) : { opacity: 0, y: 28, scale: 0.96 },
+    initial: reduce ? (false as const) : { opacity: 0.6, y: 20, scale: 0.97 },
     whileInView: { opacity: 1, y: 0, scale: 1 },
     viewport: { once: true, margin: "-40px" },
-    transition: { type: "spring" as const, stiffness: 130, damping: 17, delay: (i % 3) * 0.1 },
+    transition: {
+      type: "spring" as const,
+      stiffness: 130,
+      damping: 17,
+      delay: (i % 3) * 0.1,
+    },
   });
 
   return (
@@ -40,19 +55,31 @@ export function AgeBento({
               >
                 <div className="absolute inset-0 transition-transform duration-[700ms] ease-out group-hover:scale-[1.06]">
                   <SmartImage
+                    priority={i < 2}
+                    sizes="(min-width: 768px) 50vw, 100vw"
                     src={`/images/play/${c.id}.jpg`}
                     alt={c.title}
-                    fallback={<IconBubble color={c.color}><Icon size={38} aria-hidden="true" /></IconBubble>}
+                    fallback={
+                      <IconBubble color={c.color}>
+                        <Icon size={38} aria-hidden="true" />
+                      </IconBubble>
+                    }
                   />
                 </div>
                 <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(43,48,58,0.85),rgba(43,48,58,0.2)_60%,transparent)]" />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-5.5">
                   <div>
-                    <h3 className="text-[26px] leading-[1.3] text-white md:text-[30px]">{c.title}</h3>
+                    <h3 className="text-[26px] leading-[1.3] text-white md:text-[30px]">
+                      {c.title}
+                    </h3>
                     <p className="mt-0.5 text-[14px] text-white/85">{c.line}</p>
                   </div>
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-[#2B303A] transition-transform group-hover:scale-[1.12]">
-                    <ArrowRight size={18} className="rtl:rotate-180" aria-hidden="true" />
+                    <ArrowRight
+                      size={18}
+                      className="rtl:rotate-180"
+                      aria-hidden="true"
+                    />
                   </span>
                 </div>
               </Link>
@@ -79,8 +106,14 @@ export function AgeBento({
           </div>
           <ul className="flex flex-wrap gap-2.5">
             {screen.pills.map((p) => (
-              <li key={p.label} className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[14px]">
-                <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: p.color }} />
+              <li
+                key={p.label}
+                className="flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[14px]"
+              >
+                <span
+                  className="h-2.5 w-2.5 rounded-full"
+                  style={{ backgroundColor: p.color }}
+                />
                 {p.label}
               </li>
             ))}

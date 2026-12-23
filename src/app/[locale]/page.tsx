@@ -5,9 +5,8 @@ import { routing } from "../../i18n/routing";
 import { Hero } from "../../components/home/hero";
 import { FeaturesSection } from "../../components/home/features-section";
 import { StagesSection } from "../../components/home/stages-section";
-import { TrendingPosts } from "../../components/home/trending-posts";
 import { EssentialsSection } from "../../components/home/essentials-section";
-import { FinalCta } from "../../components/home/final-cta";
+import { GuidesStrip } from "../../components/home/guides-strip";
 
 export default async function HomePage({
   params,
@@ -23,9 +22,8 @@ export default async function HomePage({
       <Hero />
       <StagesSection />
       <FeaturesSection />
-      <TrendingPosts />
+      <GuidesStrip />
       <EssentialsSection />
-      <FinalCta />
     </main>
   );
 }

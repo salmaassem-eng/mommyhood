@@ -88,18 +88,18 @@
       "i3": "Grapes",
       "tag3": "Cut first"
     },
-   "community": {
-    "eyebrow": "Moms community",
-    "title": "Moms whose babies are your baby's age",
-    "desc": "Ask, listen, and share. If a question is sensitive, ask anonymously.",
-    "cta": "Join the community",
-    "anon": "Anonymous",
-    "q": "Who's up feeding right now?",
-    "o1": "I'm up",
-    "o2": "Finally asleep",
-    "badge": "Mom-tested",
-    "reply": "Dim lighting during night feeds keeps things calmer."
-  }
+    "community": {
+      "eyebrow": "Moms community",
+      "title": "Moms whose babies are your baby's age",
+      "desc": "Ask, listen, and share. If a question is sensitive, ask anonymously.",
+      "cta": "Join the community",
+      "anon": "Anonymous",
+      "q": "Who's up feeding right now?",
+      "o1": "I'm up",
+      "o2": "Finally asleep",
+      "badge": "Mom-tested",
+      "reply": "Dim lighting during night feeds keeps things calmer."
+    }
   },
   "Community": {
     "title": "Moms community",
@@ -269,18 +269,11 @@
     "articlesTitle": "Articles",
     "back": "Guides"
   },
-  "Trending": {
-    "eyebrow": "common questions",
-    "title": "Questions every mom asks",
-    "subtitle": "General information only, not a substitute for your pediatrician's advice.",
-    "team": "Khota team",
-    "comments": "{count, plural, one {# comment} other {# comments}}",
-    "cta": "Join the conversation"
-  },
-  "FinalCta": {
-    "title": "Still looking for moms like you?",
-    "subtitle": "Join the Khota community, ask, share, and take your next step with confidence.",
-    "cta": "Join now"
+  "HomeGuides": {
+    "eyebrow": "Guides",
+    "title": "Simple guides for every day",
+    "subtitle": "Food, play, sleep, and weaning, with photos and steps.",
+    "cta": "All guides"
   },
   "Footer": {
     "about": "Khota is your companion on the motherhood journey: simple guidance, tools that organize your day, and a mom community that gets you.",

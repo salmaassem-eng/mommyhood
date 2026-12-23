@@ -19,7 +19,13 @@ type Item = {
 type Band = { id: string; label: string; texture: string };
 type Filter = "all" | FoodStatus;
 
-export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] }) {
+export function FoodExplorer({
+  items,
+  bands,
+}: {
+  items: Item[];
+  bands: Band[];
+}) {
   const t = useTranslations("Food");
   const reduce = useReducedMotion();
   const [band, setBand] = useState(bands[0].id);
@@ -46,7 +52,9 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
 
   const q = query.trim().toLowerCase();
   const visible = forBand.filter(
-    (f) => (filter === "all" || f.status === filter) && (!q || f.name.toLowerCase().includes(q)),
+    (f) =>
+      (filter === "all" || f.status === filter) &&
+      (!q || f.name.toLowerCase().includes(q)),
   );
   const current = bands.find((b) => b.id === band) ?? bands[0];
   const filters: Filter[] = ["all", "allowed", "caution", "avoid"];
@@ -70,7 +78,11 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
                 className="absolute inset-0 rounded-full bg-[#2B303A]"
               />
             )}
-            <span className={`relative ${band === b.id ? "text-white" : "text-[#6B645C]"}`}>{b.label}</span>
+            <span
+              className={`relative ${band === b.id ? "text-white" : "text-[#6B645C]"}`}
+            >
+              {b.label}
+            </span>
           </button>
         ))}
       </div>
@@ -115,7 +127,11 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
           })}
         </div>
         <label className="relative block md:w-65">
-          <Search size={16} className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-[#6B645C]" aria-hidden="true" />
+          <Search
+            size={16}
+            className="pointer-events-none absolute start-3.5 top-1/2 -translate-y-1/2 text-[#6B645C]"
+            aria-hidden="true"
+          />
           <input
             dir="auto"
             value={query}
@@ -134,14 +150,14 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
       ) : (
         <ul className="mt-5 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
           <AnimatePresence mode="popLayout">
-            {visible.map((f) => {
+            {visible.map((f, i) => {
               const { color, Icon: StatusIcon } = STATUS[f.status];
               const Glyph = ICONS[f.icon];
               return (
                 <motion.li
                   key={f.slug}
                   layout={!reduce}
-                  initial={reduce ? false : { opacity: 0, scale: 0.9 }}
+                  initial={reduce ? false : { opacity: 0.6, scale: 0.95 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={reduce ? undefined : { opacity: 0, scale: 0.9 }}
                   transition={{ type: "spring", stiffness: 260, damping: 26 }}
@@ -149,14 +165,26 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
                   <Link href={`/guides/food/${f.slug}`} className="block">
                     <motion.div
                       whileHover={reduce ? undefined : { y: -6, rotate: -1.5 }}
-                      transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                      transition={{
+                        type: "spring",
+                        stiffness: 300,
+                        damping: 18,
+                      }}
                       className="overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]"
                     >
-                      <div className="relative aspect-4/3" style={{ backgroundColor: `${color}1F` }}>
+                      <div
+                        className="relative aspect-4/3"
+                        style={{ backgroundColor: `${color}1F` }}
+                      >
                         <SmartImage
+                          priority={i < 4}
                           src={`/images/foods/${f.slug}.jpg`}
                           alt={f.name}
-                          fallback={<IconBubble color={color}><Glyph size={34} aria-hidden="true" /></IconBubble>}
+                          fallback={
+                            <IconBubble color={color}>
+                              <Glyph size={34} aria-hidden="true" />
+                            </IconBubble>
+                          }
                         />
                         <span
                           className="absolute start-2.5 top-2.5 flex items-center gap-1 rounded-full px-2.5 py-1 text-[12px] text-white"
@@ -174,7 +202,9 @@ export function FoodExplorer({ items, bands }: { items: Item[]; bands: Band[] })
                           </span>
                         )}
                       </div>
-                      <p className="px-3 py-3 text-center text-[14px] text-[#2B303A]">{f.name}</p>
+                      <p className="px-3 py-3 text-center text-[14px] text-[#2B303A]">
+                        {f.name}
+                      </p>
                     </motion.div>
                   </Link>
                 </motion.li>

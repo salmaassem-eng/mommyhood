@@ -13,11 +13,12 @@ export type Tile = {
   title: string;
   line: string;
 };
-
-export function GuideTiles({ tiles, soon }: { tiles: Tile[]; soon: string }) {
-  const reduce = useReducedMotion();
+export function GuideTiles({
+  tiles, soon, gridClass = "grid-cols-2 gap-[16px] md:grid-cols-3 md:gap-[24px]", priorityCount = 0,
+}: { tiles: Tile[]; soon: string; gridClass?: string; priorityCount?: number })
+ {  const reduce = useReducedMotion();
   return (
-    <ul className="grid grid-cols-2 gap-4 md:grid-cols-3 md:gap-6">
+    <ul className={`grid ${gridClass}`}>
       {tiles.map((tl, i) => {
         const Icon = ICONS[tl.key];
         const card = (
@@ -28,6 +29,8 @@ export function GuideTiles({ tiles, soon }: { tiles: Tile[]; soon: string }) {
           >
             <div className="relative aspect-4/3" style={{ backgroundColor: `${tl.color}26` }}>
               <SmartImage
+                priority={i < priorityCount}
+                sizes="(min-width: 768px) 33vw, 50vw"
                 src={`/images/guides/${tl.key}.jpg`}
                 alt={tl.title}
                 fallback={
@@ -69,7 +72,7 @@ export function GuideTiles({ tiles, soon }: { tiles: Tile[]; soon: string }) {
         return (
           <motion.li
             key={tl.key}
-            initial={reduce ? false : { opacity: 0, y: 28, scale: 0.95 }}
+            initial={reduce ? false : { opacity: 0.6, y: 20, scale: 0.97 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, margin: "-40px" }}
             transition={{ type: "spring", stiffness: 140, damping: 16, delay: (i % 3) * 0.1 }}

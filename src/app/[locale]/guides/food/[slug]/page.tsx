@@ -74,6 +74,8 @@ async function FoodDetailContent({ params }: FoodDetailPageProps) {
         <Reveal>
           <div className="relative aspect-4/3 overflow-hidden rounded-[20px] bg-[#F5ECE6]">
             <SmartImage
+            priority={true}
+            sizes="(min-width: 1000px) 1000px, 100vw"
               src={`/images/foods/${slug}.jpg`}
               alt={name}
               fallback={<IconBubble color="#E88D67"><Glyph size={40} aria-hidden="true" /></IconBubble>}

@@ -8,13 +8,15 @@ export function Reveal({
   children: ReactNode;
   delay?: number;
   y?: number;
-  inView?: boolean;   
+  inView?: boolean;
   className?: string;
 }) {
   const reduce = useReducedMotion();
+  /* We start at opacity 0.6, not 0: Chrome doesn't paint opacity-0 content, so it can't
+     count it as LCP until JavaScript has loaded and the animation has started. */
   const props = {
     className,
-    initial: reduce ? (false as const) : { opacity: 0, y },
+    initial: reduce ? (false as const) : { opacity: 0.6, y },
     transition: { type: "spring" as const, stiffness: 120, damping: 20, delay },
   };
   return inView ? (

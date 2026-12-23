@@ -66,6 +66,8 @@ async function ActivityContent({ params }: ActivityPageProps) {
       <Reveal>
         <div className="relative mt-4 aspect-video overflow-hidden rounded-3xl" style={{ backgroundColor: `${color}26` }}>
           <SmartImage
+            priority={true}
+            sizes="(min-width: 1000px) 1000px, 100vw"
             src={`/images/play/${act.slug}.jpg`}
             alt={title}
             fallback={<IconBubble color={color}><Icon size={44} aria-hidden="true" /></IconBubble>}

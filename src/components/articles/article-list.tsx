@@ -33,6 +33,8 @@ export async function ArticleList({
                         >
                             <div className="relative aspect-[16/10] w-full shrink-0 bg-[#F5ECE6] sm:aspect-auto sm:min-h-45 sm:w-75">
                                 <SmartImage
+                                    priority={i < 2}
+                                    sizes="(min-width: 640px) 300px, 100vw"
                                     src={a.image}
                                     alt=""
                                     fallback={<IconBubble color="#E88D67"><BookOpen size={30} aria-hidden="true" /></IconBubble>}

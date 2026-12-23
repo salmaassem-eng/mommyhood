@@ -25,7 +25,7 @@ export function HeroImage({ alt }: { alt: string }) {
           fill
           preload
           sizes="100vw"
-          className="object-cover"
+          className="object-cover animate-[heroFade_0.6s_ease-out_both]"
         />
       </motion.div>
     </motion.div>

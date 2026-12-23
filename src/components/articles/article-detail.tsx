@@ -11,34 +11,55 @@ import { SmartImage } from "../ui/smart-image";
 import { IconBubble } from "../ui/icon-bubble";
 
 export async function ArticleDetail({
-  folder, articleSlug, locale, backHref, backLabel, tag, listBase,
+  folder,
+  articleSlug,
+  locale,
+  backHref,
+  backLabel,
+  tag,
+  listBase,
 }: {
-  folder: string; articleSlug: string; locale: Locale;
-  backHref: string; backLabel: string; tag: string; listBase: string;
+  folder: string;
+  articleSlug: string;
+  locale: Locale;
+  backHref: string;
+  backLabel: string;
+  tag: string;
+  listBase: string;
 }) {
   const t = await getTranslations("Articles");
   const article = await getArticle(folder, articleSlug, locale);
   if (!article) notFound();
 
-  const others = (await listStageArticles(folder, locale)).filter((a) => a.slug !== articleSlug).slice(0, 3);
+  const others = (await listStageArticles(folder, locale))
+    .filter((a) => a.slug !== articleSlug)
+    .slice(0, 3);
   const fallback = article.contentLocale !== locale;
   const dateText = article.date
-    ? new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-US", { dateStyle: "long", timeZone: "UTC" }).format(
-        new Date(`${article.date}T00:00:00Z`),
-      )
+    ? new Intl.DateTimeFormat(locale === "ar" ? "ar-EG" : "en-US", {
+        dateStyle: "long",
+        timeZone: "UTC",
+      }).format(new Date(`${article.date}T00:00:00Z`))
     : null;
 
   return (
     <main className="mx-auto max-w-190 px-5 py-8 md:py-12">
-      <Link href={backHref} className="inline-flex items-center gap-1.5 text-[14px] text-[#6B645C] hover:text-[#E88D67]">
+      <Link
+        href={backHref}
+        className="inline-flex items-center gap-1.5 text-[14px] text-[#6B645C] hover:text-[#E88D67]"
+      >
         <ArrowRight size={16} className="ltr:rotate-180" aria-hidden="true" />
         {backLabel}
       </Link>
 
       <Reveal>
-        <h1 className="mt-4 text-[34px] leading-[1.4] text-[#2B303A] md:text-[48px]">{article.title}</h1>
+        <h1 className="mt-4 text-[34px] leading-[1.4] text-[#2B303A] md:text-[48px]">
+          {article.title}
+        </h1>
         <div className="mt-3.5 flex flex-wrap items-center gap-2.5 text-[13px]">
-          <span className="rounded-full bg-[#E88D67] px-3 py-1.25 text-white">{tag}</span>
+          <span className="rounded-full bg-[#E88D67] px-3 py-1.25 text-white">
+            {tag}
+          </span>
           <span className="flex items-center gap-1 text-[#6B645C]">
             <Clock size={14} aria-hidden="true" />
             {t("minutes", { count: article.minutes })}
@@ -50,24 +71,38 @@ export async function ArticleDetail({
       <Reveal delay={0.1}>
         <div className="relative mt-6 aspect-video overflow-hidden rounded-2xl bg-[#F5ECE6]">
           <SmartImage
+            priority={true}
+            sizes="(min-width: 1000px) 1000px, 100vw"
             src={article.image}
             alt={article.title}
-            fallback={<IconBubble color="#E88D67"><BookOpen size={40} aria-hidden="true" /></IconBubble>}
+            fallback={
+              <IconBubble color="#E88D67">
+                <BookOpen size={40} aria-hidden="true" />
+              </IconBubble>
+            }
           />
         </div>
       </Reveal>
 
       {fallback && (
-        <p className="mt-4 rounded-xl bg-[#8FA6D6]/15 p-3 text-[14px] text-[#2B303A]">{t("fallbackNotice")}</p>
+        <p className="mt-4 rounded-xl bg-[#8FA6D6]/15 p-3 text-[14px] text-[#2B303A]">
+          {t("fallbackNotice")}
+        </p>
       )}
 
-      <article lang={article.contentLocale} dir={article.contentLocale === "ar" ? "rtl" : "ltr"} className="mt-2">
+      <article
+        lang={article.contentLocale}
+        dir={article.contentLocale === "ar" ? "rtl" : "ltr"}
+        className="mt-2"
+      >
         <Prose>{article.body}</Prose>
       </article>
 
       <div className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[#F5ECE6] pt-5">
         <CopyLink label={t("share")} done={t("copied")} />
-        <p className="text-[12px] leading-[1.8] text-[#6B645C]">{t("disclaimer")}</p>
+        <p className="text-[12px] leading-[1.8] text-[#6B645C]">
+          {t("disclaimer")}
+        </p>
       </div>
 
       {others.length > 0 && (
@@ -81,7 +116,11 @@ export async function ArticleDetail({
                   className="flex items-center justify-between gap-3 rounded-xl bg-[#F5ECE6] px-4 py-3.5 text-[16px] text-[#2B303A] transition-transform hover:-translate-y-0.5"
                 >
                   {o.title}
-                  <ArrowRight size={16} className="shrink-0 rtl:rotate-180" aria-hidden="true" />
+                  <ArrowRight
+                    size={16}
+                    className="shrink-0 rtl:rotate-180"
+                    aria-hidden="true"
+                  />
                 </Link>
               </li>
             ))}
