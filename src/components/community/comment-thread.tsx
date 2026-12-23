@@ -3,8 +3,17 @@ import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CornerDownLeft, ThumbsUp, Trash2 } from "lucide-react";
 import { Link, usePathname } from "../../i18n/navigation";
-import { authorLabel, LIMITS, type ViewComment } from "../../lib/community-types";
-import { addComment, deleteComment, toggleTip } from "../../app/actions/community";
+import {
+  authorLabel,
+  ERROR_KEYS,
+  LIMITS,
+  type ViewComment,
+} from "../../lib/community-types";
+import {
+  addComment,
+  deleteComment,
+  toggleTip,
+} from "../../app/actions/community";
 import { Avatar } from "./avatar";
 import { TimeAgo } from "./time-ago";
 
@@ -26,8 +35,16 @@ function buildTree(list: ViewComment[]): Node[] {
 }
 
 function ReplyBox({
-  postId, target, onDone, onChanged,
-}: { postId: string; target: Target; onDone: () => void; onChanged?: () => void }) {
+  postId,
+  target,
+  onDone,
+  onChanged,
+}: {
+  postId: string;
+  target: Target;
+  onDone: () => void;
+  onChanged?: () => void;
+}) {
   const t = useTranslations("Community");
   const [text, setText] = useState(target.mention ? `@${target.mention} ` : "");
   const [error, setError] = useState<string | null>(null);
@@ -38,14 +55,16 @@ function ReplyBox({
     setError(null);
     start(async () => {
       try {
-        const res = await addComment({ postId, body: text, parentId: target.parentId });
+        const res = await addComment({
+          postId,
+          body: text,
+          parentId: target.parentId,
+        });
         if (res.ok) {
           onDone();
           onChanged?.();
         } else {
-          setError(
-            { auth: t("errAuth"), invalid: t("errInvalid"), rate: t("errRate"), links: t("errLinks"), setup: t("errSetup") }[res.error],
-          );
+          setError(t(ERROR_KEYS[res.error]));
         }
       } catch {
         setError(t("errGeneric"));
@@ -74,7 +93,13 @@ function ReplyBox({
         >
           {pending ? t("sending") : t("send")}
         </button>
-        <button type="button" onClick={onDone} className="text-[13px] text-[#6B645C]">{t("cancel")}</button>
+        <button
+          type="button"
+          onClick={onDone}
+          className="text-[13px] text-[#6B645C]"
+        >
+          {t("cancel")}
+        </button>
         {error && <span className="text-[13px] text-[#D96B6B]">{error}</span>}
       </div>
     </div>
@@ -82,23 +107,40 @@ function ReplyBox({
 }
 
 function CommentRow({
-  c, signedIn, small = false, onReply, onChanged,
+  c,
+  signedIn,
+  small = false,
+  onReply,
+  onChanged,
 }: {
-  c: ViewComment; signedIn: boolean; small?: boolean; onReply: () => void; onChanged?: () => void;
+  c: ViewComment;
+  signedIn: boolean;
+  small?: boolean;
+  onReply: () => void;
+  onChanged?: () => void;
 }) {
   const t = useTranslations("Community");
   const locale = useLocale();
   const pathname = usePathname();
   const [tip, setTip] = useState({ on: c.tipped, n: c.tips });
-  const label = authorLabel(c.author, c.mine, { anonMine: t("anonymousMine"), anonMom: t("anonymousMom"), mom: t("mom") });
+  const label = authorLabel(c.author, c.mine, {
+    anonMine: t("anonymousMine"),
+    anonMom: t("anonymousMom"),
+    mom: t("mom"),
+  });
   const signInHref = `/api/auth/signin?callbackUrl=${encodeURIComponent(`/${locale}${pathname === "/" ? "" : pathname}`)}`;
-  const btn = "flex items-center gap-[5px] rounded-full px-[8px] py-[3px] transition-colors hover:bg-[#F5ECE6]";
+  const btn =
+    "flex items-center gap-[5px] rounded-full px-[8px] py-[3px] transition-colors hover:bg-[#F5ECE6]";
 
   function toggle() {
     if (!signedIn || c.mine) return;
     const prev = tip;
     setTip({ on: !tip.on, n: tip.n + (tip.on ? -1 : 1) });
-    toggleTip(c.id).then((r) => { if (!r.ok) setTip(prev); }).catch(() => setTip(prev));
+    toggleTip(c.id)
+      .then((r) => {
+        if (!r.ok) setTip(prev);
+      })
+      .catch(() => setTip(prev));
   }
 
   async function remove() {
@@ -108,17 +150,34 @@ function CommentRow({
 
   return (
     <div className="flex gap-[10px]">
-      <Avatar name={c.author.name} seed={c.author.seed} anonymous={c.author.anonymous} size={small ? 28 : 34} />
+      <Avatar
+        name={c.author.name}
+        seed={c.author.seed}
+        anonymous={c.author.anonymous}
+        size={small ? 28 : 34}
+      />
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-[8px]">
           {c.author.href ? (
-            <Link href={c.author.href} className="text-[14px] text-[#2B303A] hover:text-[#E88D67]">{label}</Link>
+            <Link
+              href={c.author.href}
+              className="text-[14px] text-[#2B303A] hover:text-[#E88D67]"
+            >
+              {label}
+            </Link>
           ) : (
             <span className="text-[14px] text-[#2B303A]">{label}</span>
           )}
-          <span className="text-[12px] text-[#6B645C]"><TimeAgo iso={c.createdAt} /></span>
+          <span className="text-[12px] text-[#6B645C]">
+            <TimeAgo iso={c.createdAt} />
+          </span>
         </div>
-        <p dir="auto" className="mt-[2px] whitespace-pre-line text-[15px] leading-[1.9] text-[#2B303A]/90">{c.body}</p>
+        <p
+          dir="auto"
+          className="mt-[2px] whitespace-pre-line text-[15px] leading-[1.9] text-[#2B303A]/90"
+        >
+          {c.body}
+        </p>
         <div className="mt-[2px] flex flex-wrap items-center gap-[4px] text-[13px] text-[#6B645C]">
           <button
             type="button"
@@ -143,7 +202,12 @@ function CommentRow({
             </a>
           )}
           {c.mine && (
-            <button type="button" onClick={remove} aria-label={t("deleteComment")} className={`${btn} hover:text-[#D96B6B]`}>
+            <button
+              type="button"
+              onClick={remove}
+              aria-label={t("deleteComment")}
+              className={`${btn} hover:text-[#D96B6B]`}
+            >
               <Trash2 size={14} aria-hidden="true" />
             </button>
           )}
@@ -154,8 +218,16 @@ function CommentRow({
 }
 
 export function CommentThread({
-  comments, postId, signedIn, onChanged,
-}: { comments: ViewComment[]; postId: string; signedIn: boolean; onChanged?: () => void }) {
+  comments,
+  postId,
+  signedIn,
+  onChanged,
+}: {
+  comments: ViewComment[];
+  postId: string;
+  signedIn: boolean;
+  onChanged?: () => void;
+}) {
   const [target, setTarget] = useState<Target | null>(null);
   const tree = buildTree(comments);
 
@@ -179,7 +251,10 @@ export function CommentThread({
                   signedIn={signedIn}
                   onChanged={onChanged}
                   onReply={() =>
-                    setTarget({ parentId: n.id, mention: r.author.anonymous ? "" : (r.author.name ?? "") })
+                    setTarget({
+                      parentId: n.id,
+                      mention: r.author.anonymous ? "" : (r.author.name ?? ""),
+                    })
                   }
                 />
               ))}

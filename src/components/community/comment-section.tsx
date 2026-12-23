@@ -2,14 +2,28 @@
 import { useState, useTransition } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { EyeOff } from "lucide-react";
-import { LIMITS, type ViewComment } from "../../lib/community-types";
+import {
+  ERROR_KEYS,
+  LIMITS,
+  type ViewComment,
+} from "../../lib/community-types";
 import { addComment } from "../../app/actions/community";
 import { Avatar } from "./avatar";
 import { CommentThread } from "./comment-thread";
 
 export function CommentSection({
-  postId, comments, signedIn, name, seed,
-}: { postId: string; comments: ViewComment[]; signedIn: boolean; name: string; seed: string }) {
+  postId,
+  comments,
+  signedIn,
+  name,
+  seed,
+}: {
+  postId: string;
+  comments: ViewComment[];
+  signedIn: boolean;
+  name: string;
+  seed: string;
+}) {
   const t = useTranslations("Community");
   const locale = useLocale();
   const [text, setText] = useState("");
@@ -24,7 +38,7 @@ export function CommentSection({
       try {
         const res = await addComment({ postId, body: text, anonymous: anon });
         if (res.ok) setText("");
-        else setError({ auth: t("errAuth"), invalid: t("errInvalid"), rate: t("errRate"), links: t("errLinks"), setup: t("errSetup") }[res.error]);
+        else setError(t(ERROR_KEYS[res.error]));
       } catch {
         setError(t("errGeneric"));
       }
@@ -33,7 +47,9 @@ export function CommentSection({
 
   return (
     <section className="mt-[24px]">
-      <h2 className="text-[20px] text-[#2B303A]">{t("comments", { count: comments.length })}</h2>
+      <h2 className="text-[20px] text-[#2B303A]">
+        {t("comments", { count: comments.length })}
+      </h2>
 
       {signedIn ? (
         <div className="mt-[12px] flex gap-[10px]">
@@ -67,23 +83,34 @@ export function CommentSection({
                 {pending ? t("sending") : t("send")}
               </button>
             </div>
-            {error && <p className="mt-[6px] text-[13px] text-[#D96B6B]">{error}</p>}
+            {error && (
+              <p className="mt-[6px] text-[13px] text-[#D96B6B]">{error}</p>
+            )}
           </div>
         </div>
       ) : (
         <p className="mt-[12px] rounded-[12px] bg-[#F5ECE6] px-[14px] py-[10px] text-[14px] text-[#2B303A]">
           {t("signInToAct")}{" "}
-          <a href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/${locale}/community/post/${postId}`)}`} className="text-[#E88D67] underline underline-offset-4">
+          <a
+            href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/${locale}/community/post/${postId}`)}`}
+            className="text-[#E88D67] underline underline-offset-4"
+          >
             {t("signInButton")}
           </a>
         </p>
       )}
 
       {comments.length === 0 ? (
-        <p className="mt-[20px] text-[14px] text-[#6B645C]">{t("noComments")}</p>
+        <p className="mt-[20px] text-[14px] text-[#6B645C]">
+          {t("noComments")}
+        </p>
       ) : (
         <div className="mt-[20px]">
-          <CommentThread comments={comments} postId={postId} signedIn={signedIn} />
+          <CommentThread
+            comments={comments}
+            postId={postId}
+            signedIn={signedIn}
+          />
         </div>
       )}
     </section>

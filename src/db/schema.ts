@@ -10,6 +10,7 @@ export const postType = pgEnum("post_type", ["question", "poll", "tip"]);
 export const planType = pgEnum("plan_type", ["sleep", "weaning"]);
 export const localeEnum = pgEnum("locale", ["ar", "en"]);
 export const lifeStage = pgEnum("life_stage", ["planning", "pregnant", "baby"]);
+export const avatarMode = pgEnum("avatar_mode", ["letter", "google", "custom"]);
 
 /* ───────────── 1) Auth (Auth.js + Google فقط) ─────────────*/
 
@@ -53,6 +54,9 @@ export const profiles = pgTable("profiles", {
   onboardedAt: timestamp("onboarded_at"),
   preferredLocale: localeEnum("preferred_locale").default("ar").notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
+    avatarMode: avatarMode("avatar_mode").default("letter").notNull(),
+  avatarUrl: text("avatar_url"),             // الصورة اللي الأم رفعتها (Cloudinary)
+  suspendedAt: timestamp("suspended_at"),    // لو الحساب موقوف عن النشر
 });
 
 /* ───────────── 2) المراحل (جدول مرجعي) ───────────── */
@@ -224,5 +228,6 @@ export const reports = pgTable("reports", {
   targetType: text("target_type").notNull(),   // "post" أو "comment"
   targetId: uuid("target_id").notNull(),
   reason: text("reason"),
+  resolvedAt: timestamp("resolved_at"),
   createdAt: timestamp("created_at").defaultNow().notNull(),
 }, (t) => [uniqueIndex("reports_unique").on(t.reporterId, t.targetType, t.targetId)]);

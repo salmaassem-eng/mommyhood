@@ -1,19 +1,47 @@
 "use client";
-import { useCallback, useRef, useState, useTransition, type RefObject } from "react";
+import {
+  useCallback,
+  useRef,
+  useState,
+  useTransition,
+  type RefObject,
+} from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { Bookmark, Check, Heart, MessageCircle, MoreHorizontal, Share2 } from "lucide-react";
+import {
+  Bookmark,
+  Check,
+  Heart,
+  MessageCircle,
+  MoreHorizontal,
+  Share2,
+} from "lucide-react";
 import { Link, useRouter } from "../../i18n/navigation";
-import { authorLabel, type ViewComment, type ViewPost } from "../../lib/community-types";
+import {
+  authorLabel,
+  ERROR_KEYS,
+  type ViewComment,
+  type ViewPost,
+} from "../../lib/community-types";
 import { useDismiss } from "../../lib/use-dismiss";
 import {
-  addComment, deletePost, loadComments, reportContent, toggleLike, toggleSave, votePoll,
+  addComment,
+  deletePost,
+  loadComments,
+  reportContent,
+  toggleLike,
+  toggleSave,
+  votePoll,
 } from "../../app/actions/community";
 import { Avatar } from "./avatar";
 import { CommentThread } from "./comment-thread";
 import { TimeAgo } from "./time-ago";
 
 function QuickComment({
-  postId, signedIn, inputRef, onNeedSignIn, onSent,
+  postId,
+  signedIn,
+  inputRef,
+  onNeedSignIn,
+  onSent,
 }: {
   postId: string;
   signedIn: boolean;
@@ -37,9 +65,7 @@ function QuickComment({
           setText("");
           onSent();
         } else {
-          setError(
-            { auth: t("errAuth"), invalid: t("errInvalid"), rate: t("errRate"), links: t("errLinks"), setup: t("errSetup") }[res.error],
-          );
+          setError(t(ERROR_KEYS[res.error]));
         }
       } catch {
         setError(t("errGeneric"));
@@ -76,14 +102,30 @@ function QuickComment({
   );
 }
 
-type LocalState = { liked: boolean; likes: number; saved: boolean; vote: number | null };
+type LocalState = {
+  liked: boolean;
+  likes: number;
+  saved: boolean;
+  vote: number | null;
+};
 
-export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; signedIn: boolean; detail?: boolean }) {
+export function PostCard({
+  post,
+  signedIn,
+  detail = false,
+}: {
+  post: ViewPost;
+  signedIn: boolean;
+  detail?: boolean;
+}) {
   const t = useTranslations("Community");
   const locale = useLocale();
   const router = useRouter();
   const [state, setState] = useState<LocalState>({
-    liked: post.liked, likes: post.likes, saved: post.saved, vote: post.poll?.myVote ?? null,
+    liked: post.liked,
+    likes: post.likes,
+    saved: post.saved,
+    vote: post.poll?.myVote ?? null,
   });
   const [menu, setMenu] = useState(false);
   const [confirm, setConfirm] = useState(false);
@@ -96,11 +138,16 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
   const inputRef = useRef<HTMLInputElement>(null);
   const menuRef = useRef<HTMLDivElement>(null);
 
-  const closeMenu = useCallback(() => { setMenu(false); setConfirm(false); }, []);
+  const closeMenu = useCallback(() => {
+    setMenu(false);
+    setConfirm(false);
+  }, []);
   useDismiss(menuRef, menu, closeMenu);
 
   const label = authorLabel(post.author, post.mine, {
-    anonMine: t("anonymousMine"), anonMom: t("anonymousMom"), mom: t("mom"),
+    anonMine: t("anonymousMine"),
+    anonMom: t("anonymousMom"),
+    mom: t("mom"),
   });
   const guard = (fn: () => void) => (signedIn ? fn() : setHint(true));
 
@@ -108,17 +155,33 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
   function optimistic(next: LocalState, run: () => Promise<{ ok: boolean }>) {
     const prev = state;
     setState(next);
-    run().then((r) => { if (!r.ok) setState(prev); }).catch(() => setState(prev));
+    run()
+      .then((r) => {
+        if (!r.ok) setState(prev);
+      })
+      .catch(() => setState(prev));
   }
   const like = () =>
     guard(() =>
-      optimistic({ ...state, liked: !state.liked, likes: state.likes + (state.liked ? -1 : 1) }, () => toggleLike(post.id)),
+      optimistic(
+        {
+          ...state,
+          liked: !state.liked,
+          likes: state.likes + (state.liked ? -1 : 1),
+        },
+        () => toggleLike(post.id),
+      ),
     );
-  const save = () => guard(() => optimistic({ ...state, saved: !state.saved }, () => toggleSave(post.id)));
+  const save = () =>
+    guard(() =>
+      optimistic({ ...state, saved: !state.saved }, () => toggleSave(post.id)),
+    );
   const vote = (optionId: number) =>
     guard(() => {
       if (state.vote !== null) return;
-      optimistic({ ...state, vote: optionId }, () => votePoll(post.id, optionId));
+      optimistic({ ...state, vote: optionId }, () =>
+        votePoll(post.id, optionId),
+      );
     });
 
   function focusComment() {
@@ -148,10 +211,14 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
 
   async function share() {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/${locale}/community/post/${post.id}`);
+      await navigator.clipboard.writeText(
+        `${window.location.origin}/${locale}/community/post/${post.id}`,
+      );
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
-    } catch { /* المتصفح منع النسخ */ }
+    } catch {
+      /* المتصفح منع النسخ */
+    }
   }
   async function remove() {
     const res = await deletePost(post.id);
@@ -166,26 +233,44 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
   const poll = post.poll;
   const optimisticNew = poll && poll.myVote === null && state.vote !== null;
   const total = poll ? poll.total + (optimisticNew ? 1 : 0) : 0;
-  const iconBtn = "flex items-center gap-[6px] text-[14px] transition-colors hover:text-[#E88D67]";
+  const iconBtn =
+    "flex items-center gap-[6px] text-[14px] transition-colors hover:text-[#E88D67]";
   const nameEl = <span className="text-[15px] text-[#2B303A]">{label}</span>;
   const showCommentsBox = !detail && (showAll || post.comments.length > 0);
   const hasMore = post.commentCount > post.comments.length;
 
   return (
-    <article id={`post-${post.id}`} className="scroll-mt-[96px] rounded-[16px] border-[1px] border-[#F5ECE6] bg-white p-[18px] shadow-[0_8px_24px_rgba(43,48,58,0.05)]">
+    <article
+      id={`post-${post.id}`}
+      className="scroll-mt-[96px] rounded-[16px] border-[1px] border-[#F5ECE6] bg-white p-[18px] shadow-[0_8px_24px_rgba(43,48,58,0.05)]"
+    >
       <header className="flex items-start justify-between gap-[8px]">
         <div className="flex items-center gap-[12px]">
-          <Avatar name={post.author.name} seed={post.author.seed} anonymous={post.author.anonymous} />
+          <Avatar
+            name={post.author.name}
+            seed={post.author.seed}
+            anonymous={post.author.anonymous}
+          />
           <div>
             {post.author.href ? (
-              <Link href={post.author.href} className="hover:text-[#E88D67]">{nameEl}</Link>
-            ) : nameEl}
+              <Link href={post.author.href} className="hover:text-[#E88D67]">
+                {nameEl}
+              </Link>
+            ) : (
+              nameEl
+            )}
             <p className="flex flex-wrap items-center gap-[6px] text-[12px] text-[#6B645C]">
               <TimeAgo iso={post.createdAt} />
               {post.room && (
-                <span className="rounded-full bg-[#F5ECE6] px-[8px] py-[1px]">{locale === "ar" ? post.room.ar : post.room.en}</span>
+                <span className="rounded-full bg-[#F5ECE6] px-[8px] py-[1px]">
+                  {locale === "ar" ? post.room.ar : post.room.en}
+                </span>
               )}
-              {post.kind === "poll" && <span className="rounded-full bg-[#8FA6D6]/20 px-[8px] py-[1px]">{t("kindPoll")}</span>}
+              {post.kind === "poll" && (
+                <span className="rounded-full bg-[#8FA6D6]/20 px-[8px] py-[1px]">
+                  {t("kindPoll")}
+                </span>
+              )}
             </p>
           </div>
         </div>
@@ -193,7 +278,10 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
         <div className="relative" ref={menuRef}>
           <button
             type="button"
-            onClick={() => { setMenu((m) => !m); setConfirm(false); }}
+            onClick={() => {
+              setMenu((m) => !m);
+              setConfirm(false);
+            }}
             aria-label={t("more")}
             aria-expanded={menu}
             className="flex h-[32px] w-[32px] items-center justify-center rounded-full text-[#6B645C] hover:bg-[#F5ECE6]"
@@ -205,11 +293,27 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
               {post.mine ? (
                 confirm ? (
                   <div className="flex items-center gap-[6px] p-[6px] text-[13px]">
-                    <button type="button" onClick={remove} className="rounded-full bg-[#D96B6B] px-[12px] py-[5px] text-white">{t("confirmDelete")}</button>
-                    <button type="button" onClick={() => setConfirm(false)} className="text-[#6B645C]">{t("cancel")}</button>
+                    <button
+                      type="button"
+                      onClick={remove}
+                      className="rounded-full bg-[#D96B6B] px-[12px] py-[5px] text-white"
+                    >
+                      {t("confirmDelete")}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setConfirm(false)}
+                      className="text-[#6B645C]"
+                    >
+                      {t("cancel")}
+                    </button>
                   </div>
                 ) : (
-                  <button type="button" onClick={() => setConfirm(true)} className="w-full rounded-[8px] px-[10px] py-[8px] text-start text-[14px] text-[#D96B6B] hover:bg-[#F5ECE6]">
+                  <button
+                    type="button"
+                    onClick={() => setConfirm(true)}
+                    className="w-full rounded-[8px] px-[10px] py-[8px] text-start text-[14px] text-[#D96B6B] hover:bg-[#F5ECE6]"
+                  >
                     {t("delete")}
                   </button>
                 )
@@ -228,7 +332,12 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
         </div>
       </header>
 
-      <p dir="auto" className="mt-[14px] whitespace-pre-line text-[16px] leading-[1.9] text-[#2B303A]">{post.body}</p>
+      <p
+        dir="auto"
+        className="mt-[14px] whitespace-pre-line text-[16px] leading-[1.9] text-[#2B303A]"
+      >
+        {post.body}
+      </p>
 
       {poll && (
         <div className="mt-[14px] space-y-[8px]">
@@ -246,13 +355,28 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
                 className="relative flex w-full items-center gap-[10px] overflow-hidden rounded-[12px] border-[1px] border-[#F5ECE6] bg-[#FDF8F5] px-[14px] py-[11px] text-start disabled:cursor-default"
               >
                 {voted && (
-                  <span aria-hidden="true" className="absolute inset-y-0 start-0 bg-[#E88D67]/25 transition-[width] duration-[600ms]" style={{ width: `${pct}%` }} />
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-y-0 start-0 bg-[#E88D67]/25 transition-[width] duration-[600ms]"
+                    style={{ width: `${pct}%` }}
+                  />
                 )}
-                <span className={`relative flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[2px] ${mineVote ? "border-[#E88D67] bg-[#E88D67] text-white" : "border-[#6B645C]/40"}`}>
+                <span
+                  className={`relative flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-[2px] ${mineVote ? "border-[#E88D67] bg-[#E88D67] text-white" : "border-[#6B645C]/40"}`}
+                >
                   {mineVote && <Check size={11} aria-hidden="true" />}
                 </span>
-                <span dir="auto" className="relative flex-1 text-[15px] text-[#2B303A]">{o.label}</span>
-                {voted && <span className="relative text-[14px] text-[#2B303A]">{pct}%</span>}
+                <span
+                  dir="auto"
+                  className="relative flex-1 text-[15px] text-[#2B303A]"
+                >
+                  {o.label}
+                </span>
+                {voted && (
+                  <span className="relative text-[14px] text-[#2B303A]">
+                    {pct}%
+                  </span>
+                )}
               </button>
             );
           })}
@@ -264,8 +388,18 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
 
       <div className="mt-[14px] flex items-center justify-between border-t-[1px] border-[#F5ECE6] pt-[10px] text-[#6B645C]">
         <div className="flex items-center gap-[18px]">
-          <button type="button" onClick={like} aria-pressed={state.liked} aria-label={t("like")} className={`${iconBtn} ${state.liked ? "text-[#E88D67]" : ""}`}>
-            <Heart size={18} fill={state.liked ? "currentColor" : "none"} aria-hidden="true" />
+          <button
+            type="button"
+            onClick={like}
+            aria-pressed={state.liked}
+            aria-label={t("like")}
+            className={`${iconBtn} ${state.liked ? "text-[#E88D67]" : ""}`}
+          >
+            <Heart
+              size={18}
+              fill={state.liked ? "currentColor" : "none"}
+              aria-hidden="true"
+            />
             {state.likes > 0 && <span>{state.likes}</span>}
           </button>
 
@@ -275,26 +409,51 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
               {post.commentCount > 0 && <span>{post.commentCount}</span>}
             </span>
           ) : (
-            <button type="button" onClick={focusComment} aria-label={t("writeComment")} className={iconBtn}>
+            <button
+              type="button"
+              onClick={focusComment}
+              aria-label={t("writeComment")}
+              className={iconBtn}
+            >
               <MessageCircle size={18} aria-hidden="true" />
               {post.commentCount > 0 && <span>{post.commentCount}</span>}
             </button>
           )}
 
-          <button type="button" onClick={share} aria-label={t("share")} className={iconBtn}>
+          <button
+            type="button"
+            onClick={share}
+            aria-label={t("share")}
+            className={iconBtn}
+          >
             <Share2 size={18} aria-hidden="true" />
-            {copied && <span className="text-[12px] text-[#7A9E7E]">{t("copied")}</span>}
+            {copied && (
+              <span className="text-[12px] text-[#7A9E7E]">{t("copied")}</span>
+            )}
           </button>
         </div>
-        <button type="button" onClick={save} aria-pressed={state.saved} aria-label={state.saved ? t("saved") : t("save")} className={`${iconBtn} ${state.saved ? "text-[#2B303A]" : ""}`}>
-          <Bookmark size={18} fill={state.saved ? "currentColor" : "none"} aria-hidden="true" />
+        <button
+          type="button"
+          onClick={save}
+          aria-pressed={state.saved}
+          aria-label={state.saved ? t("saved") : t("save")}
+          className={`${iconBtn} ${state.saved ? "text-[#2B303A]" : ""}`}
+        >
+          <Bookmark
+            size={18}
+            fill={state.saved ? "currentColor" : "none"}
+            aria-hidden="true"
+          />
         </button>
       </div>
 
       {hint && (
         <p className="mt-[10px] rounded-[12px] bg-[#F5ECE6] px-[12px] py-[8px] text-[13px] text-[#2B303A]">
           {t("signInToAct")}{" "}
-          <a href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/${locale}/community`)}`} className="text-[#E88D67] underline underline-offset-4">
+          <a
+            href={`/api/auth/signin?callbackUrl=${encodeURIComponent(`/${locale}/community`)}`}
+            className="text-[#E88D67] underline underline-offset-4"
+          >
             {t("signInButton")}
           </a>
         </p>
@@ -317,12 +476,26 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
             <ul className="space-y-[12px]">
               {post.comments.map((c) => (
                 <li key={c.id} className="flex gap-[10px]">
-                  <Avatar name={c.author.name} seed={c.author.seed} anonymous={c.author.anonymous} size={28} />
+                  <Avatar
+                    name={c.author.name}
+                    seed={c.author.seed}
+                    anonymous={c.author.anonymous}
+                    size={28}
+                  />
                   <div className="min-w-0">
                     <span className="text-[13px] text-[#2B303A]">
-                      {authorLabel(c.author, c.mine, { anonMine: t("anonymousMine"), anonMom: t("anonymousMom"), mom: t("mom") })}
+                      {authorLabel(c.author, c.mine, {
+                        anonMine: t("anonymousMine"),
+                        anonMom: t("anonymousMom"),
+                        mom: t("mom"),
+                      })}
                     </span>
-                    <p dir="auto" className="mt-[2px] line-clamp-3 whitespace-pre-line text-[14px] leading-[1.8] text-[#2B303A]/85">{c.body}</p>
+                    <p
+                      dir="auto"
+                      className="mt-[2px] line-clamp-3 whitespace-pre-line text-[14px] leading-[1.8] text-[#2B303A]/85"
+                    >
+                      {c.body}
+                    </p>
                   </div>
                 </li>
               ))}
@@ -335,7 +508,9 @@ export function PostCard({ post, signedIn, detail = false }: { post: ViewPost; s
               aria-expanded={showAll}
               className="mt-[10px] text-[13px] text-[#E88D67] underline-offset-4 hover:underline"
             >
-              {showAll ? t("hideComments") : t("viewAll", { count: post.commentCount })}
+              {showAll
+                ? t("hideComments")
+                : t("viewAll", { count: post.commentCount })}
             </button>
           )}
         </div>
