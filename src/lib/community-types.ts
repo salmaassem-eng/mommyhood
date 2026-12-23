@@ -9,6 +9,7 @@ export type Author = { name: string | null; seed: string; href: string | null; a
 
 export type ViewComment = {
   id: string;
+  parentId: string | null;
   body: string;
   createdAt: string;
   author: Author;

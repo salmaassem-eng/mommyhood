@@ -1,6 +1,6 @@
 import {
   pgTable, pgEnum, serial, text, integer, boolean, timestamp, date,
-  jsonb, uuid, primaryKey, index, uniqueIndex,
+  jsonb, uuid, primaryKey, index, uniqueIndex, type AnyPgColumn,
 } from "drizzle-orm/pg-core";
 
 /* ───────────── Enums ───────────── */
@@ -167,16 +167,21 @@ export const posts = pgTable("posts", {
   body: text("body").notNull(),
   isAnonymous: boolean("is_anonymous").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-}, (t) => [index("posts_room_idx").on(t.roomId, t.createdAt)]);
+}, (t) => [index("posts_room_idx").on(t.roomId, t.createdAt), index("posts_author_idx").on(t.authorId)]);
 
 export const comments = pgTable("comments", {
   id: uuid("id").primaryKey().defaultRandom(),
   postId: uuid("post_id").notNull().references(() => posts.id, { onDelete: "cascade" }),
+  parentId: uuid("parent_id").references((): AnyPgColumn => comments.id, { onDelete: "cascade" }), // null = تعليق رئيسي
   authorId: text("author_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   body: text("body").notNull(),
   isAnonymous: boolean("is_anonymous").default(false).notNull(),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-}, (t) => [index("comments_post_idx").on(t.postId)]);
+}, (t) => [
+  index("comments_post_idx").on(t.postId),
+  index("comments_author_idx").on(t.authorId),
+  index("comments_parent_idx").on(t.parentId),
+]);
 
 /* "Mom-Tested Tip": أي أم تضغط "جربته وفعلاً نفع"، والبادج يظهر لما العدد يعدي حد معين */
 export const commentTips = pgTable("comment_tips", {
@@ -198,7 +203,7 @@ export const pollVotes = pgTable("poll_votes", {
   userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   optionId: integer("option_id").notNull().references(() => pollOptions.id, { onDelete: "cascade" }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-}, (t) => [primaryKey({ columns: [t.postId, t.userId] })]); 
+},(t) => [primaryKey({ columns: [t.postId, t.userId] }), index("votes_option_idx").on(t.optionId)]); 
 
 export const postLikes = pgTable("post_likes", {
   postId: uuid("post_id").notNull().references(() => posts.id, { onDelete: "cascade" }),
@@ -210,7 +215,8 @@ export const postSaves = pgTable("post_saves", {
   postId: uuid("post_id").notNull().references(() => posts.id, { onDelete: "cascade" }),
   userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   createdAt: timestamp("created_at").defaultNow().notNull(),
-}, (t) => [primaryKey({ columns: [t.postId, t.userId] })]);
+}, (t) => [primaryKey({ columns: [t.postId, t.userId] }), index("saves_user_idx").on(t.userId)]
+);
 
 export const reports = pgTable("reports", {
   id: uuid("id").primaryKey().defaultRandom(),

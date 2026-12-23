@@ -2,13 +2,14 @@ import { and, desc, eq } from "drizzle-orm";
 import { db } from "./index";
 import { profiles, savedPlans } from "./schema";
 import { sanitizePlan, type SleepPlan } from "../lib/sleep-logic";
+import { cache } from "react";
 
-export async function getProfile(userId: string) {
+export const getProfile = cache(async (userId: string) => {
   const [p] = await db.select().from(profiles).where(eq(profiles.userId, userId)).limit(1);
   return p ?? null;
-}
+});
 
-export async function getSleepPlan(userId: string): Promise<SleepPlan | null> {
+export const getSleepPlan = cache(async (userId: string): Promise<SleepPlan | null> => {
   const [row] = await db
     .select()
     .from(savedPlans)
@@ -21,4 +22,4 @@ export async function getSleepPlan(userId: string): Promise<SleepPlan | null> {
     items: (row.schedule as { items?: unknown }).items,
     remindersEnabled: row.remindersEnabled,
   });
-}
+});

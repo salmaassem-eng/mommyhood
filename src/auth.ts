@@ -12,11 +12,11 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     sessionsTable: sessions,
   }),
   providers: [Google],
-  session: { strategy: "database" }, 
+  session: { strategy: "jwt" }, 
   callbacks: {
-    session({ session, user }) {
-      session.user.id = user.id; // عشان نعرف نربط البوستات بالأم
+    session({ session, token }) {
+      if (token.sub) session.user.id = token.sub;
       return session;
     },
   },
-});
+}); 

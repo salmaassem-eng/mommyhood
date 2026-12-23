@@ -71,27 +71,41 @@ export async function deletePost(id: string): Promise<ActionResult> {
     return { ok: true };
 }
 
-export async function addComment(input: { postId: string; body: string; anonymous?: boolean }): Promise<ActionResult> {
-    const uid = await me();
-    if (!uid) return fail("auth");
-    const body = norm(input.body);
-    if (!isUUID(input.postId) || !body || body.length > LIMITS.comment) return fail("invalid");
-    if (LINK_RE.test(body)) return fail("links");
+export async function addComment(input: {
+  postId: string; body: string; anonymous?: boolean; parentId?: string;
+}): Promise<ActionResult> {
+  const uid = await me();
+  if (!uid) return fail("auth");
+  const body = norm(input.body);
+  if (!isUUID(input.postId) || !body || body.length > LIMITS.comment) return fail("invalid");
+  if (LINK_RE.test(body)) return fail("links");
 
+  let parentId: string | null = null;
+  if (input.parentId) {
+    if (!isUUID(input.parentId)) return fail("invalid");
+    const [parent] = await db
+      .select({ postId: comments.postId, parentId: comments.parentId })
+      .from(comments)
+      .where(eq(comments.id, input.parentId))
+      .limit(1);
+    if (!parent || parent.postId !== input.postId) return fail("invalid");
+    parentId = parent.parentId ?? input.parentId; // الردود بمستوى واحد: الرد على رد بيتعلّق بالتعليق الرئيسي
+  } else {
     const [exists] = await db.select({ id: posts.id }).from(posts).where(eq(posts.id, input.postId)).limit(1);
     if (!exists) return fail("invalid");
+  }
 
-    const [recent] = await db
-        .select({ n: count() }).from(comments)
-        .where(and(eq(comments.authorId, uid), gt(comments.createdAt, hourAgo())));
-    if ((recent?.n ?? 0) >= LIMITS.commentsPerHour) return fail("rate");
+  const [recent] = await db
+    .select({ n: count() }).from(comments)
+    .where(and(eq(comments.authorId, uid), gt(comments.createdAt, hourAgo())));
+  if ((recent?.n ?? 0) >= LIMITS.commentsPerHour) return fail("rate");
 
-    const [row] = await db
-        .insert(comments)
-        .values({ postId: input.postId, authorId: uid, body, isAnonymous: input.anonymous === true })
-        .returning({ id: comments.id });
-    refreshCommunity();
-    return { ok: true, id: row.id };
+  const [row] = await db
+    .insert(comments)
+    .values({ postId: input.postId, authorId: uid, parentId, body, isAnonymous: input.anonymous === true })
+    .returning({ id: comments.id });
+  refreshCommunity();
+  return { ok: true, id: row.id };
 }
 
 export async function deleteComment(id: string): Promise<ActionResult> {
@@ -115,7 +129,6 @@ async function toggle(kind: "like" | "save", postId: string): Promise<ActionResu
     } else {
         await db.insert(table).values({ postId, userId: uid }).onConflictDoNothing();
     }
-    refreshCommunity();
     return { ok: true };
 }
 export const toggleLike = async (postId: string) => toggle("like", postId);
@@ -134,7 +147,6 @@ export async function toggleTip(commentId: string): Promise<ActionResult> {
     } else {
         await db.insert(commentTips).values({ commentId, userId: uid }).onConflictDoNothing();
     }
-    refreshCommunity();
     return { ok: true };
 }
 
@@ -147,7 +159,6 @@ export async function votePoll(postId: string, optionId: number): Promise<Action
     if (!opt) return fail("invalid");
     // مفتاح (postId, userId): صوت واحد لكل أم
     await db.insert(pollVotes).values({ postId, userId: uid, optionId }).onConflictDoNothing();
-    refreshCommunity();
     return { ok: true };
 }
 
