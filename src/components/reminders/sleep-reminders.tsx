@@ -27,10 +27,16 @@ export function SleepReminders() {
   // تحميل الخطة، والاستماع لتحديثاتها ولطلبات التجربة
   useEffect(() => {
     let alive = true;
-    fetch("/api/sleep-plan", { cache: "no-store" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => { if (alive && d?.plan) setPlan(d.plan); })
-      .catch(() => {});
+    const run = () => {
+  fetch("/api/sleep-plan", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => { if (alive && d?.plan) setPlan(d.plan); })
+    .catch(() => {});
+};
+const idle =
+  typeof window.requestIdleCallback === "function"
+    ? window.requestIdleCallback(run)
+    : window.setTimeout(run, 2000);
 
     const onPlan = (e: Event) => setPlan((e as CustomEvent<SleepPlan | null>).detail);
     const onToast = (e: Event) => {
@@ -41,6 +47,8 @@ export function SleepReminders() {
     window.addEventListener(EVENTS.toast, onToast);
     return () => {
       alive = false;
+      if ("cancelIdleCallback" in window) window.cancelIdleCallback(idle as number);
+      else clearTimeout(idle as number);
       window.removeEventListener(EVENTS.plan, onPlan);
       window.removeEventListener(EVENTS.toast, onToast);
     };

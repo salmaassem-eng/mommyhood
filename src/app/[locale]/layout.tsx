@@ -10,6 +10,7 @@ import { Righteous, Baloo_Bhaijaan_2 } from "next/font/google";
 import { Suspense } from "react";
 import { OnboardingGate } from "../../components/onboarding/onboarding-gate";
 import { SleepReminders } from "../../components/reminders/sleep-reminders";
+import { preconnect } from "react-dom";
 
 const righteous = Righteous({ subsets: ["latin"], weight: "400", variable: "--font-righteous" });
 const baloo = Baloo_Bhaijaan_2({ subsets: ["arabic", "latin"], variable: "--font-baloo" });
@@ -28,6 +29,7 @@ export default async function LocaleLayout({
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale); // لازم قبل أي دالة next-intl تانية
+  preconnect("https://res.cloudinary.com");
 
   const isAr = locale === "ar";
   return (

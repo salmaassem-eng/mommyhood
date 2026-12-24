@@ -8,6 +8,7 @@ import { Avatar } from "../community/avatar";
 type Props = {
   name: string | null;
   seed: string;
+  avatar: string | null;
   profileLabel: string;
   signOutLabel: string;
   signOutAction: () => Promise<void>;
@@ -17,7 +18,7 @@ type Props = {
 const itemClass =
   "flex w-full items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-start text-[15px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6]";
 
-export function UserMenu({ name, seed, profileLabel, signOutLabel, signOutAction, variant }: Props) {
+export function UserMenu({ name, seed, avatar, profileLabel, signOutLabel, signOutAction, variant }: Props) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
@@ -40,7 +41,7 @@ export function UserMenu({ name, seed, profileLabel, signOutLabel, signOutAction
     return (
       <div className="w-full">
         <div className="flex items-center gap-2.5 px-1 pb-1.5">
-          <Avatar name={name} seed={seed} size={36} />
+          <Avatar name={name} seed={seed} size={36} src={avatar} />
           {name && <span className="text-[16px] text-[#2B303A]">{name}</span>}
         </div>
         <Link href="/profile" className={itemClass}>
@@ -69,7 +70,7 @@ export function UserMenu({ name, seed, profileLabel, signOutLabel, signOutAction
           open ? "ring-[#E88D67]" : "ring-transparent hover:ring-[#E88D67]/60"
         }`}
       >
-        <Avatar name={name} seed={seed} size={38} />
+        <Avatar name={name} seed={seed} size={38} src={avatar} />
       </button>
 
       <AnimatePresence>

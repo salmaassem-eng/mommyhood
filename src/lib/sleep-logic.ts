@@ -77,15 +77,41 @@ export function templateForAge(ageMonths: number): Template {
   );
 }
 
-export function buildSchedule(template: Template, wakeTime: string): SleepItem[] {
+export const MAX_NAPS = 6;
+
+/** بيقسّم إجمالي على عدد أجزاء متساوي (بتقريب لـ 5 دقايق)، والجزء الأخير بياخد الباقي */
+function splitEvenly(total: number, parts: number, minEach: number) {
+  if (parts <= 0) return [];
+  const base = Math.max(minEach, Math.round(total / parts / 5) * 5);
+  const out = Array.from({ length: parts }, () => base);
+  out[parts - 1] = Math.max(minEach, total - base * (parts - 1));
+  return out;
+}
+
+/** napCount اختياري: لو مختلف عن المقترح، الإجمالي بيتقسّم على العدد الجديد وميعاد نوم الليل ما بيتغيرش */
+export function buildSchedule(
+  template: Template,
+  wakeTime: string,
+  napCount: number = template.naps.length,
+): SleepItem[] {
+  const n = Math.min(MAX_NAPS, Math.max(0, Math.round(napCount)));
+  const same = n === template.naps.length;
+  const totalNap = template.naps.reduce((s, x) => s + x, 0);
+  const totalAwake = template.windows.reduce((s, x) => s + x, 0);
+
+  const naps = same ? template.naps : splitEvenly(totalNap, n, 15);
+  const windows = same
+    ? template.windows
+    : splitEvenly(totalAwake + (n === 0 ? totalNap : 0), n + 1, 15);
+
   let cursor = toMinutes(wakeTime);
   const items: SleepItem[] = [{ id: "wake", kind: "wake", start: toHHMM(cursor) }];
-  template.naps.forEach((len, i) => {
-    cursor += template.windows[i];
+  naps.forEach((len, i) => {
+    cursor += windows[i];
     items.push({ id: `nap-${i + 1}`, kind: "nap", start: toHHMM(cursor), end: toHHMM(cursor + len) });
     cursor += len;
   });
-  cursor += template.windows[template.naps.length];
+  cursor += windows[naps.length];
   items.push({ id: "bed", kind: "bed", start: toHHMM(cursor) });
   return items;
 }

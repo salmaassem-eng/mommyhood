@@ -1,5 +1,14 @@
 import { getTranslations } from "next-intl/server";
-import { Ban, Baby, CalendarX, Check, Eye, Hourglass, Utensils, X } from "lucide-react";
+import {
+  Ban,
+  Baby,
+  CalendarX,
+  Check,
+  Eye,
+  Hourglass,
+  Utensils,
+  X,
+} from "lucide-react";
 import { Reveal } from "../ui/reveal";
 import { SmartImage } from "../ui/smart-image";
 import { IconBubble } from "../ui/icon-bubble";
@@ -9,15 +18,23 @@ export async function Readiness() {
 
   const groups = [
     {
-      title: t("readyTitle"), color: "#7A9E7E", HeadIcon: Check,
+      title: t("readyTitle"),
+      color: "#7A9E7E",
+      HeadIcon: Check,
       tiles: [
-        { key: "ready1", Icon: Baby }, { key: "ready2", Icon: Eye }, { key: "ready3", Icon: Utensils },
+        { key: "ready1", Icon: Baby },
+        { key: "ready2", Icon: Eye },
+        { key: "ready3", Icon: Utensils },
       ],
     },
     {
-      title: t("notReadyTitle"), color: "#D96B6B", HeadIcon: X,
+      title: t("notReadyTitle"),
+      color: "#D96B6B",
+      HeadIcon: X,
       tiles: [
-        { key: "notReady1", Icon: Ban }, { key: "notReady2", Icon: Hourglass }, { key: "notReady3", Icon: CalendarX },
+        { key: "notReady1", Icon: Ban },
+        { key: "notReady2", Icon: Hourglass },
+        { key: "notReady3", Icon: CalendarX },
       ],
     },
   ];
@@ -25,7 +42,9 @@ export async function Readiness() {
   return (
     <section className="mt-10">
       <Reveal inView>
-        <h2 className="text-[28px] text-[#2B303A] md:text-[40px]">{t("readinessTitle")}</h2>
+        <h2 className="text-[28px] text-[#2B303A] md:text-[40px]">
+          {t("readinessTitle")}
+        </h2>
         <p className="mt-1 text-[16px] text-[#6B645C]">{t("readinessSub")}</p>
       </Reveal>
 
@@ -46,14 +65,24 @@ export async function Readiness() {
                 <li key={key}>
                   <Reveal inView delay={0.1 + i * 0.12}>
                     <div className="overflow-hidden rounded-2xl bg-white shadow-[0_8px_24px_rgba(43,48,58,0.08)]">
-                      <div className="relative aspect-4/3" style={{ backgroundColor: `${g.color}1F` }}>
+                      <div
+                        className="relative aspect-4/3"
+                        style={{ backgroundColor: `${g.color}1F` }}
+                      >
                         <SmartImage
+                          priority={gi === 0}
                           src={`/images/readiness/${key}.jpg`}
                           alt={t(key)}
-                          fallback={<IconBubble color={g.color}><Icon size={34} aria-hidden="true" /></IconBubble>}
+                          fallback={
+                            <IconBubble color={g.color}>
+                              <Icon size={34} aria-hidden="true" />
+                            </IconBubble>
+                          }
                         />
                       </div>
-                      <p className="px-3.5 py-3 text-center text-[15px] text-[#2B303A]">{t(key)}</p>
+                      <p className="px-3.5 py-3 text-center text-[15px] text-[#2B303A]">
+                        {t(key)}
+                      </p>
                     </div>
                   </Reveal>
                 </li>

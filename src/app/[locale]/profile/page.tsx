@@ -2,12 +2,14 @@ import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { auth } from "../../../auth";
 import { routing } from "../../../i18n/routing";
 import { ProfileView } from "../../../components/community/profile-view";
 import { SignInCard } from "../../../components/community/signin-card";
 
 async function Owner({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+  await connection();
   const t = await getTranslations("Profile");
   const sp = await searchParams;
   const session = await auth();

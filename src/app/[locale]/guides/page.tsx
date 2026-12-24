@@ -6,15 +6,7 @@ import { Reveal } from "../../../components/ui/reveal";
 import { PlayScene } from "../../../components/guides/play-scene";
 import { FloatingShapes } from "../../../components/guides/floating-shapes";
 import { GuideTiles, type Tile } from "../../../components/guides/guide-tiles";
-
-const GUIDES: Pick<Tile, "key" | "href" | "live" | "color">[] = [
-    { key: "food", href: "/guides/food", live: true, color: "#7A9E7E" },
-    { key: "play", href: "/guides/play", live: true, color: "#E88D67" },
-    { key: "sleep", href: "/planners/sleep", live: true, color: "#8FA6D6" },
-    { key: "weaning", href: "/guides/weaning", live: true, color: "#6FBFD1" },
-    { key: "firstAid", href: "/guides/first-aid", live: false, color: "#D96B6B" },
-    { key: "teething", href: "/guides/teething", live: false, color: "#F2C14E" },
-];
+import { GUIDES } from "../../../data/guides";
 
 export default async function GuidesPage({
     params,
@@ -51,8 +43,7 @@ export default async function GuidesPage({
             </section>
 
             <div className="mt-10">
-                <GuideTiles tiles={tiles} soon={t("soon")} />
-            </div>
+<GuideTiles tiles={tiles} soon={t("soon")} priorityCount={3} />            </div>
         </main>
     );
 }

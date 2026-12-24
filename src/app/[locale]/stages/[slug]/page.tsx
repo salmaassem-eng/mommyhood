@@ -14,11 +14,19 @@ export async function generateStaticParams() {
   return routing.locales.flatMap((locale) => stages.map((s) => ({ locale, slug: s.slug })));
 }
 
-export default async function StagePage({
-  params,
-}: {
+type StagePageProps = {
   params: Promise<{ locale: string; slug: string }>;
-}) {
+};
+
+export default function StagePage({ params }: StagePageProps) {
+  return (
+    <Suspense fallback={<ArticleListFallback />}>
+      <StagePageContent params={params} />
+    </Suspense>
+  );
+}
+
+async function StagePageContent({ params }: StagePageProps) {
   const { locale, slug } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);

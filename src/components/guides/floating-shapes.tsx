@@ -1,6 +1,3 @@
-"use client";
-import { motion, useReducedMotion } from "framer-motion";
-
 const SHAPES = [
   { cls: "top-[8%] start-[5%]", kind: "star", color: "#F2C14E", size: 24, d: 4 },
   { cls: "top-[42%] end-[4%]", kind: "dot", color: "#E88D67", size: 14, d: 5 },
@@ -10,15 +7,13 @@ const SHAPES = [
 ];
 
 export function FloatingShapes() {
-  const reduce = useReducedMotion();
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
       {SHAPES.map((s, i) => (
-        <motion.span
+        <span
           key={i}
-          className={`absolute ${s.cls}`}
-          animate={reduce ? undefined : { y: [0, -12, 0], rotate: [-8, 8, -8] }}
-          transition={{ duration: s.d, repeat: Infinity, ease: "easeInOut" }}
+          className={`khota-float absolute ${s.cls}`}
+          style={{ animation: `khota-float ${s.d}s ease-in-out infinite` }}
         >
           {s.kind === "star" ? (
             <svg width={s.size} height={s.size} viewBox="0 0 24 24" fill={s.color}>
@@ -27,7 +22,7 @@ export function FloatingShapes() {
           ) : (
             <span className="block rounded-full" style={{ width: s.size, height: s.size, backgroundColor: s.color }} />
           )}
-        </motion.span>
+        </span>
       ))}
     </div>
   );

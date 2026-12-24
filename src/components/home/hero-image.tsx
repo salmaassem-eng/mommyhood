@@ -1,33 +1,32 @@
 "use client";
-import { useRef } from "react";
-import Image from "next/image";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
-import { getCloudinaryImageUrl } from "../../lib/cloudinary";
+import { getCloudinaryImageUrl, getCloudinarySrcSet } from "../../lib/cloudinary";
+
+const SRC = "/images/hero.jpg"; // الـ Public ID في Cloudinary: hero
 
 export function HeroImage({ alt }: { alt: string }) {
-  const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], ["0%", "15%"]);
+  const { scrollY } = useScroll();
+  const y = useTransform(scrollY, [0, 700], [0, 100]);
 
   return (
-    <motion.div
-      ref={ref}
-      initial={reduce ? false : { opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 1, ease: "easeOut" }}
-      className="absolute inset-0 overflow-hidden"
-    >
-      <motion.div style={reduce ? undefined : { y, scale: 1.1 }} className="absolute inset-0">
-        <Image
-          src={getCloudinaryImageUrl("/images/hero.jpg")}
-          alt={alt}
-          fill
-          preload
+    <div className="absolute inset-0 overflow-hidden bg-[#2B303A]">
+      <motion.div
+        style={reduce ? undefined : { y }}
+        className="absolute inset-x-0 -top-[100px] bottom-0 animate-[heroFade_0.6s_ease-out_both]"
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={getCloudinaryImageUrl(SRC, 1280)}
+          srcSet={getCloudinarySrcSet(SRC, [768, 1280, 1920])}
           sizes="100vw"
-          className="object-cover"
+          alt={alt}
+          loading="eager"
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
         />
       </motion.div>
-    </motion.div>
+    </div>
   );
 }

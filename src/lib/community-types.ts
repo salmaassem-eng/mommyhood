@@ -5,10 +5,22 @@ export const LIMITS = {
 
 export const LINK_RE = /https?:\/\/|www\./i;
 
-export type Author = { name: string | null; seed: string; href: string | null; anonymous: boolean };
+export type Author = {
+  name: string | null; seed: string; href: string | null; anonymous: boolean; avatar: string | null;
+};
+
+export const ERROR_KEYS = {
+  auth: "errAuth", invalid: "errInvalid", rate: "errRate", links: "errLinks",
+  setup: "errSetup", medical: "errMedical", suspended: "errSuspended",
+} as const;
+
+export type ActionResult =
+  | { ok: true; id?: string }
+  | { ok: false; error: keyof typeof ERROR_KEYS };
 
 export type ViewComment = {
   id: string;
+  parentId: string | null;
   body: string;
   createdAt: string;
   author: Author;
@@ -32,10 +44,6 @@ export type ViewPost = {
   comments: ViewComment[]; // معاينة في القايمة
   poll?: { options: { id: number; label: string; votes: number }[]; myVote: number | null; total: number };
 };
-
-export type ActionResult =
-  | { ok: true; id?: string }
-  | { ok: false; error: "auth" | "invalid" | "rate" | "links" | "setup" };
 
 export function authorLabel(
   a: Author, mine: boolean, s: { anonMine: string; anonMom: string; mom: string },

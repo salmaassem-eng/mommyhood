@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -15,11 +16,26 @@ export function generateStaticParams() {
   return routing.locales.flatMap((locale) => AGES.map((a) => ({ locale, age: a.id })));
 }
 
-export default async function PlayAgePage({
-  params,
-}: {
+type PlayAgePageProps = {
   params: Promise<{ locale: string; age: string }>;
-}) {
+};
+
+export default function PlayAgePage({ params }: PlayAgePageProps) {
+  return (
+    <Suspense
+      fallback={
+        <main aria-hidden="true" className="mx-auto max-w-300 px-5 py-8 md:py-12">
+          <div className="h-56 animate-pulse rounded-3xl bg-[#F5ECE6]" />
+          <div className="mt-7 h-80 animate-pulse rounded-2xl bg-[#F5ECE6]" />
+        </main>
+      }
+    >
+      <PlayAgeContent params={params} />
+    </Suspense>
+  );
+}
+
+async function PlayAgeContent({ params }: PlayAgePageProps) {
   const { locale, age } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);

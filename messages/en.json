@@ -27,8 +27,8 @@
     "badge": "Safe, judgment-free, and no question is silly",
     "imageAlt": "A mother playing with her daughter",
     "eyebrow": "Everything feels new, and that's okay",
-    "highlight1": "Safe and judgment-free",
-    "highlight2": "Moms who get it",
+    "highlight1": "Safe for your baby",
+    "highlight2": "share your experience",
     "highlight3": "Simple, easy steps"
   },
   "Stage": {
@@ -88,18 +88,18 @@
       "i3": "Grapes",
       "tag3": "Cut first"
     },
-   "community": {
-    "eyebrow": "Moms community",
-    "title": "Moms whose babies are your baby's age",
-    "desc": "Ask, listen, and share. If a question is sensitive, ask anonymously.",
-    "cta": "Join the community",
-    "anon": "Anonymous",
-    "q": "Who's up feeding right now?",
-    "o1": "I'm up",
-    "o2": "Finally asleep",
-    "badge": "Mom-tested",
-    "reply": "Dim lighting during night feeds keeps things calmer."
-  }
+    "community": {
+      "eyebrow": "Moms community",
+      "title": "Moms whose babies are your baby's age",
+      "desc": "Ask, listen, and share. If a question is sensitive, ask anonymously.",
+      "cta": "Join the community",
+      "anon": "Anonymous",
+      "q": "Who's up feeding right now?",
+      "o1": "I'm up",
+      "o2": "Finally asleep",
+      "badge": "like",
+      "reply": "Dim lighting during night feeds keeps things calmer."
+    }
   },
   "Community": {
     "title": "Moms community",
@@ -121,7 +121,7 @@
     "posting": "Posting...",
     "publishAs": "You'll post as {name}. You can change it from your profile.",
     "publishAnon": "You'll post without your name.",
-    "composerNote": "No links, please.",
+    "composerNote": "No links or medication doses, please.",
     "signInToShare": "Sign in with Google to ask and comment",
     "signInButton": "Sign in with Google",
     "signInToAct": "Sign in with Google to join in.",
@@ -150,9 +150,20 @@
     "viewAll": "View all comments ({count})",
     "commentPlaceholder": "Write your comment...",
     "quickComment": "Write a comment...",
+    "reply": "Reply",
+    "replyPlaceholder": "Write your reply...",
     "send": "Send",
     "sending": "Sending...",
-    "tip": "Mom-tested",
+    "tip": "like",
+    "errMedical": "To keep babies safe, we don't allow medication doses in the community. Please ask your pediatrician or pharmacist.",
+    "errSuspended": "Your account is currently suspended from posting.",
+    "reportWhy": "Reason for the report:",
+    "reasons": {
+      "medical": "Dangerous medical info or dose",
+      "abuse": "Abuse or bullying",
+      "spam": "Spam or ads",
+      "other": "Other reason"
+    },
     "deleteComment": "Delete comment",
     "noComments": "No comments yet. Be the first.",
     "pollVotes": "{count, plural, one {# vote} other {# votes}}",
@@ -168,18 +179,33 @@
     "back": "Community"
   },
   "Profile": {
+    "avatarHelp": "Your photo is shown to everyone next to your name on posts and comments. Anything posted anonymously never shows a photo.",
+    "avatarLetter": "My initial",
+    "avatarGoogle": "Google photo",
+    "avatarGoogleNone": "No photo on your account",
+    "avatarChange": "Change your photo",
+    "nameEdit": "Edit your name",
+    "nameCancel": "Cancel",
+    "avatarUpload": "Upload a new photo",
+    "avatarMine": "My photo",
+    "avatarCancel": "Cancel",
+    "avatarSave": "Use this photo",
+    "avatarSaving": "Uploading...",
+    "avatarSaved": "Saved",
+    "avatarError": "We couldn't upload the photo, please try another one.",
+    "avatarSetup": "Photo upload isn't set up yet.",
+    "avatarBig": "The photo must be under 8 MB.",
     "signInTitle": "Sign in with Google to see your profile",
     "signIn": "Sign in with Google",
+    "signOut": "Sign out",
     "fallbackName": "Mom",
     "member": "Khota member",
     "nameLabel": "The name other moms see",
     "nameSave": "Save",
     "nameSaved": "Saved",
     "nameError": "The name must be 2 to 24 characters with no links.",
-    "nameHelp": "If you leave it empty, the first name on your account is used. Your Google photo is never shown.",
-    "statPosts": "Posts",
-    "statComments": "Comments",
-    "statHelpful": "Mom-tested",
+"nameHelp": "This is the name other moms see. If you leave it empty, the first name on your account is used.",    "theirPosts": "{name}'s posts",
+    "emptyTheirPosts": "No public posts yet.",
     "tabPosts": "My posts",
     "tabComments": "My comments",
     "tabSaved": "Saved",
@@ -268,18 +294,11 @@
     "articlesTitle": "Articles",
     "back": "Guides"
   },
-  "Trending": {
-    "eyebrow": "common questions",
-    "title": "Questions every mom asks",
-    "subtitle": "General information only, not a substitute for your pediatrician's advice.",
-    "team": "Khota team",
-    "comments": "{count, plural, one {# comment} other {# comments}}",
-    "cta": "Join the conversation"
-  },
-  "FinalCta": {
-    "title": "Still looking for moms like you?",
-    "subtitle": "Join the Khota community, ask, share, and take your next step with confidence.",
-    "cta": "Join now"
+  "HomeGuides": {
+    "eyebrow": "Guides",
+    "title": "Simple guides for every day",
+    "subtitle": "Food, play, sleep, and weaning, with photos and steps.",
+    "cta": "All guides"
   },
   "Footer": {
     "about": "Khota is your companion on the motherhood journey: simple guidance, tools that organize your day, and a mom community that gets you.",
@@ -295,7 +314,7 @@
     "contact": "Get in touch",
     "rights": "All rights reserved.",
     "disclaimer": "Content is for general information only and does not replace medical advice.",
-    "madeWith": "Made with love for every mom"
+    "madeWith": "Made with Salma Assem"
   },
   "Guides": {
     "eyebrow": "Guides",
@@ -396,6 +415,11 @@
     "hm": "{h} h {m} min",
     "edited": "Edited",
     "reset": "Back to the suggested schedule",
+    "napsCount": "Naps per day",
+    "napsSuggested": "Suggested for his age: {count}",
+    "napsHint": "If you change the number, nap time is shared evenly between them.",
+    "addNap": "Add a nap",
+    "removeNap": "Remove a nap",
     "stats": {
       "naps": "Naps",
       "day": "Day sleep",
@@ -456,5 +480,30 @@
     "copied": "Copied",
     "fallbackNotice": "This article is currently available in another language only.",
     "disclaimer": "General information only, not a substitute for medical advice."
+  },
+  "Admin": {
+    "title": "Reports",
+    "empty": "No open reports.",
+    "post": "Post",
+    "comment": "Comment",
+    "reports": "{count, plural, one {# report} other {# reports}}",
+    "by": "Author",
+    "anonymousNote": "(anonymous to others)",
+    "gone": "The content has already been deleted.",
+    "open": "Open the post",
+    "remove": "Delete content",
+    "suspend": "Delete and suspend account",
+    "dismiss": "Dismiss report",
+    "suspendedTitle": "Suspended accounts",
+    "noSuspended": "No suspended accounts.",
+    "unsuspend": "Lift suspension"
+  },
+  "Teething": {
+    "eyebrow": "Teething guide",
+    "title": "Gentle teething",
+    "subtitle": "Articles about the signs of teething and how to soothe your baby.",
+    "doctorNote": "If your baby has a fever, severe diarrhea, or refuses to eat, don't assume it's only teething. Talk to your pediatrician.",
+    "articlesTitle": "Articles",
+    "back": "Guides"
   }
 }
