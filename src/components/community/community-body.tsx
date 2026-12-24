@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import { getLocale, getTranslations } from "next-intl/server";
 import { auth } from "../../auth";
 import { Link } from "../../i18n/navigation";
@@ -14,6 +15,7 @@ import { SignInCard } from "./signin-card";
 const TABS: FeedTab[] = ["all", "room", "question", "poll", "saved"];
 
 export async function CommunityBody({ searchParams }: { searchParams: Promise<{ tab?: string }> }) {
+  await connection();
   const t = await getTranslations("Community");
   const locale = (await getLocale()) as Locale;
   const sp = await searchParams;

@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
 import { auth } from "../../../../auth";
 import { routing } from "../../../../i18n/routing";
 import { Link } from "../../../../i18n/navigation";
@@ -10,6 +11,7 @@ import { dismissReport, removeReported, suspendAuthor, unsuspendUser } from "../
 import { isAdminEmail } from "../../../../lib/admin";
 
 async function Reports() {
+  await connection();
   const session = await auth();
   if (!session?.user?.id || !isAdminEmail(session.user.email)) notFound(); // مش بنكشف إن الصفحة موجودة
 

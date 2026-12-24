@@ -6,8 +6,8 @@ import {
   getFeed, getMyAvatar, getUserCard, getUserComments, getUserPosts,
 } from "../../db/community-queries";
 import { Avatar } from "./avatar";
-import { AvatarPicker } from "./avatar-picker";
-import { NicknameForm } from "./nickname-form";
+import { AvatarEditor } from "./avatar-editor";
+import { NicknameEditor } from "./nickname-editor";
 import { PostCard } from "./post-card";
 import { TimeAgo } from "./time-ago";
 
@@ -42,26 +42,41 @@ export async function ProfileView({
     <>
       <section className="rounded-[20px] bg-[#F5ECE6] p-[22px]">
         <div className="flex items-center gap-[16px]">
-          <Avatar name={user.name} seed={userId} size={68} src={owner ? mine!.src : user.avatar} />
-          <h1 className="text-[28px] leading-[1.3] text-[#2B303A]">{name}</h1>
-        </div>
-
-        {owner && mine && (
-          <div className="mt-[20px] space-y-[20px]">
-            <AvatarPicker
+          {owner && mine ? (
+            <AvatarEditor
               name={user.name}
               seed={userId}
               mode={mine.mode}
               googleSrc={mine.googleSrc}
               customSrc={mine.customSrc}
             />
-            <NicknameForm initial={user.nickname ?? ""} placeholder={user.name ?? ""} />
-            <form action={async () => { "use server"; await signOut(); }}>
-              <button className="text-[14px] text-[#6B645C] underline-offset-4 hover:text-[#D96B6B] hover:underline">
-                {t("signOut")}
-              </button>
-            </form>
-          </div>
+          ) : (
+            <Avatar name={user.name} seed={userId} size={68} src={user.avatar} />
+          )}
+          {owner ? (
+            <NicknameEditor
+              key={name}
+              initial={user.nickname ?? ""}
+              displayName={name}
+              placeholder={name}
+            />
+          ) : (
+            <h1 className="text-[28px] leading-[1.3] text-[#2B303A]">{name}</h1>
+          )}
+        </div>
+
+        {owner && (
+          <form
+            action={async () => {
+              "use server";
+              await signOut();
+            }}
+            className="mt-[20px]"
+          >
+            <button className="text-[14px] text-[#6B645C] underline-offset-4 hover:text-[#D96B6B] hover:underline">
+              {t("signOut")}
+            </button>
+          </form>
         )}
       </section>
 

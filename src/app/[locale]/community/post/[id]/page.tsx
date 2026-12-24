@@ -3,6 +3,7 @@ import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
+import { connection } from "next/server";
 import { auth } from "../../../../../auth";
 import { routing } from "../../../../../i18n/routing";
 import { Link } from "../../../../../i18n/navigation";
@@ -13,6 +14,7 @@ import { CommentSection } from "../../../../../components/community/comment-sect
 import {getMyAvatar} from "@/db/community-queries";
 
 async function PostDetail({ params }: { params: Promise<{ locale: string; id: string }> }) {
+  await connection();
   const { locale, id } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);

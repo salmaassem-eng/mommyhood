@@ -2,11 +2,31 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { motion, useReducedMotion } from "framer-motion";
-import { Bell, Cloud, Moon, RotateCcw, Settings2, Sun } from "lucide-react";
+import {
+  Bell,
+  Cloud,
+  Minus,
+  Moon,
+  Plus,
+  RotateCcw,
+  Settings2,
+  Sun,
+} from "lucide-react";
 import { saveSleepPlan } from "../../app/actions/sleep";
 import {
-  DEFAULT_WAKE, EVENTS, LEAD_OPTIONS, TEMPLATES, buildSchedule, getTemplate, isHHMM,
-  spanMinutes, summarize, templateForAge, type SleepItem, type SleepPlan,
+  DEFAULT_WAKE,
+  EVENTS,
+  LEAD_OPTIONS,
+  TEMPLATES,
+  buildSchedule,
+  getTemplate,
+  isHHMM,
+  spanMinutes,
+  summarize,
+  MAX_NAPS,
+  templateForAge,
+  type SleepItem,
+  type SleepPlan,
 } from "../../lib/sleep-logic";
 
 type Props = {
@@ -24,7 +44,15 @@ const KIND = {
   bed: { color: "#6C7AB8", Icon: Moon },
 } as const;
 
-function TimeField({ value, onChange, label }: { value: string; onChange: (v: string) => void; label: string }) {
+function TimeField({
+  value,
+  onChange,
+  label,
+}: {
+  value: string;
+  onChange: (v: string) => void;
+  label: string;
+}) {
   return (
     <input
       type="time"
@@ -37,39 +65,86 @@ function TimeField({ value, onChange, label }: { value: string; onChange: (v: st
   );
 }
 
-export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageMonths, savedPlan }: Props) {
+export function SleepPlanner({
+  locale,
+  signedIn,
+  lifeStage,
+  pregnancyMonth,
+  ageMonths,
+  savedPlan,
+}: Props) {
   const t = useTranslations("Sleep");
   const reduce = useReducedMotion();
 
   const currentTemplateId =
-    ageMonths !== null ? templateForAge(ageMonths).id : lifeStage === "pregnant" || lifeStage === "planning" ? "t0" : "t5";
+    ageMonths !== null
+      ? templateForAge(ageMonths).id
+      : lifeStage === "pregnant" || lifeStage === "planning"
+        ? "t0"
+        : "t5";
 
   const initialId = savedPlan?.templateId ?? currentTemplateId;
   const [templateId, setTemplateId] = useState(initialId);
+  const [napCount, setNapCount] = useState(
+    savedPlan
+      ? savedPlan.items.filter((i) => i.kind === "nap").length
+      : getTemplate(initialId)!.naps.length,
+  );
   const [wakeTime, setWakeTime] = useState(savedPlan?.wakeTime ?? DEFAULT_WAKE);
   const [items, setItems] = useState<SleepItem[]>(
-    () => savedPlan?.items ?? buildSchedule(getTemplate(initialId)!, DEFAULT_WAKE),
+    () =>
+      savedPlan?.items ?? buildSchedule(getTemplate(initialId)!, DEFAULT_WAKE),
   );
-  const [remindersEnabled, setRemindersEnabled] = useState(savedPlan?.remindersEnabled ?? false);
+  const [remindersEnabled, setRemindersEnabled] = useState(
+    savedPlan?.remindersEnabled ?? false,
+  );
   const [leadMinutes, setLeadMinutes] = useState(savedPlan?.leadMinutes ?? 15);
-  const [state, setState] = useState<"idle" | "saving" | "saved" | "error">("idle");
+  const [state, setState] = useState<"idle" | "saving" | "saved" | "error">(
+    "idle",
+  );
 
   const template = getTemplate(templateId)!;
-  const base = buildSchedule(template, wakeTime);
+  const suggestedNaps = template.naps.length;
+  const base = buildSchedule(template, wakeTime, napCount);
   const sum = summarize(items);
   const totalHours = sum.totalMinutes / 60;
-  const inRange = totalHours >= template.range[0] && totalHours <= template.range[1];
+  const inRange =
+    totalHours >= template.range[0] && totalHours <= template.range[1];
   const hm = (m: number) => t("hm", { h: Math.floor(m / 60), m: m % 60 });
-  const outgrown = !!savedPlan && ageMonths !== null && savedPlan.templateId !== currentTemplateId;
+  const outgrown =
+    !!savedPlan &&
+    ageMonths !== null &&
+    savedPlan.templateId !== currentTemplateId;
 
-  const regenerate = (tid: string, wake: string) => {
-    setItems(buildSchedule(getTemplate(tid)!, wake));
+  const regenerate = (tid: string, wake: string, naps: number) => {
+    setItems(buildSchedule(getTemplate(tid)!, wake, naps));
     setState("idle");
   };
-  const pickTemplate = (id: string) => { setTemplateId(id); regenerate(id, wakeTime); };
-  const changeWake = (v: string) => { if (isHHMM(v)) { setWakeTime(v); regenerate(templateId, v); } };
+  const pickTemplate = (id: string) => {
+    const n = getTemplate(id)!.naps.length;
+    setTemplateId(id);
+    setNapCount(n);
+    regenerate(id, wakeTime, n);
+  };
+  const changeWake = (v: string) => {
+    if (isHHMM(v)) {
+      setWakeTime(v);
+      regenerate(templateId, v, napCount);
+    }
+  };
+  const changeNaps = (n: number) => {
+    const next = Math.min(MAX_NAPS, Math.max(0, n));
+    setNapCount(next);
+    regenerate(templateId, wakeTime, next);
+  };
+  const resetSchedule = () => {
+    setNapCount(suggestedNaps);
+    regenerate(templateId, wakeTime, suggestedNaps);
+  };
   const updateItem = (id: string, patch: Partial<SleepItem>) => {
-    setItems((cur) => cur.map((it) => (it.id === id ? { ...it, ...patch } : it)));
+    setItems((cur) =>
+      cur.map((it) => (it.id === id ? { ...it, ...patch } : it)),
+    );
     setState("idle");
   };
 
@@ -83,14 +158,22 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
     if (it.end) prevEnd = it.end;
   }
 
-  const plan: SleepPlan = { templateId, wakeTime, items, remindersEnabled, leadMinutes };
+  const plan: SleepPlan = {
+    templateId,
+    wakeTime,
+    items,
+    remindersEnabled,
+    leadMinutes,
+  };
 
   async function save() {
     setState("saving");
     try {
       const res = await saveSleepPlan(plan);
       if (res.ok) {
-        window.dispatchEvent(new CustomEvent(EVENTS.plan, { detail: res.plan }));
+        window.dispatchEvent(
+          new CustomEvent(EVENTS.plan, { detail: res.plan }),
+        );
         setState("saved");
       } else setState("error");
     } catch {
@@ -101,7 +184,10 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
   function testReminder() {
     window.dispatchEvent(
       new CustomEvent(EVENTS.toast, {
-        detail: { text: t("testText", { minutes: leadMinutes }), sub: t("brandName") },
+        detail: {
+          text: t("testText", { minutes: leadMinutes }),
+          sub: t("brandName"),
+        },
       }),
     );
   }
@@ -135,7 +221,9 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
             </button>
           )}
         </div>
-        {lifeStage === "pregnant" && <p className="mt-2 text-[14px] text-[#6B645C]">{t("pregnantNote")}</p>}
+        {lifeStage === "pregnant" && (
+          <p className="mt-2 text-[14px] text-[#6B645C]">{t("pregnantNote")}</p>
+        )}
 
         <p className="mt-4.5 text-[14px] text-[#6B645C]">{t("ageTitle")}</p>
         <div className="mt-2 flex flex-wrap gap-2">
@@ -148,7 +236,9 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
                 aria-pressed={active}
                 onClick={() => pickTemplate(tp.id)}
                 className={`rounded-full px-4 py-2 text-[14px] transition-colors ${
-                  active ? "bg-[#2B303A] text-white" : "bg-[#F5ECE6] text-[#6B645C] hover:bg-[#EBDDD2]"
+                  active
+                    ? "bg-[#2B303A] text-white"
+                    : "bg-[#F5ECE6] text-[#6B645C] hover:bg-[#EBDDD2]"
                 }`}
               >
                 {t(`bands.${tp.id}`)}
@@ -181,7 +271,12 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
             const { color, Icon } = KIND[it.kind];
             const b = base.find((x) => x.id === it.id);
             const edited = !b || b.start !== it.start || b.end !== it.end;
-            const label = it.kind === "wake" ? t("wake") : it.kind === "bed" ? t("bed") : t("nap", { n: ++napNumber });
+            const label =
+              it.kind === "wake"
+                ? t("wake")
+                : it.kind === "bed"
+                  ? t("bed")
+                  : t("nap", { n: ++napNumber });
             const isLast = i === items.length - 1;
 
             return (
@@ -190,7 +285,12 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
                 layout={!reduce}
                 initial={reduce ? false : { opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ type: "spring", stiffness: 200, damping: 22, delay: i * 0.05 }}
+                transition={{
+                  type: "spring",
+                  stiffness: 200,
+                  damping: 22,
+                  delay: i * 0.05,
+                }}
                 className="relative flex gap-3.5 pb-4.5"
               >
                 {!isLast && (
@@ -208,7 +308,9 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
 
                 <div className="min-w-0 flex-1">
                   {awake[it.id] !== undefined && (
-                    <p className="mb-1.5 text-[12px] text-[#6B645C]">{t("awake", { count: awake[it.id] })}</p>
+                    <p className="mb-1.5 text-[12px] text-[#6B645C]">
+                      {t("awake", { count: awake[it.id] })}
+                    </p>
                   )}
                   <div className="rounded-2xl bg-white p-3.5 shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -220,22 +322,40 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
                           </span>
                         )}
                         {edited && it.kind !== "wake" && (
-                          <span className="rounded-full bg-[#E88D67]/15 px-2.5 py-0.75 text-[#E88D67]">{t("edited")}</span>
+                          <span className="rounded-full bg-[#E88D67]/15 px-2.5 py-0.75 text-[#E88D67]">
+                            {t("edited")}
+                          </span>
                         )}
                       </div>
                     </div>
 
                     <div className="mt-2.5 flex flex-wrap items-center gap-2">
                       {it.kind === "wake" ? (
-                        <span dir="ltr" className="text-[22px] text-[#2B303A]">{it.start}</span>
+                        <span dir="ltr" className="text-[22px] text-[#2B303A]">
+                          {it.start}
+                        </span>
                       ) : it.kind === "nap" ? (
                         <>
-                          <TimeField label={`${label} ${t("from")}`} value={it.start} onChange={(v) => updateItem(it.id, { start: v })} />
-                          <span className="text-[13px] text-[#6B645C]">{t("to")}</span>
-                          <TimeField label={`${label} ${t("to")}`} value={it.end ?? it.start} onChange={(v) => updateItem(it.id, { end: v })} />
+                          <TimeField
+                            label={`${label} ${t("from")}`}
+                            value={it.start}
+                            onChange={(v) => updateItem(it.id, { start: v })}
+                          />
+                          <span className="text-[13px] text-[#6B645C]">
+                            {t("to")}
+                          </span>
+                          <TimeField
+                            label={`${label} ${t("to")}`}
+                            value={it.end ?? it.start}
+                            onChange={(v) => updateItem(it.id, { end: v })}
+                          />
                         </>
                       ) : (
-                        <TimeField label={label} value={it.start} onChange={(v) => updateItem(it.id, { start: v })} />
+                        <TimeField
+                          label={label}
+                          value={it.start}
+                          onChange={(v) => updateItem(it.id, { start: v })}
+                        />
                       )}
                     </div>
                   </div>
@@ -245,14 +365,25 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
           })}
         </ol>
 
-        <button
-          type="button"
-          onClick={() => regenerate(templateId, wakeTime)}
-          className="flex items-center gap-2 rounded-full border border-[#E88D67] px-4.5 py-2.5 text-[14px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6]"
-        >
-          <RotateCcw size={16} aria-hidden="true" />
-          {t("reset")}
-        </button>
+        <div className="flex flex-wrap gap-[10px]">
+          <button
+            type="button"
+            disabled={napCount >= MAX_NAPS}
+            onClick={() => changeNaps(napCount + 1)}
+            className="flex items-center gap-[8px] rounded-full border-[1px] border-[#8FA6D6] px-[18px] py-[10px] text-[14px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6] disabled:opacity-40"
+          >
+            <Plus size={16} aria-hidden="true" />
+            {t("addNap")}
+          </button>
+          <button
+            type="button"
+            onClick={resetSchedule}
+            className="flex items-center gap-[8px] rounded-full border-[1px] border-[#E88D67] px-[18px] py-[10px] text-[14px] text-[#2B303A] transition-colors hover:bg-[#F5ECE6]"
+          >
+            <RotateCcw size={16} aria-hidden="true" />
+            {t("reset")}
+          </button>
+        </div>
       </div>
 
       {/* ───── العمود الجانبي ───── */}
@@ -272,6 +403,37 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
           </label>
         </div>
 
+                <div className="rounded-[16px] bg-[#F5ECE6] p-[18px]">
+          <p className="text-[14px] text-[#6B645C]">{t("napsCount")}</p>
+          <div className="mt-[8px] flex items-center justify-between gap-[12px]">
+            <div className="flex items-center gap-[10px]">
+              <button
+                type="button"
+                aria-label={t("removeNap")}
+                disabled={napCount <= 0}
+                onClick={() => changeNaps(napCount - 1)}
+                className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-white text-[#2B303A] disabled:opacity-40"
+              >
+                <Minus size={18} aria-hidden="true" />
+              </button>
+              <span className="min-w-[32px] text-center text-[24px] text-[#2B303A]" aria-live="polite">{napCount}</span>
+              <button
+                type="button"
+                aria-label={t("addNap")}
+                disabled={napCount >= MAX_NAPS}
+                onClick={() => changeNaps(napCount + 1)}
+                className="flex h-[40px] w-[40px] items-center justify-center rounded-full bg-white text-[#2B303A] disabled:opacity-40"
+              >
+                <Plus size={18} aria-hidden="true" />
+              </button>
+            </div>
+            {napCount !== suggestedNaps && (
+              <span className="text-[12px] text-[#6B645C]">{t("napsSuggested", { count: suggestedNaps })}</span>
+            )}
+          </div>
+          <p className="mt-[8px] text-[12px] leading-[1.7] text-[#6B645C]">{t("napsHint")}</p>
+        </div>
+
         <div className="rounded-2xl bg-white p-4.5 shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
           <dl className="grid grid-cols-2 gap-2.5">
             {[
@@ -280,16 +442,25 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
               [t("stats.night"), hm(sum.nightMinutes), "#6C7AB8"],
               [t("stats.total"), hm(sum.totalMinutes), "#7A9E7E"],
             ].map(([label, value, color]) => (
-              <div key={label} className="rounded-xl p-3" style={{ backgroundColor: `${color}1F` }}>
+              <div
+                key={label}
+                className="rounded-xl p-3"
+                style={{ backgroundColor: `${color}1F` }}
+              >
                 <dt className="text-[12px] text-[#6B645C]">{label}</dt>
                 <dd className="mt-0.5 text-[18px] text-[#2B303A]">{value}</dd>
               </div>
             ))}
           </dl>
           <p className="mt-3 text-[13px] leading-[1.7] text-[#6B645C]">
-            {t("range", { min: template.range[0], max: template.range[1] })} ({t("rangeSource")})
+            {t("range", { min: template.range[0], max: template.range[1] })} (
+            {t("rangeSource")})
           </p>
-          {!inRange && <p className="mt-1.5 text-[12px] leading-[1.7] text-[#6B645C]">{t("outsideRange")}</p>}
+          {!inRange && (
+            <p className="mt-1.5 text-[12px] leading-[1.7] text-[#6B645C]">
+              {t("outsideRange")}
+            </p>
+          )}
         </div>
 
         <div className="rounded-2xl bg-white p-4.5 shadow-[0_8px_24px_rgba(43,48,58,0.06)]">
@@ -303,7 +474,10 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
               role="switch"
               aria-checked={remindersEnabled}
               aria-label={t("remindersToggle")}
-              onClick={() => { setRemindersEnabled((v) => !v); setState("idle"); }}
+              onClick={() => {
+                setRemindersEnabled((v) => !v);
+                setState("idle");
+              }}
               className={`relative h-7 w-12.5 shrink-0 rounded-full transition-colors ${remindersEnabled ? "bg-[#7A9E7E]" : "bg-[#D8CFC7]"}`}
             >
               <motion.span
@@ -323,19 +497,30 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
                     key={n}
                     type="button"
                     aria-pressed={leadMinutes === n}
-                    onClick={() => { setLeadMinutes(n); setState("idle"); }}
+                    onClick={() => {
+                      setLeadMinutes(n);
+                      setState("idle");
+                    }}
                     className={`rounded-full px-3.5 py-1.5 text-[14px] ${
-                      leadMinutes === n ? "bg-[#2B303A] text-white" : "bg-[#F5ECE6] text-[#6B645C]"
+                      leadMinutes === n
+                        ? "bg-[#2B303A] text-white"
+                        : "bg-[#F5ECE6] text-[#6B645C]"
                     }`}
                   >
                     {t("leadOption", { count: n })}
                   </button>
                 ))}
               </div>
-              <button type="button" onClick={testReminder} className="mt-3 text-[14px] text-[#E88D67] underline-offset-4 hover:underline">
+              <button
+                type="button"
+                onClick={testReminder}
+                className="mt-3 text-[14px] text-[#E88D67] underline-offset-4 hover:underline"
+              >
                 {t("test")}
               </button>
-              <p className="mt-2 text-[12px] leading-[1.7] text-[#6B645C]">{t("remindersNote")}</p>
+              <p className="mt-2 text-[12px] leading-[1.7] text-[#6B645C]">
+                {t("remindersNote")}
+              </p>
             </div>
           )}
         </div>
@@ -348,9 +533,17 @@ export function SleepPlanner({ locale, signedIn, lifeStage, pregnancyMonth, ageM
               disabled={state === "saving"}
               className="w-full rounded-full bg-[#E88D67] px-6 py-3.5 text-[16px] text-white transition-transform hover:scale-[1.02] disabled:opacity-60"
             >
-              {state === "saving" ? t("saving") : state === "saved" ? t("saved") : t("save")}
+              {state === "saving"
+                ? t("saving")
+                : state === "saved"
+                  ? t("saved")
+                  : t("save")}
             </button>
-            {state === "error" && <p className="mt-2 text-center text-[13px] text-[#D96B6B]">{t("saveError")}</p>}
+            {state === "error" && (
+              <p className="mt-2 text-center text-[13px] text-[#D96B6B]">
+                {t("saveError")}
+              </p>
+            )}
           </div>
         ) : (
           <div className="rounded-2xl bg-[#2B303A] p-4.5 text-white">
