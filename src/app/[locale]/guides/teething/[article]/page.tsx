@@ -1,10 +1,14 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { routing } from "../../../../../i18n/routing";
 import { getArticle, listArticleSlugs } from "../../../../../lib/articles";
-import { ArticleDetail } from "../../../../../components/articles/article-detail";
+import {
+  ArticleDetail,
+  ArticleDetailFallback,
+} from "../../../../../components/articles/article-detail";
 
 export async function generateStaticParams() {
   const slugs = await listArticleSlugs("teething");
@@ -23,11 +27,21 @@ export async function generateMetadata({
   return a ? { title: a.title, description: a.summary || undefined } : {};
 }
 
-export default async function TeethingArticlePage({
-  params,
-}: {
+type TeethingArticlePageProps = {
   params: Promise<{ locale: string; article: string }>;
-}) {
+};
+
+export default function TeethingArticlePage({
+  params,
+}: TeethingArticlePageProps) {
+  return (
+    <Suspense fallback={<ArticleDetailFallback />}>
+      <TeethingArticleContent params={params} />
+    </Suspense>
+  );
+}
+
+async function TeethingArticleContent({ params }: TeethingArticlePageProps) {
   const { locale, article } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);

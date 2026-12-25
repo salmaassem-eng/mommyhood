@@ -1,8 +1,9 @@
+import { Suspense } from "react";
 import { getTranslations } from "next-intl/server";
 import { ArrowRight, Info } from "lucide-react";
 import { Link } from "../../i18n/navigation";
 import type { Locale } from "../../i18n/routing";
-import { ArticleList } from "./article-list";
+import { ArticleList, ArticleListFallback } from "./article-list";
 import { FloatingShapes } from "../guides/floating-shapes";
 import { Reveal } from "../ui/reveal";
 
@@ -37,7 +38,9 @@ export async function ArticleTopicPage({
       </div>
 
       <h2 className="mb-[16px] mt-[32px] text-[26px] text-[#2B303A]">{t("articlesTitle")}</h2>
-      <ArticleList stage={folder} locale={locale} basePath={basePath} />
+      <Suspense fallback={<ArticleListFallback />}>
+        <ArticleList stage={folder} locale={locale} basePath={basePath} />
+      </Suspense>
     </main>
   );
 }
